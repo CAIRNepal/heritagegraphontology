@@ -4,10 +4,13 @@
 Unlike the full merged WebVOWL (which has a noisy owl:Thing hub), this shows ONLY
 the alignment edges — every HG class and the external (CRM/CRMdig/CRMsci/Linked-Art)
 class it maps to, coloured by axiom type (equivalentClass vs subClassOf).
+Deprecated module classes (owl:deprecated, e.g. hg:Group since 1.1.0) are left out.
 
 Outputs (in evaluation/lux/):
   alignment_graph.html  — interactive, self-contained (vis-network via CDN); open in a browser
   alignment_graph.dot   — Graphviz source; render with:  dot -Tpdf alignment_graph.dot -o alignment.pdf
+and a copy of the HTML as heritagegraph-lux-migration/docs/heritagegraph-alignment-graph.html,
+so that the module folder carries the current graph.
 
 Usage:  python evaluation/lux/alignment_viz.py
 """
@@ -18,6 +21,7 @@ from rdflib import Graph, RDFS, OWL, URIRef
 
 HERE = Path(__file__).resolve().parent
 BRIDGE = HERE.parents[1] / "heritagegraph-lux-migration" / "alignment" / "heritagegraph-lux-alignment.ttl"
+MODULE_COPY = HERE.parents[1] / "heritagegraph-lux-migration" / "docs" / "heritagegraph-alignment-graph.html"
 HG = "https://cair-nepal.org/heritagegraph/"
 CRM = "http://www.cidoc-crm.org/cidoc-crm/"
 
@@ -25,6 +29,7 @@ CRM = "http://www.cidoc-crm.org/cidoc-crm/"
 def short(u: str) -> str:
     return (u.replace(HG, "").replace(CRM, "crm:")
             .replace("http://www.cidoc-crm.org/extensions/crmsci/", "sci:")
+            .replace("http://www.ics.forth.gr/isl/CRMsci/", "sci:")   # the IRI the module (and LUX data) use
             .replace("http://www.ics.forth.gr/isl/CRMdig/", "dig:")
             .replace("https://linked.art/ns/terms/", "la:"))
 
@@ -32,9 +37,10 @@ def short(u: str) -> str:
 def collect():
     g = Graph().parse(str(BRIDGE), format="turtle")
     ext = lambda o: isinstance(o, URIRef) and not str(o).startswith(HG)
+    deprecated = set(g.subjects(OWL.deprecated, None))
     eqc = [(str(s), str(o)) for s, _, o in g.triples((None, OWL.equivalentClass, None)) if ext(o)]
     sc = [(str(s), str(o)) for s, _, o in g.triples((None, RDFS.subClassOf, None))
-          if ext(o) and str(s).startswith(HG)]
+          if ext(o) and str(s).startswith(HG) and s not in deprecated]
     return eqc, sc
 
 
@@ -103,9 +109,10 @@ def main():
     html = (HTML.replace("NODES", json.dumps(nodes)).replace("EDGES", json.dumps(edges))
             .replace("{{", "{").replace("}}", "}"))   # template used doubled braces
     (HERE / "alignment_graph.html").write_text(html)
+    MODULE_COPY.write_text(html)
     (HERE / "alignment_graph.dot").write_text(dot(nodes, edges))
     hg = sum(1 for n in nodes if n["group"] == "hg")
-    print(f"wrote alignment_graph.html and alignment_graph.dot  "
+    print(f"wrote alignment_graph.html, alignment_graph.dot and the module copy  "
           f"({hg} HG nodes, {len(nodes)-hg} external nodes, "
           f"{len(eqc)} equivalentClass + {len(sc)} subClassOf edges)")
 

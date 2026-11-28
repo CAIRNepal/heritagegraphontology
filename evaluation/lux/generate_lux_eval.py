@@ -15,6 +15,13 @@ core reuses C directly (declares it as a class) or some HeritageGraph class is
 rdfs:subClassOf+ / owl:equivalentClass C in core + module. The endpoint only
 supplies per-class instance counts (E1) and the migrated graph (E3).
 
+The endpoint is the pilot's Oxigraph store, which is access-restricted (HTTP
+Basic authentication): live mode reads the credentials from LUX_SPARQL_USER and
+LUX_SPARQL_PASSWORD, and the endpoint and migrated-graph IRIs can be overridden
+with LUX_SPARQL_ENDPOINT and LUX_E3_GRAPH. The pilot's migrated graph uses the
+pre-1.0.0 namespace (https://w3id.org/heritagegraph/imported/lux); its
+w3id-namespace types are read as hg: terms.
+
 Usage:
   python evaluation/lux/generate_lux_eval.py            # live endpoint
   python evaluation/lux/generate_lux_eval.py --offline  # instance counts from the
@@ -22,13 +29,13 @@ Usage:
                                                         # migration_counts_E3.csv snapshot
 """
 from __future__ import annotations
-import argparse, csv, json, ssl, sys, urllib.parse, urllib.request
+import argparse, base64, csv, json, os, ssl, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 from rdflib import Graph, OWL, RDF, RDFS, URIRef
 
 # macOS Python.framework ships without a CA bundle; use certifi if present,
-# else fall back to an unverified context (the endpoint is a public, read-only store).
+# else fall back to an unverified context (the queries are read-only).
 try:
     import certifi
     _SSL = ssl.create_default_context(cafile=certifi.where())
@@ -39,9 +46,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CORE = ROOT / "ontology" / "HeritageGraph.ttl"
 BRIDGE = ROOT / "heritagegraph-lux-migration" / "alignment" / "heritagegraph-lux-alignment.ttl"
-ENDPOINT = "https://semihyumusak.com.tr/oxigraph/query"
+ENDPOINT = os.environ.get("LUX_SPARQL_ENDPOINT", "https://semihyumusak.com.tr/oxigraph/query")
+# Migrated graph of the May 2026 pilot (written by the pre-1.0.0 module, w3id namespace).
+E3_GRAPH = os.environ.get("LUX_E3_GRAPH", "https://w3id.org/heritagegraph/imported/lux")
+LEGACY_HG = "https://w3id.org/heritagegraph/"   # pre-1.0.0 namespace of the pilot's types
 HG = "https://cair-nepal.org/heritagegraph/"
 CRM = "http://www.cidoc-crm.org/cidoc-crm/"
+HG_DIRECT = URIRef(HG + "alignmentLuxDirectlyReuses")
 NAMESPACES = {
     "hg:": HG, "crm:": CRM,
     "sci:": "http://www.ics.forth.gr/isl/CRMsci/",   # as in the Linked Art context LUX is serialised with
@@ -49,15 +60,18 @@ NAMESPACES = {
     "la:": "https://linked.art/ns/terms/",
 }
 # Types the migrated graph on the endpoint carries from the pre-1.0.0 module
-# (aliases of classes the v1.0.0 core reuses directly) -> v1.0.0 class.
+# (aliases of classes the 1.1.0 core reuses directly) -> 1.1.0 class.
 LEGACY_TYPES = {
     "hg:Person": "crm:E21_Person",
     "hg:Place": "crm:E53_Place",
     "hg:HumanMadeObject": "crm:E22_Human-Made_Object",
+    "hg:Group": "crm:E74_Group",   # module wrapper, deprecated in 1.1.0
 }
 
 
 def short(u: str) -> str:
+    if u.startswith(LEGACY_HG):          # pilot data: same local names, older namespace
+        u = HG + u[len(LEGACY_HG):]
     for p, ns in NAMESPACES.items():
         if u.startswith(ns):
             return p + u[len(ns):]
@@ -78,6 +92,10 @@ def sparql(query: str) -> list[dict]:
         headers={"Accept": "application/sparql-results+json",
                  "Content-Type": "application/x-www-form-urlencoded",
                  "User-Agent": "curl/8.4 (heritagegraph-eval)"})
+    user, pw = os.environ.get("LUX_SPARQL_USER"), os.environ.get("LUX_SPARQL_PASSWORD")
+    if user and pw:
+        req.add_header("Authorization",
+                       "Basic " + base64.b64encode(f"{user}:{pw}".encode()).decode())
     with urllib.request.urlopen(req, timeout=120, context=_SSL) as r:
         return json.load(r)["results"]["bindings"]
 
@@ -102,9 +120,12 @@ def e3_counts(offline: bool) -> list[tuple[str, int]]:
         with (HERE / "migration_counts_E3.csv").open() as f:
             return [(LEGACY_TYPES.get(r["v1_class"], r["v1_class"]), int(r["instances"]))
                     for r in csv.DictReader(f)]
-    rows = sparql("""SELECT ?t (COUNT(?s) AS ?n) WHERE {
-      GRAPH <https://cair-nepal.org/heritagegraph/imported/lux> { ?s a ?t } }
+    rows = sparql(f"""SELECT ?t (COUNT(?s) AS ?n) WHERE {{
+      GRAPH <{E3_GRAPH}> {{ ?s a ?t }} }}
       GROUP BY ?t ORDER BY DESC(?n)""")
+    if not rows:
+        sys.exit(f"no typed nodes in graph <{E3_GRAPH}>; refusing to overwrite "
+                 "migration_counts_E3.csv with an empty table (set LUX_E3_GRAPH)")
     return [(LEGACY_TYPES.get(short(b["t"]["value"]), short(b["t"]["value"])),
              int(b["n"]["value"])) for b in rows]
 
@@ -135,8 +156,9 @@ def module_stats(bridge: Graph, core: Graph) -> dict:
         "equivalentProperty": count(OWL.equivalentProperty),
         "subClassOf": count(RDFS.subClassOf),
         "subPropertyOf": count(RDFS.subPropertyOf),
-        "crm_reused_by_core": sorted(short(str(c)) for c in core.subjects(RDF.type, OWL.Class)
-                                     if str(c).startswith(CRM)),
+        "crm_used_by_core": sorted(short(str(c)) for c in core.subjects(RDF.type, OWL.Class)
+                                   if str(c).startswith(CRM)),
+        "crm_reused_directly": sorted(short(str(o)) for o in bridge.objects(None, HG_DIRECT)),
     }
 
 
@@ -157,19 +179,30 @@ def main():
     merged = core + bridge
 
     counts = instance_counts(args.offline)
-    cov = [(c, n, "YES" if covered(merged, core, expand(c)) else "NO") for c, n in counts]
+    cov = [(c, n, "YES" if covered(merged, core, expand(c)) else "NO",
+            "core" if (expand(c), RDF.type, OWL.Class) in core else "module")
+           for c, n in counts]
     e3 = e3_counts(args.offline)
     eqc = sorted((short(str(s)), short(str(o))) for s, o in bridge.subject_objects(OWL.equivalentClass))
     eqp = sorted((short(str(s)), short(str(o))) for s, o in bridge.subject_objects(OWL.equivalentProperty))
     stats = module_stats(bridge, core)
 
-    write_csv(HERE / "coverage_E1.csv", ["lux_class", "instances", "covered"], cov)
+    write_csv(HERE / "coverage_E1.csv", ["lux_class", "instances", "covered", "via"], cov)
     write_csv(HERE / "migration_counts_E3.csv", ["v1_class", "instances"], e3)
     write_csv(HERE / "crm_mapping.csv", ["hg_term", "axiom", "crm_term"],
               [(s, "equivalentClass", o) for s, o in eqc] + [(s, "equivalentProperty", o) for s, o in eqp])
 
-    n_cls = len(cov); n_cov = sum(1 for _, _, c in cov if c == "YES")
-    inst = sum(n for _, n, _ in cov); inst_cov = sum(n for _, n, c in cov if c == "YES")
+    n_cls = len(cov); n_cov = sum(1 for _, _, c, _ in cov if c == "YES")
+    inst = sum(n for _, n, _, _ in cov); inst_cov = sum(n for _, n, c, _ in cov if c == "YES")
+    core_rows = [(c, n) for c, n, cv, via in cov if cv == "YES" and via == "core"]
+    mod_rows = [(c, n) for c, n, cv, via in cov if cv == "YES" and via == "module"]
+    n_core, i_core = len(core_rows), sum(n for _, n in core_rows)
+    direct = set(stats["crm_reused_directly"])
+    dir_rows = [(c, n) for c, n in core_rows if c in direct]
+    sub_rows = [(c, n) for c, n in core_rows if c not in direct]
+    n_dir, i_dir = len(dir_rows), sum(n for _, n in dir_rows)
+    n_sub, i_sub = len(sub_rows), sum(n for _, n in sub_rows)
+    n_mod, i_mod = len(mod_rows), sum(n for _, n in mod_rows)
     migrated = sum(n for _, n in e3)
     source = ("the committed snapshot of the live endpoint" if args.offline
               else f"the live endpoint `{ENDPOINT}`")
@@ -184,31 +217,41 @@ def main():
              f"class types instantiated in LUX have a HeritageGraph target "
              f"(**{100*n_cov/n_cls:.1f}%**); **{inst_cov:,}/{inst:,}** typed instances covered "
              f"(**{100*inst_cov/inst:.2f}%**).")
-    L.append(f"- **E3 Migration:** {migrated:,} LUX records re-typed into {len(e3)} HeritageGraph classes "
-             "in graph `…/imported/lux` (a pilot run with the pre-1.0.0 module; not part of the paper's evaluation).")
+    L.append(f"  - **{n_core}** class types ({i_core:,} instances, {100*i_core/inst:.1f}%) are CIDOC-CRM "
+             f"classes the core uses: {n_dir} ({i_dir:,} instances) it reuses directly as its own classes, "
+             f"and {n_sub} ({i_sub:,} instances; {', '.join(f'`{c}`' for c, _ in sub_rows)}) it uses as "
+             "superclasses of its own classes.")
+    L.append(f"  - **{n_mod}** class types ({i_mod:,} instances, {100*i_mod/inst:.1f}%) are covered only "
+             "through `hg:` classes that the LUX module defines (the core alone covers none of them).")
+    L.append("  - Coverage is structural: every LUX type has a place in the alignment; a subclass link "
+             "does not make LUX instances HeritageGraph instances.")
+    L.append(f"- **E3 Migration:** {migrated:,} LUX entities (typed nodes) re-typed into {len(e3)} HeritageGraph classes "
+             "in the pilot's migrated graph (a May 2026 pilot run with the pre-1.0.0 module; not reproducible "
+             "from the release, so the paper reports it as a dated record, not a benchmark).")
     L.append(f"- **E4 Mapping:** {stats['equivalentClass']} `owl:equivalentClass` + "
              f"{stats['equivalentProperty']} `owl:equivalentProperty` axioms to CIDOC-CRM.")
     L.append(f"- **Module:** {stats['triples']} triples; {stats['subClassOf']} `rdfs:subClassOf`, "
              f"{stats['subPropertyOf']} `rdfs:subPropertyOf`. The core reuses "
-             f"{len(stats['crm_reused_by_core'])} CIDOC-CRM class IRIs directly "
-             f"({', '.join(stats['crm_reused_by_core'])}).\n")
+             f"{len(stats['crm_reused_directly'])} CIDOC-CRM classes directly as its own classes "
+             f"({', '.join(stats['crm_reused_directly'])}) and declares "
+             f"{len(stats['crm_used_by_core'])} CIDOC-CRM classes in all.\n")
 
     L.append("## E1 — Coverage of external classes present in LUX\n")
-    L.append("| LUX class (instantiated) | Instances | HG target |")
-    L.append("|---|--:|:--:|")
-    for c, n, cv in cov:
-        L.append(f"| `{c}` | {n:,} | {cv} |")
+    L.append("| LUX class (instantiated) | Instances | HG target | Covered via |")
+    L.append("|---|--:|:--:|:--:|")
+    for c, n, cv, via in cov:
+        L.append(f"| `{c}` | {n:,} | {cv} | {via} |")
 
     L.append("\n## E3 — Migrated instances per HeritageGraph class\n")
-    L.append("| v1.0.0 class | Instances |")
+    L.append("| 1.1.0 class | Instances |")
     L.append("|---|--:|")
     for c, n in e3:
         L.append(f"| `{c}` | {n:,} |")
     L.append(f"| **total** | **{migrated:,}** |")
     L.append("\nThe migrated graph on the endpoint was produced with the pre-1.0.0 module, "
-             "which typed persons, places, and human-made objects with HeritageGraph aliases "
-             "of the CIDOC-CRM classes the v1.0.0 core reuses directly; they are reported here "
-             "under the v1.0.0 class.")
+             "which typed persons, places, human-made objects and groups with HeritageGraph aliases "
+             "of CIDOC-CRM classes that the 1.1.0 core reuses directly; they are reported here "
+             "under the 1.1.0 class.")
 
     L.append("\n## E4 — HeritageGraph ↔ CIDOC-CRM equivalence axioms\n")
     L.append("| HeritageGraph term | Axiom | CIDOC-CRM term |")
@@ -223,10 +266,13 @@ def main():
           f"crm_mapping.csv ({len(eqc)+len(eqp)} rows), LUX_EVALUATION.md")
     print(f"E1 coverage: {n_cov}/{n_cls} class types ({100*n_cov/n_cls:.1f}%), "
           f"{inst_cov:,}/{inst:,} instances ({100*inst_cov/inst:.2f}%) | E3 migrated: {migrated:,}")
+    print(f"  via core classes: {n_core} class types, {i_core:,} instances "
+          f"({n_dir} reused directly, {i_dir:,}; {n_sub} as superclasses, {i_sub:,}); "
+          f"only via module classes: {n_mod} class types, {i_mod:,} instances")
     print(f"module: {stats['triples']} triples, {stats['equivalentClass']} equivalentClass, "
           f"{stats['equivalentProperty']} equivalentProperty, {stats['subClassOf']} subClassOf, "
           f"{stats['subPropertyOf']} subPropertyOf; core reuses "
-          f"{len(stats['crm_reused_by_core'])} CRM classes directly")
+          f"{len(stats['crm_reused_directly'])} CRM classes directly")
     return 0
 
 

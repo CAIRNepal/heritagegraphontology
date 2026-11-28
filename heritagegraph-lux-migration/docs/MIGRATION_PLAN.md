@@ -8,7 +8,7 @@
 
 ## TL;DR
 
-Seven phases — Discovery → Infrastructure → Extraction → Bulk-load → Transformation → Validation → Maintenance. The recommended path uses Oxigraph's native CLI for bulk loading and Python (`pyoxigraph` + `rdflib`) for orchestration and transformation. Full LUX is ~16 M records, ~300–600 M triples after JSON-LD expansion; expect 4-12 hours wall-clock on a 16-core / 64 GB machine. Phase 6 (validation) is the gate — only after the sanity-check returns zero unmapped LUX classes do we declare migration complete.
+Seven phases — Discovery → Infrastructure → Extraction → Bulk-load → Transformation → Validation → Maintenance. The recommended path uses Oxigraph's native CLI for bulk loading and Python (`pyoxigraph` + `rdflib`) for orchestration and transformation. Full LUX is more than 41 M records (Sanderson 2024). The estimates in this plan were sized in May 2026 for an assumed ~16 M records (~300–600 M triples after JSON-LD expansion, 4-12 hours wall-clock on a 16-core / 64 GB machine); scale them by about 2.6 for the full dataset. Phase 6 (validation) is the gate — only after the sanity-check returns zero unmapped LUX classes do we declare migration complete.
 
 > **Strong recommendation: do a 10K-record pilot first**, validate end-to-end, *then* scale to full LUX. The plan below supports both modes. Pilot gates production; expect 1-2 days for pilot, 1 week for full.
 
@@ -22,7 +22,7 @@ Seven phases — Discovery → Infrastructure → Extraction → Bulk-load → T
 |---|---|
 | Top-level entity types | HumanMadeObject, DigitalObject, Person, Group, Place, Event, Activity, Period, Type, Set, LinguisticObject, VisualItem, PropositionalObject — 13 endpoints |
 | Approximate counts (May 2026) | ~5.5 M objects · ~1.2 M persons · ~700 K places · ~3 M concepts · ~150 K sets · ~5 M activities/events |
-| Total records | ~16 M |
+| Total records | more than 41 M (Sanderson 2024); the estimates below assume ~16 M |
 | Avg triples per record | ~25 (after JSON-LD expansion + provenance graphs) |
 | Estimated total triples | 300–600 M |
 | Compressed dump size | 15–35 GB (N-Quads gzipped) |
@@ -43,7 +43,7 @@ We migrate full LUX as the eventual target, but **stage in three rings**:
 
 1. **Pilot (10 K records, ~30 min):** filter LUX to `classified_as` Hindu/Buddhist religious objects via the search API. Validate transform end-to-end and the sanity-check query.
 2. **Domain ring (~50–100 K records, ~3 hours):** South Asian + East Asian religious heritage (Nepal, India, Tibet, Bhutan, China, Japan).
-3. **Full ring (16 M records, ~12 hours):** the rest of LUX.
+3. **Full ring (more than 41 M records; the ~12-hour estimate assumed ~16 M):** the rest of LUX.
 
 Each ring writes to the same target named graph; the pilot's HG instances are not deleted before scaling up — additivity is the rollback strategy.
 
@@ -79,7 +79,7 @@ Keep LUX raw, alignment, HG-native, and HG-imported in separate graphs so we can
 | Graph URI | Contents |
 |---|---|
 | `<https://lux.collections.yale.edu/>` | Raw LUX dump (read-only after load) |
-| `<https://cair-nepal.org/heritagegraph/alignment/lux>` | The 273-triple alignment ontology |
+| `<https://cair-nepal.org/heritagegraph/alignment/lux>` | The alignment ontology (772 triples, v1.1.0) |
 | `<https://cair-nepal.org/heritagegraph/>` | HeritageGraph.ttl + native (Niraj/Nabin's) data |
 | `<https://cair-nepal.org/heritagegraph/imported/lux>` | LUX records transformed into HG instances (this graph is the migration output) |
 
@@ -187,8 +187,8 @@ What each query writes:
 | # | Query | Writes (HG class) | Approx records |
 |---|---|---|---|
 | 1 | Object branch | `crm:E22_Human-Made_Object` | ~5.5 M |
-| 2 | Person branch | `crm:E21_Person` + `hg:Birth`/`hg:Death` | ~1.2 M |
-| 3 | Group branch | `hg:Group` + `hg:Formation`/`hg:Dissolution` | ~150 K |
+| 2 | Person branch | `crm:E21_Person` + `hg:Birth`/`crm:E69_Death` | ~1.2 M |
+| 3 | Group branch | `crm:E74_Group` + `hg:Formation`/`hg:Dissolution` | ~150 K |
 | 4 | Place branch | `crm:E53_Place` | ~700 K |
 | 5 | Concept branch | `hg:Concept`/`crm:E57_Material`/`hg:Language`/… | ~3 M |
 | 6 | Activity branch | 14 HG event subclasses | ~5 M |
@@ -244,10 +244,16 @@ hgi:object/UUID  a crm:E22_Human-Made_Object ;
 | V3 Count parity | per-class counts in LUX vs HG-imported | within ±5 % per class |
 | V4 Property coverage | LUX properties referenced but unaligned | manual review |
 | V5 Spot-check round-trip | random 100 records: full LUX record vs reconstructed HG record | manual diff, no semantic loss |
-| V6 HG-only preserved | HG-only classes (LivingGoddessTenure, SyncreticRelationship, Guthi, …) untouched | counts before == after |
+| V6 HG-only preserved | HG-only classes (KumariTenure, SyncreticRelationship, Guthi, …) untouched | counts before == after |
 | V7 SHACL constraints | run any SHACL shapes Niraj/Nabin defined | 0 violations |
 
 ### 6.1 Sanity check (V1) — the critical query
+
+Simplified. The query actually run (`queries/validation_queries.sparql`, V1) also accepts
+`skos:closeMatch` / `skos:broadMatch` from an `hg:` class, the schema-level
+`hg:alignmentLuxDirectlyReuses` marker for the 15 CIDOC-CRM classes HeritageGraph reuses
+directly, and instances already in the imported graph. Since 1.1.0 the alignment states no
+`owl:equivalentClass`, so that branch never fires.
 
 ```sparql
 SELECT DISTINCT ?luxClass (COUNT(?x) AS ?instances)
