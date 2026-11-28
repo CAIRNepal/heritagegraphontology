@@ -496,10 +496,10 @@ Source(s) that mention/document this entity: the normative way to cite a source 
 
 | | |
 |---|---|
-| Domain | [Architectural Structure](classes.md#architecturalstructure); [Syncretic Relationship](classes.md#syncreticrelationship) |
+| Domain | [Syncretic Relationship](classes.md#syncreticrelationship); [Architectural Structure](classes.md#architecturalstructure) |
 | Range | [Data Source](classes.md#datasource) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Syncretic Relationship](classes.md#syncreticrelationship) |
-| domainIncludes | hg:ArchitecturalStructure; hg:SyncreticRelationship |
+| domainIncludes | hg:SyncreticRelationship; hg:ArchitecturalStructure |
 
 ### Duty for
 
@@ -862,7 +862,7 @@ Categorization of the condition state.
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Condition State](classes.md#e3_condition_state) |
-| Range | [Condition Type](classes.md#conditiontype-2) |
+| Range | [Condition Type](classes.md#conditiontype) |
 
 ### Has criterion
 
@@ -937,7 +937,7 @@ The level of precision for a recorded date.
 | | |
 |---|---|
 | Domain | [Time-Span](classes.md#e52_time-span) |
-| Range | [Date Precision](classes.md#dateprecision-2) |
+| Range | [Date Precision](classes.md#dateprecision) |
 
 ### has destruction event
 
@@ -975,7 +975,7 @@ Current physical status of the structure.
 | | |
 |---|---|
 | Domain | [Architectural Structure](classes.md#architecturalstructure) |
-| Range | [Existence Status](classes.md#existencestatus-2) |
+| Range | [Existence Status](classes.md#existencestatus) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure) |
 | domainIncludes | hg:ArchitecturalStructure |
 
@@ -1059,7 +1059,7 @@ Classification of ritual (puja, jatra, consecration).
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Ritual Event](classes.md#ritualevent) |
-| Range | [Ritual Type](classes.md#ritualtype) |
+| Range | [Ritual Type](classes.md#ritualtype-2) |
 | Used in | used in axioms of [Ritual Event](classes.md#ritualevent) |
 | domainIncludes | hg:RitualEvent |
 
@@ -1392,10 +1392,10 @@ Guthi organization managing this structure or ritual.
 
 | | |
 |---|---|
-| Domain | [Architectural Structure](classes.md#architecturalstructure); [Ritual Event](classes.md#ritualevent) |
+| Domain | [Ritual Event](classes.md#ritualevent); [Architectural Structure](classes.md#architecturalstructure) |
 | Range | [Guthi](classes.md#guthi) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Ritual Event](classes.md#ritualevent) |
-| domainIncludes | hg:ArchitecturalStructure; hg:RitualEvent |
+| domainIncludes | hg:RitualEvent; hg:ArchitecturalStructure |
 
 ### Mandated by
 
