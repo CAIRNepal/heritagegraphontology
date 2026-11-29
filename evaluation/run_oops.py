@@ -2,8 +2,9 @@
 """
 §4.2 — Modeling Quality: OOPS! Pitfall Analysis
 =================================================
-Submits the ontology to the OOPS! web service (https://oops.linkeddata.es/)
-and saves the XML response + a human-readable summary.
+Submits the ontology to the OOPS! web service (https://oops.linkeddata.es/, or
+the instance named by the OOPS_URL environment variable) and saves the XML
+response + a human-readable summary.
 
 If the OOPS! service is unavailable, falls back to a local heuristic
 pitfall scan covering the most common issues:
@@ -41,7 +42,9 @@ SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 HG = Namespace("https://cair-nepal.org/heritagegraph/")
 DCT = Namespace("http://purl.org/dc/terms/")
 
-OOPS_URL = "https://oops.linkeddata.es/rest"
+# OOPS_URL can point to a local instance of the service when the public one is
+# down, e.g. the OOPS! authors' Docker image (see evaluation/oops/README.md).
+OOPS_URL = os.environ.get("OOPS_URL", "https://oops.linkeddata.es/rest")
 
 # ---------------------------------------------------------------------------
 
