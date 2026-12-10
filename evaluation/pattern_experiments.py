@@ -398,8 +398,9 @@ ex:D1 a hg:Deity ; rdfs:label "d1" . ex:D2 a hg:Deity ; rdfs:label "d2" .
 ex:P a crm:E21_Person ; rdfs:label "p" . ex:H a hg:KumariHouse ; rdfs:label "h" .
 ex:TS a crm:E52_Time-Span .""", format="turtle")
     c_hg, _, _ = validate(bad, shacl_graph=shapes, ont_graph=ont, inference="none")
-    # the CRM idiom can carry the rule too, with a SHACL-SPARQL constraint on
-    # activities whose participant acts in the role of the Kumari office
+    # the CRM idiom can carry the rule too, with a constraint on activities whose
+    # participant acts in the role of the Kumari office (SHACL-SPARQL here; SHACL
+    # Core can state it as well)
     CRM_SHAPE = """@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix b: <https://cair-nepal.org/heritagegraph/example/baseline/> .
@@ -416,8 +417,8 @@ b:OneDeityShape a sh:NodeShape ; sh:targetClass crm:E7_Activity ;
     c_crm_ok, _, _ = validate(crm_ok, shacl_graph=crm_shapes, inference="none")
     c_crm, _, _ = validate(crm_bad, shacl_graph=crm_shapes, inference="none")
     print(f"\n'one deity per tenure': HeritageGraph's published shape catches two deities "
-          f"(conforms={c_hg}). The CRM idiom can enforce it too, but only with a SHACL-SPARQL "
-          f"constraint the data publisher writes over the role reification "
+          f"(conforms={c_hg}). The CRM idiom can enforce it too, with a "
+          f"constraint that the data publisher writes over the role reification "
           f"(two influences conforms={c_crm}; one influence conforms={c_crm_ok}). The difference "
           f"is that HeritageGraph ships the rule; expressiveness is equal.")
     ok &= (not c_hg) and (not c_crm) and c_crm_ok
