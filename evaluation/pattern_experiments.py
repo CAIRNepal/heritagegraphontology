@@ -619,7 +619,7 @@ ex:Kasthamandap a hg:Sattal ;
     hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> .
 
 ex:Src_Early a hg:DataSource ; rdfs:label "Early gazetteer attribution" .
-ex:Src_Slusser a hg:DataSource ; rdfs:label "Slusser, Nepal Mandala (1982)" .
+ex:Src_Slusser a hg:DataSource ; rdfs:label "Slusser and Vajracarya, Two Medieval Nepalese Buildings (1974)" .
 ex:Src_Excavation a hg:DataSource ;
     rdfs:label "Post-earthquake excavation report (2019)" .
 
