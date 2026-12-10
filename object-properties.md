@@ -962,7 +962,7 @@ Kind of endowment event (founding, augmentation, nationalisation, alienation).
 | | |
 |---|---|
 | Domain | [Endowment Event](classes.md#endowmentevent) |
-| Range | [Endowment Event Type](classes.md#endowmenteventtype-2) |
+| Range | [Endowment Event Type](classes.md#endowmenteventtype) |
 | Used in | used in axioms of [Endowment Event](classes.md#endowmentevent) |
 | domainIncludes | hg:EndowmentEvent |
 
@@ -989,7 +989,7 @@ Type of Guthi (Si, Jatra, Temple).
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Guthi](classes.md#guthi) |
-| Range | [Guthi Type](classes.md#guthitype) |
+| Range | [Guthi Type](classes.md#guthitype-2) |
 | Used in | used in axioms of [Guthi](classes.md#guthi) |
 | domainIncludes | hg:Guthi |
 
@@ -1392,10 +1392,10 @@ Guthi organization managing this structure or ritual.
 
 | | |
 |---|---|
-| Domain | [Architectural Structure](classes.md#architecturalstructure); [Ritual Event](classes.md#ritualevent) |
+| Domain | [Ritual Event](classes.md#ritualevent); [Architectural Structure](classes.md#architecturalstructure) |
 | Range | [Guthi](classes.md#guthi) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Ritual Event](classes.md#ritualevent) |
-| domainIncludes | hg:ArchitecturalStructure; hg:RitualEvent |
+| domainIncludes | hg:RitualEvent; hg:ArchitecturalStructure |
 
 ### Mandated by
 
