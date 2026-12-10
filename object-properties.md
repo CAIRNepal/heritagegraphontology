@@ -797,10 +797,10 @@ Actor(s) participating in this period, situation or ritual without carrying it o
 
 | | |
 |---|---|
-| Domain | [Ritual Event](classes.md#ritualevent); [Kumari Tenure](classes.md#kumaritenure) |
+| Domain | [Kumari Tenure](classes.md#kumaritenure); [Ritual Event](classes.md#ritualevent) |
 | Range | [Actor](classes.md#e39_actor) |
 | Used in | used in axioms of [Kumari Tenure](classes.md#kumaritenure); used in axioms of [Ritual Event](classes.md#ritualevent) |
-| domainIncludes | hg:RitualEvent; hg:KumariTenure |
+| domainIncludes | hg:KumariTenure; hg:RitualEvent |
 
 ### has access protocol
 
@@ -824,7 +824,7 @@ Architectural style classification.
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Architectural Structure](classes.md#architecturalstructure) |
-| Range | [Architectural Style](classes.md#architecturalstyle) |
+| Range | [Architectural Style](classes.md#architecturalstyle-2) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Temple](classes.md#temple) |
 | domainIncludes | hg:ArchitecturalStructure |
 
@@ -937,7 +937,7 @@ The level of precision for a recorded date.
 | | |
 |---|---|
 | Domain | [Time-Span](classes.md#e52_time-span) |
-| Range | [Date Precision](classes.md#dateprecision) |
+| Range | [Date Precision](classes.md#dateprecision-2) |
 
 ### has destruction event
 
@@ -962,7 +962,7 @@ Kind of endowment event (founding, augmentation, nationalisation, alienation).
 | | |
 |---|---|
 | Domain | [Endowment Event](classes.md#endowmentevent) |
-| Range | [Endowment Event Type](classes.md#endowmenteventtype) |
+| Range | [Endowment Event Type](classes.md#endowmenteventtype-2) |
 | Used in | used in axioms of [Endowment Event](classes.md#endowmentevent) |
 | domainIncludes | hg:EndowmentEvent |
 
@@ -975,7 +975,7 @@ Current physical status of the structure.
 | | |
 |---|---|
 | Domain | [Architectural Structure](classes.md#architecturalstructure) |
-| Range | [Existence Status](classes.md#existencestatus-2) |
+| Range | [Existence Status](classes.md#existencestatus) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure) |
 | domainIncludes | hg:ArchitecturalStructure |
 
@@ -1087,7 +1087,7 @@ The kind of identification that a syncretic relationship records: Equivalence, A
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Syncretic Relationship](classes.md#syncreticrelationship) |
-| Range | [Syncretic Type](classes.md#syncretictype-2) |
+| Range | [Syncretic Type](classes.md#syncretictype) |
 | Used in | used in axioms of [Syncretic Relationship](classes.md#syncreticrelationship) |
 | domainIncludes | hg:SyncreticRelationship |
 

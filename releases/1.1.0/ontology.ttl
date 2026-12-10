@@ -2613,17 +2613,17 @@ hg:Murti a owl:Class ;
     rdfs:label "Murti"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:Consecration ;
             owl:onProperty hg:consecratedByEvent ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:Deity ;
             owl:onProperty hg:isAboutDeity ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:Consecration ;
-            owl:onProperty hg:consecratedByEvent ],
-        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:isAboutDeity ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:consecratedByEvent ],
         hg:IconographicObject ;
     skos:definition "Consecrated image or seat of a deity, figural or aniconic (e.g. a stone, a linga, a pitha), ritually activated to serve as divine presence (not merely depiction)."@en ;
     skos:exactMatch wikidata:Q1781039 ;
@@ -3335,17 +3335,8 @@ hg:KumariRetirementEvent a owl:Class ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:endedTenureOf ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
             owl:allValuesFrom hg:DocumentationActivity ;
             owl:onProperty hg:documentedBy ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariTenure ;
-            owl:onProperty hg:endedTenureOf ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
@@ -3353,8 +3344,17 @@ hg:KumariRetirementEvent a owl:Class ;
             owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:Guthi hg:CasteGroup ) ] crm:E39_Actor ) ] ;
             owl:onProperty hg:performedByGroup ],
         [ a owl:Restriction ;
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariTenure ;
+            owl:onProperty hg:endedTenureOf ],
+        [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:endedTenureOf ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
         hg:KumariLifecycleEvent ;
     skos:broadMatch crm:E7_Activity,
         prov:Activity ;
@@ -3376,9 +3376,6 @@ hg:RitualAssessment a owl:Class ;
             owl:allValuesFrom hg:KumariSelectionEvent ;
             owl:onProperty hg:partOfSelection ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
             owl:allValuesFrom hg:DocumentationActivity ;
             owl:onProperty hg:documentedBy ],
         [ a owl:Restriction ;
@@ -3386,10 +3383,13 @@ hg:RitualAssessment a owl:Class ;
             owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:assessesCandidate ],
+            owl:onProperty hg:partOfSelection ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:partOfSelection ],
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:assessesCandidate ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E21_Person ;
             owl:onProperty hg:assessesCandidate ],
@@ -3426,14 +3426,14 @@ hg:Verification a owl:Class ;
     rdfs:label "Verification"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:verifiedAssertion ],
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:verificationMethod ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E21_Person ;
             owl:onProperty hg:verifiedByExpert ],
         [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:verificationMethod ],
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:verifiedAssertion ],
         hg:DocumentationActivity ;
     skos:broadMatch prov:Activity ;
     skos:definition "Process of cross-checking heritage claims against multiple sources."@en ;
@@ -3632,14 +3632,14 @@ hg:Consecration a owl:Class ;
     rdfs:label "Consecration"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:Deity ;
-            owl:onProperty hg:makesDeityPresent ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:makesDeityPresent ],
-        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:makesDeityPresent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:Deity ;
+            owl:onProperty hg:makesDeityPresent ],
         crm:E7_Activity,
         prov:Activity,
         hg:RitualEvent ;
@@ -3651,43 +3651,43 @@ hg:CustodyPeriod a owl:Class ;
     rdfs:label "Custody Period"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:custodyClosedBy ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:custodyObject ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:custodyOpenedBy ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:custodyHolder ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:PhysicalHeritageThing crm:E22_Human-Made_Object ) ] hg:AssertionSubject ) ] ;
+            owl:onProperty hg:custodyObject ],
+        [ a owl:Restriction ;
             owl:allValuesFrom crm:E39_Actor ;
             owl:onProperty hg:custodyHolder ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E10_Transfer_of_Custody ;
+            owl:onProperty hg:custodyClosedBy ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:custodyHolder ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E10_Transfer_of_Custody ;
+            owl:onProperty hg:custodyOpenedBy ],
         [ a owl:Restriction ;
             owl:allValuesFrom crminf:I2_Belief ;
             owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyClosedBy ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyObject ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyHolder ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyHolder ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyObject ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E10_Transfer_of_Custody ;
-            owl:onProperty hg:custodyOpenedBy ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyOpenedBy ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E10_Transfer_of_Custody ;
-            owl:onProperty hg:custodyClosedBy ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:PhysicalHeritageThing crm:E22_Human-Made_Object ) ] hg:AssertionSubject ) ] ;
             owl:onProperty hg:custodyObject ],
         hg:Tenure ;
     skos:broadMatch crm:E4_Period ;
@@ -3699,41 +3699,41 @@ hg:KumariEnthronementEvent a owl:Class ;
     rdfs:label "Kumari Enthronement Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:confersRole ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:enthronedPerson ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:DocumentationActivity ;
-            owl:onProperty hg:documentedBy ],
-        [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:confersRole ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:boundsTenure ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E21_Person ;
             owl:onProperty hg:enthronedPerson ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariRole ;
-            owl:onProperty hg:confersRole ],
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:enthronedPerson ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:boundsTenure ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariTenure ;
             owl:onProperty hg:boundsTenure ],
         [ a owl:Restriction ;
             owl:allValuesFrom crminf:I2_Belief ;
             owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
+            owl:onProperty hg:confersRole ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:enthronedPerson ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariRole ;
+            owl:onProperty hg:confersRole ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:enthronedPerson ],
+            owl:onProperty hg:boundsTenure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:DocumentationActivity ;
+            owl:onProperty hg:documentedBy ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariTenure ;
+            owl:onProperty hg:boundsTenure ],
         hg:KumariLifecycleEvent ;
     skos:broadMatch crm:E7_Activity,
         prov:Activity ;
@@ -3775,11 +3775,11 @@ hg:SyncreticRelationship a owl:Class ;
     rdfs:label "Syncretic Relationship"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:SyncreticType ;
-            owl:onProperty hg:syncreticType ],
+            owl:allValuesFrom hg:DocumentationActivity ;
+            owl:onProperty hg:documentedBy ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P140_assigned_attribute_to ],
+            owl:onProperty crm:P141_assigned ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:DataSource ;
             owl:onProperty hg:mentionedInSource ],
@@ -3788,10 +3788,10 @@ hg:SyncreticRelationship a owl:Class ;
             owl:onProperty hg:syncreticType ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P141_assigned ],
+            owl:onProperty crm:P140_assigned_attribute_to ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:DocumentationActivity ;
-            owl:onProperty hg:documentedBy ],
+            owl:allValuesFrom hg:SyncreticType ;
+            owl:onProperty hg:syncreticType ],
         crm:E13_Attribute_Assignment,
         prov:Activity ;
     skos:definition "The act of identifying one deity with another across theological frameworks (a CIDOC-CRM E13 Attribute Assignment: P140 the deity identified, P141 the deity it is identified with), recorded with the source that reports it (hg:mentionedInSource)."@en ;
@@ -3871,13 +3871,10 @@ hg:Endowment a owl:Class ;
     rdfs:label "Endowment"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:ArchitecturalStructure hg:RitualEvent hg:Office ) ] hg:AssertionSubject ) ] ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:sustains ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crm:E53_Place ;
-            owl:onProperty hg:endowedLand ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:ArchitecturalStructure hg:RitualEvent hg:Office ) ] hg:AssertionSubject ) ] ;
             owl:onProperty hg:sustains ],
         [ a owl:Restriction ;
             owl:allValuesFrom crminf:I2_Belief ;
@@ -3885,6 +3882,9 @@ hg:Endowment a owl:Class ;
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P105_right_held_by ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E53_Place ;
+            owl:onProperty hg:endowedLand ],
         crm:E72_Legal_Object,
         prov:Entity ;
     skos:definition "Land, income or other property permanently dedicated to sustain a structure, a ritual or festival, or a sacred office, and held by a Guthi. The endowment, not the membership, is what makes a Guthi a trust."@en ;
@@ -3897,11 +3897,11 @@ hg:IconographicObject a owl:Class ;
             owl:allValuesFrom hg:RitualEvent ;
             owl:onProperty hg:participatesInRitual ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:usedBy ],
-        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P108i_was_produced_by ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:usedBy ],
         crm:E22_Human-Made_Object ;
     skos:broadMatch dbo:Artwork ;
     skos:definition "Sacred visual art objects that depict or embody deities through iconographic conventions."@en ;
@@ -3999,19 +3999,13 @@ hg:EndowmentEvent a owl:Class ;
     rdfs:label "Endowment Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:EndowmentEventType ;
             owl:onProperty hg:endowmentEventType ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:concernsEndowment ],
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:concernsEndowment ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:Endowment ;
-            owl:onProperty hg:concernsEndowment ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:EndowmentEventType ;
             owl:onProperty hg:endowmentEventType ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
@@ -4019,21 +4013,27 @@ hg:EndowmentEvent a owl:Class ;
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E39_Actor ;
             owl:onProperty hg:endowmentRecipient ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:concernsEndowment ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:concernsEndowment ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E39_Actor ;
             owl:onProperty hg:endowmentDonor ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
+            owl:allValuesFrom hg:Endowment ;
+            owl:onProperty hg:concernsEndowment ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:endowmentRecipient ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
         crm:E8_Acquisition,
         prov:Activity ;
     skos:definition "Event that founds, augments, nationalises or alienates a Guthi endowment, with its donor or recipient and its date."@en ;
@@ -4051,10 +4051,10 @@ hg:KumariRole a owl:Class ;
     rdfs:label "Kumari Role"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:Deity ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:roleDeity ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:Deity ;
             owl:onProperty hg:roleDeity ],
         hg:RitualOffice ;
     skos:altLabel "Living Goddess"@en,
@@ -4130,20 +4130,20 @@ hg:CalendarSystem a owl:Class ;
     rdfs:label "Calendar System"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:ReligiousTradition ;
-            owl:onProperty hg:isPrimaryForTradition ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty hg:epochDateGregorian ],
-        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:epochDateGregorian ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:integer ;
             owl:onProperty hg:yearOffsetFromGregorian ],
         [ a owl:Restriction ;
+            owl:allValuesFrom hg:ReligiousTradition ;
+            owl:onProperty hg:isPrimaryForTradition ],
+        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:yearOffsetFromGregorian ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty hg:epochDateGregorian ],
         prov:Entity ;
     skos:broadMatch time:TRS ;
     skos:definition "Calendar reckoning system with conversion rules for multi-calendar temporal reasoning."@en ;
@@ -4161,20 +4161,20 @@ hg:Enshrinement a owl:Class ;
     rdfs:label "Enshrinement"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:enshrinedInStructure ],
+        [ a owl:Restriction ;
             owl:allValuesFrom hg:Deity ;
             owl:onProperty hg:enshrinedDeity ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:enshrinedInStructure ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:enshrinedDeity ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:Temple ;
             owl:onProperty hg:enshrinedInStructure ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:enshrinedDeity ],
         crm:E7_Activity,
         prov:Activity,
         hg:RitualEvent ;
@@ -4186,11 +4186,20 @@ hg:Proposition a owl:Class ;
     rdfs:label "Proposition"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:propositionSubject ],
+        [ a owl:Restriction ;
             owl:allValuesFrom xsd:anyURI ;
             owl:onProperty hg:propositionPredicate ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:propositionLiteralValue ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:propositionPredicate ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:AssertionSubject ;
+            owl:onProperty hg:propositionSubject ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:AssertionSubject ;
             owl:onProperty hg:propositionObjectEntity ],
@@ -4199,21 +4208,12 @@ hg:Proposition a owl:Class ;
             owl:onProperty hg:propositionLiteralValue ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:propositionLiteralValue ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:propositionPredicate ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:propositionSubject ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:AssertionSubject ;
-            owl:onProperty hg:propositionSubject ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:propositionObjectEntity ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:propositionSubject ],
         crminf:I4_Proposition_Set,
         prov:Entity ;
@@ -4285,47 +4285,8 @@ hg:HereditaryRoleTenure a owl:Class ;
     rdfs:label "Hereditary Role Tenure"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom crm:E74_Group ;
-            owl:onProperty hg:mandatedBy ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:roleHolder ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:RitualEvent ;
-            owl:onProperty hg:dutyFor ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:tenureOffice ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:roleHolder ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:roleDuty ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:mandatedBy ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:roleDuty ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:succeeds ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:successionRule ],
-        [ a owl:Restriction ;
             owl:allValuesFrom hg:HereditaryRoleTenure ;
             owl:onProperty hg:succeeds ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:TenureEvent ;
-            owl:onProperty hg:tenureOpenedBy ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:TenureEvent ;
             owl:onProperty hg:tenureClosedBy ],
@@ -4333,8 +4294,47 @@ hg:HereditaryRoleTenure a owl:Class ;
             owl:allValuesFrom hg:RitualOffice ;
             owl:onProperty hg:tenureOffice ],
         [ a owl:Restriction ;
+            owl:allValuesFrom hg:RitualEvent ;
+            owl:onProperty hg:dutyFor ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:roleHolder ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:tenureOffice ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:mandatedBy ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:roleHolder ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E74_Group ;
+            owl:onProperty hg:mandatedBy ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:succeeds ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:TenureEvent ;
+            owl:onProperty hg:tenureOpenedBy ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:roleDuty ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:successionRule ],
+        [ a owl:Restriction ;
             owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( crm:E21_Person hg:CasteGroup ) ] crm:E39_Actor ) ] ;
             owl:onProperty hg:roleHolder ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:roleDuty ],
         hg:Tenure ;
     skos:altLabel "Hereditary ritual office"@en ;
     skos:broadMatch crm:E4_Period ;
@@ -4376,50 +4376,50 @@ hg:KumariSelectionEvent a owl:Class ;
     rdfs:label "Kumari Selection Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:SelectionCriterion ;
-            owl:onProperty hg:hasCriterion ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariRole ;
-            owl:onProperty hg:confersRole ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:DocumentationActivity ;
-            owl:onProperty hg:documentedBy ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:initiatedTenure ],
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:selectedPerson ],
+            owl:onProperty hg:initiatedTenure ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:boolean ;
             owl:onProperty hg:isCriticalForFestival ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariRole ;
+            owl:onProperty hg:confersRole ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:KumariTenure ;
             owl:onProperty hg:initiatedTenure ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:confersRole ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E21_Person ;
-            owl:onProperty hg:selectedPerson ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:initiatedTenure ],
+            owl:onProperty hg:isCriticalForFestival ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:selectedPerson ],
+            owl:onProperty hg:confersRole ],
         [ a owl:Restriction ;
             owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:Guthi hg:CasteGroup ) ] crm:E39_Actor ) ] ;
             owl:onProperty hg:performedByGroup ],
         [ a owl:Restriction ;
+            owl:allValuesFrom hg:SelectionCriterion ;
+            owl:onProperty hg:hasCriterion ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:initiatedTenure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:DocumentationActivity ;
+            owl:onProperty hg:documentedBy ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:selectedPerson ],
+        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
-        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:isCriticalForFestival ],
+            owl:onProperty hg:selectedPerson ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E21_Person ;
+            owl:onProperty hg:selectedPerson ],
         hg:KumariLifecycleEvent ;
     skos:broadMatch crm:E7_Activity,
         prov:Activity ;
@@ -4432,7 +4432,7 @@ hg:Tenure a owl:Class ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom hg:TenureEvent ;
-            owl:onProperty hg:tenureOpenedBy ],
+            owl:onProperty hg:tenureClosedBy ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E39_Actor ;
             owl:onProperty hg:tenureHolder ],
@@ -4440,20 +4440,20 @@ hg:Tenure a owl:Class ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:tenureOffice ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
-        [ a owl:Restriction ;
             owl:allValuesFrom hg:Office ;
             owl:onProperty hg:tenureOffice ],
         [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
+        [ a owl:Restriction ;
             owl:allValuesFrom hg:TenureEvent ;
-            owl:onProperty hg:tenureClosedBy ],
+            owl:onProperty hg:tenureOpenedBy ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:tenureHolder ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
         crm:E4_Period,
         prov:Entity ;
     skos:definition "A dated period during which an actor holds an office, a duty or custody of something (a CIDOC-CRM E4 Period), with the events that open and close it. KumariTenure, HereditaryRoleTenure and CustodyPeriod are specialisations; the pattern applies to offices and custody beyond Nepal."@en ;
@@ -4513,14 +4513,14 @@ hg:Guthi a owl:Class ;
     rdfs:label "Guthi"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:RitualEvent ;
-            owl:onProperty hg:performsRitual ],
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:guthiType ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:GuthiType ;
             owl:onProperty hg:guthiType ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:guthiType ],
+            owl:allValuesFrom hg:RitualEvent ;
+            owl:onProperty hg:performsRitual ],
         crm:E74_Group ;
     skos:broadMatch prov:Organization ;
     skos:definition "Endowed trust organization unique to Nepal, managing temples, rituals, and land through hereditary or voluntary membership."@en ;
@@ -4612,71 +4612,71 @@ hg:KumariTenure a owl:Class ;
     rdfs:label "Kumari Tenure"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:residenceStructure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:ArchitecturalStructure ;
+            owl:onProperty hg:residenceStructure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariSelectionEvent ;
+            owl:onProperty hg:selectedThrough ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:DocumentationActivity ;
             owl:onProperty hg:documentedBy ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:residenceStructure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:Deity ;
             owl:onProperty hg:embodiedDeity ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariSelectionEvent ;
-            owl:onProperty hg:selectedThrough ],
+            owl:allValuesFrom hg:KumariRetirementEvent ;
+            owl:onProperty hg:retiredThrough ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:enthronedThrough ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:hadParticipant ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:KumariRole ;
             owl:onProperty hg:assumesRole ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:embodiedDeity ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E74_Group ;
-            owl:onProperty hg:supportedByInstitution ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:assumesRole ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:ArchitecturalStructure ;
-            owl:onProperty hg:residenceStructure ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariEnthronementEvent ;
-            owl:onProperty hg:enthronedThrough ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E21_Person ;
             owl:onProperty hg:tenureHolder ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:tenureHolder ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:selectedThrough ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:Deity ;
+            owl:allValuesFrom hg:KumariEnthronementEvent ;
+            owl:onProperty hg:enthronedThrough ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E74_Group ;
+            owl:onProperty hg:supportedByInstitution ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:retiredThrough ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:enthronedThrough ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:assumesRole ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:embodiedDeity ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:tenureHolder ],
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:embodiedDeity ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:residenceStructure ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:retiredThrough ],
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:tenureHolder ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:hadParticipant ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:residenceStructure ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariRetirementEvent ;
-            owl:onProperty hg:retiredThrough ],
         hg:Tenure ;
     skos:altLabel "Living Goddess Tenure"@en ;
     skos:broadMatch crm:E4_Period ;
@@ -4689,45 +4689,45 @@ hg:DataSource a owl:Class ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
-            owl:onProperty hg:resourceType ],
+            owl:onProperty hg:persistentIdentifier ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:resourceType ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
             owl:onProperty hg:sourcePublisher ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:sourceCitation ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:identifierScheme ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:publicationTimespan ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E39_Actor ;
             owl:onProperty hg:sourceCreator ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:sourceUrl ],
+            owl:onProperty hg:resourceType ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:sourceCitation ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
-            owl:onProperty hg:sourceUrl ],
+            owl:onProperty hg:identifierScheme ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E52_Time-Span ;
             owl:onProperty hg:publicationTimespan ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:sourceUrl ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E39_Actor ;
             owl:onProperty hg:sourcePublisher ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
-            owl:onProperty hg:identifierScheme ],
+            owl:onProperty hg:resourceType ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:persistentIdentifier ],
+            owl:onProperty hg:publicationTimespan ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:identifierScheme ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
+            owl:onProperty hg:sourceUrl ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:persistentIdentifier ],
         crm:E73_Information_Object,
         prov:Entity ;
@@ -4738,17 +4738,17 @@ hg:DocumentationActivity a owl:Class ;
     rdfs:label "Documentation Activity"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:usedMethod ],
-        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:usedEquipment ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:AssertionSubject ;
             owl:onProperty hg:documents ],
         [ a owl:Restriction ;
             owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:usedEquipment ],
+            owl:onProperty hg:usedMethod ],
         crm:E7_Activity,
         prov:Activity ;
     skos:definition "Activity that records information about a heritage entity or event and may generate information objects or assertions. It aligns CIDOC CRM documentation practices with prov:Activity."@en ;
@@ -4759,11 +4759,11 @@ hg:Deity a owl:Class ;
     rdfs:label "Deity"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:ReligiousTradition ;
-            owl:onProperty hg:hasReligiousTradition ],
-        [ a owl:Restriction ;
             owl:allValuesFrom hg:RitualEvent ;
             owl:onProperty hg:isInvokedInRitual ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:ReligiousTradition ;
+            owl:onProperty hg:hasReligiousTradition ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:Enshrinement ;
             owl:onProperty hg:isEnshrinedThroughEvent ],
@@ -4806,50 +4806,50 @@ hg:ArchitecturalStructure a owl:Class ;
     rdfs:label "Architectural Structure"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom hg:DataSource ;
+            owl:onProperty hg:mentionedInSource ],
+        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:hasArchitecturalStyle ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:lastKnownExistenceDate ],
+            owl:allValuesFrom crm:E6_Destruction ;
+            owl:onProperty hg:destructionEvent ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:StructureType ;
             owl:onProperty hg:structureType ],
         [ a owl:Restriction ;
+            owl:allValuesFrom hg:Guthi ;
+            owl:onProperty hg:managedByGuthi ],
+        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:destructionEvent ],
+            owl:onProperty crm:P108i_was_produced_by ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:existenceStatus ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:dateTime ;
             owl:onProperty hg:lastKnownExistenceDate ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:destructionEvent ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:lastKnownExistenceDate ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E53_Place ;
+            owl:onProperty hg:hypothesizedLocation ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:ReligiousTradition ;
+            owl:onProperty hg:hasReligiousTradition ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:ArchitecturalStyle ;
             owl:onProperty hg:hasArchitecturalStyle ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:ExistenceStatus ;
             owl:onProperty hg:existenceStatus ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:DataSource ;
-            owl:onProperty hg:mentionedInSource ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:Guthi ;
-            owl:onProperty hg:managedByGuthi ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:existenceStatus ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E53_Place ;
-            owl:onProperty hg:hypothesizedLocation ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E6_Destruction ;
-            owl:onProperty hg:destructionEvent ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:ReligiousTradition ;
-            owl:onProperty hg:hasReligiousTradition ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P108i_was_produced_by ],
         crm:E22_Human-Made_Object ;
     skos:closeMatch schema1:Place ;
     skos:definition "Physical structures built for religious, social, or civic purposes. Links to events of production, use, custody, and documentation."@en ;
@@ -4883,23 +4883,26 @@ hg:RitualEvent a owl:Class ;
     rdfs:label "Ritual Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:Guthi hg:CasteGroup ) ] crm:E39_Actor ) ] ;
+            owl:onProperty hg:performedByGroup ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:recurrencePattern ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:Deity ;
+            owl:onProperty hg:invokesDeity ],
+        [ a owl:Restriction ;
             owl:allValuesFrom hg:Guthi ;
             owl:onProperty hg:managedByGuthi ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:DocumentationActivity ;
             owl:onProperty hg:documentedBy ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:RitualType ;
-            owl:onProperty hg:ritualType ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:Guthi hg:CasteGroup ) ] crm:E39_Actor ) ] ;
-            owl:onProperty hg:performedByGroup ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:endPlace ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom crm:E53_Place ;
             owl:onProperty hg:startPlace ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:ritualType ],
@@ -4908,31 +4911,28 @@ hg:RitualEvent a owl:Class ;
             owl:onProperty hg:routePlaces ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:Deity ;
-            owl:onProperty hg:invokesDeity ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:lunarDateTithi ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:routeDescription ],
+            owl:onProperty hg:startPlace ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E39_Actor ;
             owl:onProperty hg:hadParticipant ],
         [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:recurrencePattern ],
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:endPlace ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crm:E53_Place ;
-            owl:onProperty hg:startPlace ],
+            owl:allValuesFrom hg:RitualType ;
+            owl:onProperty hg:ritualType ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:routeDescription ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E53_Place ;
             owl:onProperty hg:endPlace ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:lunarDateTithi ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
         crm:E7_Activity,
         prov:Activity ;
     skos:definition "Intentional ritual activity that activates sacred space, invokes deities, and binds social groups. An instance is one dated occurrence (one CIDOC-CRM E7 with at most one time-span), e.g. the Indra Jatra of 2025; the recurring practice it belongs to (annual, by lunar date) is described by hg:recurrencePattern and hg:lunarDateTithi, not by the instance's time-span."@en ;
@@ -4972,13 +4972,28 @@ hg:ontology a owl:Ontology ;
     skos:definition "An event-centric LinkML schema for representing cultural heritage information, aligned with CIDOC-CRM and PROV-O through exact/broad mappings and subproperty bridges, enabling provenance tracking and ritual-spatial-temporal reasoning."@en .
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/RitualType#Abhisheka> <https://cair-nepal.org/heritagegraph/RitualType#Bhajan> <https://cair-nepal.org/heritagegraph/RitualType#ChariotProcession> <https://cair-nepal.org/heritagegraph/RitualType#Circumambulation> <https://cair-nepal.org/heritagegraph/RitualType#DeinstallationRitual> <https://cair-nepal.org/heritagegraph/RitualType#Homa> <https://cair-nepal.org/heritagegraph/RitualType#InstallationRitual> <https://cair-nepal.org/heritagegraph/RitualType#Jatra> <https://cair-nepal.org/heritagegraph/RitualType#KamyaPuja> <https://cair-nepal.org/heritagegraph/RitualType#MaskedPerformance> <https://cair-nepal.org/heritagegraph/RitualType#NaimittikaPuja> <https://cair-nepal.org/heritagegraph/RitualType#NityaPuja> <https://cair-nepal.org/heritagegraph/RitualType#ProcessionRitual> <https://cair-nepal.org/heritagegraph/RitualType#ProcessionalMovement> <https://cair-nepal.org/heritagegraph/RitualType#RelicTour> <https://cair-nepal.org/heritagegraph/RitualType#ReturningRitual> <https://cair-nepal.org/heritagegraph/RitualType#RitualConsecration> <https://cair-nepal.org/heritagegraph/RitualType#Vrata> <https://cair-nepal.org/heritagegraph/RitualType#Yagna> ) .
+    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/EndowmentEventType#Alienation> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Augmentation> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Founding> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Nationalisation> ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Chaitya> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Dome> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Shikhara> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Stupa> ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/SyncreticType#Appropriation> <https://cair-nepal.org/heritagegraph/SyncreticType#Equivalence> <https://cair-nepal.org/heritagegraph/SyncreticType#Fusion> <https://cair-nepal.org/heritagegraph/SyncreticType#Historical> ) .
 
 [] a owl:AllDifferent ;
     owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/ExistenceStatus#Destroyed> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Extant> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Hypothetical> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Lost> <https://cair-nepal.org/heritagegraph/ExistenceStatus#PartiallyExtant> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Reconstructed> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Unknown> ) .
 
 [] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/DatePrecision#Century> <https://cair-nepal.org/heritagegraph/DatePrecision#Circa> <https://cair-nepal.org/heritagegraph/DatePrecision#Decade> <https://cair-nepal.org/heritagegraph/DatePrecision#Exact> <https://cair-nepal.org/heritagegraph/DatePrecision#Month> <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ) .
+
+[] a owl:AllDifferent ;
     owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/AccessProtocol#CommunityUseOnly> <https://cair-nepal.org/heritagegraph/AccessProtocol#InitiatesOnly> <https://cair-nepal.org/heritagegraph/AccessProtocol#Open> <https://cair-nepal.org/heritagegraph/AccessProtocol#Seasonal> <https://cair-nepal.org/heritagegraph/AccessProtocol#SecretSacred> ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/GuthiType#JatraGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#NashaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#PujaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#RajGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SanGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SanaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SiGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#TempleGuthi> ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/RitualType#Abhisheka> <https://cair-nepal.org/heritagegraph/RitualType#Bhajan> <https://cair-nepal.org/heritagegraph/RitualType#ChariotProcession> <https://cair-nepal.org/heritagegraph/RitualType#Circumambulation> <https://cair-nepal.org/heritagegraph/RitualType#DeinstallationRitual> <https://cair-nepal.org/heritagegraph/RitualType#Homa> <https://cair-nepal.org/heritagegraph/RitualType#InstallationRitual> <https://cair-nepal.org/heritagegraph/RitualType#Jatra> <https://cair-nepal.org/heritagegraph/RitualType#KamyaPuja> <https://cair-nepal.org/heritagegraph/RitualType#MaskedPerformance> <https://cair-nepal.org/heritagegraph/RitualType#NaimittikaPuja> <https://cair-nepal.org/heritagegraph/RitualType#NityaPuja> <https://cair-nepal.org/heritagegraph/RitualType#ProcessionRitual> <https://cair-nepal.org/heritagegraph/RitualType#ProcessionalMovement> <https://cair-nepal.org/heritagegraph/RitualType#RelicTour> <https://cair-nepal.org/heritagegraph/RitualType#ReturningRitual> <https://cair-nepal.org/heritagegraph/RitualType#RitualConsecration> <https://cair-nepal.org/heritagegraph/RitualType#Vrata> <https://cair-nepal.org/heritagegraph/RitualType#Yagna> ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( [ a owl:Class ;
@@ -4987,24 +5002,9 @@ hg:ontology a owl:Ontology ;
                 owl:unionOf ( hg:CasteGroup hg:Guthi hg:StateHeritageAuthority ) ] hg:DataSource hg:Tenure [ a owl:Class ;
                 owl:unionOf ( hg:ArchitecturalElement hg:ArchitecturalStructure hg:IconographicObject hg:PhysicalHeritageThing ) ] ) .
 
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/GuthiType#JatraGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#NashaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#PujaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#RajGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SanGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SanaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SiGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#TempleGuthi> ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/SyncreticType#Appropriation> <https://cair-nepal.org/heritagegraph/SyncreticType#Equivalence> <https://cair-nepal.org/heritagegraph/SyncreticType#Fusion> <https://cair-nepal.org/heritagegraph/SyncreticType#Historical> ) .
+[] a owl:AllDisjointClasses ;
+    owl:members ( hg:CalendarSystem hg:Deity hg:Office hg:Proposition hg:ReligiousTradition hg:SelectionCriterion hg:StructureType ) .
 
 [] a owl:AllDifferent ;
     owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/ConditionType#Damaged> <https://cair-nepal.org/heritagegraph/ConditionType#Good> <https://cair-nepal.org/heritagegraph/ConditionType#Restored> <https://cair-nepal.org/heritagegraph/ConditionType#Ruined> ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/EndowmentEventType#Alienation> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Augmentation> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Founding> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Nationalisation> ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/DatePrecision#Century> <https://cair-nepal.org/heritagegraph/DatePrecision#Circa> <https://cair-nepal.org/heritagegraph/DatePrecision#Decade> <https://cair-nepal.org/heritagegraph/DatePrecision#Exact> <https://cair-nepal.org/heritagegraph/DatePrecision#Month> <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Chaitya> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Dome> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Shikhara> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Stupa> ) .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( hg:CalendarSystem hg:Deity hg:Office hg:Proposition hg:ReligiousTradition hg:SelectionCriterion hg:StructureType ) .
 
