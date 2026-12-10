@@ -9,7 +9,7 @@ events, query size). Together they back the pattern claims of the evaluation.
 
 Subcommands (default: all):
   ablation       event-mediated representation vs. static property attachment
-  tenure         KumariTenure vs. the CIDOC-CRM role idiom and Wikidata P39 qualifiers
+  tenure         KumariTenure vs. two CIDOC-CRM encodings and Wikidata P39 qualifiers
   sameas         reified SyncreticRelationship vs. owl:sameAs identity collapse
   custodianship  custody periods, endowment and hereditary office (exact answers)
   supersession   belief supersession chain + structured Proposition content
@@ -172,7 +172,11 @@ def run_tenure() -> int:
          with P4 time-span, P7 place, P15 "was influenced by" for the deity (CRM
          has no embodiment property) and opening/closing E5 events linked by
          P182.
-      C. Wikidata qualifier model: position held (P39) on a statement node
+      C. CIDOC-CRM typed activity: the same E7 typed with the office (crm:P2),
+         carried out by the holder (plain crm:P14), with the institution as a
+         participant (crm:P11). It is the shorter CRM encoding: no role is
+         reified, so it does not say in which role each actor takes part.
+      D. Wikidata qualifier model: position held (P39) on a statement node
          with start time (P580), end time (P582), end cause (P1534), location
          (P276) and "represents" (P1268) for the deity.
     For each question the report gives whether each arm's answer matches the
@@ -218,6 +222,26 @@ b:KumariService crm:P182_ends_before_or_with_the_start_of b:Retirement .
 b:Retirement a crm:E5_Event ; crm:P2_has_type b:KumariRetirement .
 b:KumariEnthronement a crm:E55_Type . b:KumariRetirement a crm:E55_Type .
 """
+    CRM_TYPED = """@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix ex:  <https://cair-nepal.org/heritagegraph/example/> .
+@prefix b:   <https://cair-nepal.org/heritagegraph/example/baseline/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+b:KumariService a crm:E7_Activity ; crm:P2_has_type b:KumariOffice ;
+    crm:P14_carried_out_by ex:RoyalKumariHolder_2017 ;
+    crm:P11_had_participant ex:GuthiSansthan ;
+    crm:P4_has_time-span b:ts ;
+    crm:P7_took_place_at ex:KumariGhar ;
+    crm:P15_was_influenced_by ex:Taleju .
+b:KumariOffice a crm:E55_Type .
+b:ts a crm:E52_Time-Span ;
+    crm:P82a_begin_of_the_begin "2017-09-28T00:00:00"^^xsd:dateTime ;
+    crm:P82b_end_of_the_end "2025-09-30T00:00:00"^^xsd:dateTime .
+b:Enthronement a crm:E5_Event ; crm:P2_has_type b:KumariEnthronement ;
+    crm:P182_ends_before_or_with_the_start_of b:KumariService .
+b:KumariService crm:P182_ends_before_or_with_the_start_of b:Retirement .
+b:Retirement a crm:E5_Event ; crm:P2_has_type b:KumariRetirement .
+b:KumariEnthronement a crm:E55_Type . b:KumariRetirement a crm:E55_Type .
+"""
     WIKIDATA = """@prefix p:  <http://www.wikidata.org/prop/> .
 @prefix ps: <http://www.wikidata.org/prop/statement/> .
 @prefix pq: <http://www.wikidata.org/prop/qualifier/> .
@@ -233,6 +257,7 @@ b:stmt ps:P39 b:KumariOffice ;
     pq:P1268 ex:Taleju .
 """
     crm_g = Graph().parse(data=CRM_ROLE, format="turtle")
+    crmt_g = Graph().parse(data=CRM_TYPED, format="turtle")
     wd_g = Graph().parse(data=WIKIDATA, format="turtle")
 
     Q = [
@@ -250,7 +275,8 @@ b:stmt ps:P39 b:KumariOffice ;
               ?close a hg:KumariRetirementEvent ; hg:endedTenureOf ?t . }""",
          """SELECT ?open ?close WHERE { ?o crm:P182_ends_before_or_with_the_start_of ?a ; crm:P2_has_type ?open .
               ?a crm:P182_ends_before_or_with_the_start_of ?c ; crm:P01i_is_domain_of ?pc .
-              ?c crm:P2_has_type ?close . ?pc crm:P14.1_in_the_role_of b:KumariOffice . }""",
+              ?c crm:P2_has_type ?close . ?pc crm:P02_has_range ex:RoyalKumariHolder_2017 ;
+              crm:P14.1_in_the_role_of b:KumariOffice . }""",
          """SELECT ?close WHERE { ex:RoyalKumariHolder_2017 p:P39 ?s . ?s pq:P1534 ?close . }"""),
         ("Q3 residence during the period",
          """SELECT ?res ?from WHERE { ?t a hg:KumariTenure ; hg:tenureHolder ex:RoyalKumariHolder_2017 ;
@@ -277,6 +303,21 @@ b:stmt ps:P39 b:KumariOffice ;
               ?pc crm:P02_has_range ?inst ; crm:P14.1_in_the_role_of b:SupportingInstitution . }""",
          None),
     ]
+
+    # the typed-activity encoding (C): the same questions, the same answers
+    S = "?a crm:P2_has_type b:KumariOffice ; "
+    H = S + "crm:P14_carried_out_by ex:RoyalKumariHolder_2017 ; "
+    FROM = "crm:P4_has_time-span/crm:P82a_begin_of_the_begin ?from . "
+    Q_TYPED = {
+        "Q1": "SELECT ?deity ?from WHERE { " + H + "crm:P15_was_influenced_by ?deity ; " + FROM + "}",
+        "Q2": "SELECT ?open ?close WHERE { " + H + """crm:P182_ends_before_or_with_the_start_of ?c .
+              ?o crm:P182_ends_before_or_with_the_start_of ?a ; crm:P2_has_type ?open . ?c crm:P2_has_type ?close . }""",
+        "Q3": "SELECT ?res ?from WHERE { " + H + "crm:P7_took_place_at ?res ; " + FROM + "}",
+        "Q4": "SELECT ?holder WHERE { " + S + """crm:P14_carried_out_by ?holder ; crm:P4_has_time-span ?ts .
+              ?ts crm:P82a_begin_of_the_begin ?b ; crm:P82b_end_of_the_end ?e .
+              FILTER(?b <= "2020-01-01T00:00:00"^^xsd:dateTime && "2020-01-01T00:00:00"^^xsd:dateTime <= ?e) }""",
+        "Q5": "SELECT ?inst WHERE { " + H + "crm:P11_had_participant ?inst . }",
+    }
 
     from rdflib.plugins.sparql import prepareQuery
     from rdflib.plugins.sparql.algebra import traverse
@@ -309,14 +350,14 @@ b:stmt ps:P39 b:KumariOffice ;
             "Q4": {("RoyalKumariHolder_2017",)}, "Q5": {("GuthiSansthan",)}}
     # Q2: the beginning and ending events, as each arm identifies them
     WANT_Q2 = [{("Enth_2017", "Ret_2025")}, {("KumariEnthronement", "KumariRetirement")},
-               {("KumariRetirement",)}]           # Wikidata: the end cause only (no start cause)
+               {("KumariEnthronement", "KumariRetirement")}, {("KumariRetirement",)}]           # Wikidata: the end cause only (no start cause)
 
-    print(f"{'question':<46}{'HG':>10}{'CRM role':>12}{'Wikidata':>12}   (answered? / triple patterns)")
+    print(f"{'question':<46}{'HG':>10}{'CRM role':>12}{'CRM typed':>12}{'Wikidata':>12}   (answered? / triple patterns)")
     ok = True
     for name, qh, qc, qw in Q:
         key = name[:2]
         res = []
-        for arm, (g_, q_) in enumerate(((hg_g, qh), (crm_g, qc), (wd_g, qw))):
+        for arm, (g_, q_) in enumerate(((hg_g, qh), (crm_g, qc), (crmt_g, Q_TYPED[key]), (wd_g, qw))):
             if q_ is None:
                 res.append("n/a")
                 continue
@@ -330,16 +371,18 @@ b:stmt ps:P39 b:KumariOffice ;
             good = v == WANT[key]
             res.append(f"{'yes' if good else 'NO'}/{n_patterns(q_)}")
         ok &= res[0].startswith("yes")
-        print(f"{name:<46}{res[0]:>10}{res[1]:>12}{res[2]:>12}")
+        print(f"{name:<46}{res[0]:>10}{res[1]:>12}{res[2]:>12}{res[3]:>12}")
     print("""
-Reading: all three idioms state the facts, with these differences.
+Reading: all four encodings state the facts, with these differences.
 - Q1: CRM has no embodiment property (P15 'was influenced by' is weaker);
   Wikidata's P1268 'represents' is closer; HeritageGraph states embodiment.
 - Q2: CRM types its opening and closing events with P2_has_type and E55s it must
   mint; Wikidata records the end cause (P1534) but has no start-cause qualifier;
   HeritageGraph has typed selection and retirement events.
-- Pattern counts (from the parsed queries): the CRM idiom needs the
-  property-of-property reification for each role (PC14 / P01 / P02 / P14.1);
+- Pattern counts (from the parsed queries): the CRM role idiom needs the
+  property-of-property reification for each role (PC14 / P01 / P02 / P14.1); the
+  typed activity does not, and needs as many patterns as HeritageGraph, but Q5
+  then returns any participant, since the role is not stated;
   Wikidata has no qualifier for a supporting institution (Q5).
 - Constraints: below.""")
 
