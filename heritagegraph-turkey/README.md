@@ -7,13 +7,13 @@ graph, so a source can be re-harvested, re-mapped or removed without touching th
 ## Pipeline
 
 ```bash
-python3 -m venv venv && venv/bin/pip install rdflib pyshacl openpyxl requests pyyaml
+python3 -m venv venv && venv/bin/pip install rdflib pyshacl openpyxl requests pyyaml pyoxigraph
 venv/bin/python scripts/harvest.py                    # all sources -> data/raw/<source>/<date>/
 venv/bin/python scripts/harvest.py wikidata-classes   # P279* closure for the Wikidata class choice
 venv/bin/python scripts/transform.py                  # -> data/rdf/<graph>.nq.gz, data/rdf/stats.json
 venv/bin/python scripts/link.py                       # -> data/rdf/links.nq.gz, links-review.tsv
 venv/bin/python scripts/validate.py                   # SHACL against ontology/HeritageGraph.shacl.ttl
-ENDPOINT=http://127.0.0.1:7878 scripts/load.sh        # replace the graphs in an Oxigraph store
+ENDPOINT=http://127.0.0.1:7878 scripts/load.sh        # replace the graphs in an Oxigraph store, then compact it
 venv/bin/python scripts/release.py --version v1.0.0 --dest <HeritageGraphDataset>/turkey   # package a release
 ```
 
@@ -28,6 +28,8 @@ and run `load.sh` with `OLD_GRAPHS=<previous graphs base>` so the old graphs are
 | `transform.py`, `transform_wikidata.py` | the latest harvest of each source, nothing else | one gzipped N-Quads file per named graph |
 | `link.py` | the mapped graphs | the `links` graph and a review list of every candidate link |
 | `validate.py` | the mapped graphs | SHACL reports in `data/rdf/shacl/` |
+| `load.sh` | the mapped graphs | the named graphs in an Oxigraph store, each count checked against its file; then, on the host that runs the store's container, a compacted store (see below) |
+| `release.py` | the mapped graphs, manifests and `sources.yaml` | a release: every graph as gzipped N-Quads and as gzipped Turtle, with `metadata.json` and checksums |
 
 `data/raw` is never edited after a harvest. Corrections belong in the mapping, so the raw data stays the
 record of what each publisher said on the day it was harvested. Only the manifests are tracked in git;
@@ -139,4 +141,15 @@ HeritageGraph shapes with RDFS inference): every graph conforms, 0 violations.
 Condition (Wikidata P5816): 29,835 Good, 245 Ruined, 37 Restored, 15 Damaged; 1,583 records Destroyed and 43 Lost
 in `hg:existenceStatus`.
 
-Size: 113 MB of raw harvest, 25 MB of gzipped N-Quads.
+Size: 113 MB of raw harvest, 25 MB of gzipped N-Quads, 12 MB of gzipped Turtle.
+
+Formats: a release holds each named graph twice, as N-Quads (`<name>.nq.gz`, the graph's name in every
+line, ready to load into a quad store) and as Turtle (`<name>.ttl.gz`, readable, with prefixes; Turtle
+has no graph names, so a graph's name is given in `metadata.json`). `release.py` checks that the two hold
+the same triples' count; both were read back and compared triple by triple at v1.0.0.
+
+Compaction: loading and emptying graphs leaves Oxigraph a write-ahead log (2.6 GB after one reload) that
+it replays into memory on every start. After a load whose counts all match, `load.sh` stops the container
+named by `CONTAINER` (default `hg-oxigraph`), writes a clean checkpoint with `oxigraph backup`, checks its
+count against the store's, swaps it in and starts the container again: about a minute of downtime.
+`COMPACT=0` skips it; it is also skipped where that container does not run.

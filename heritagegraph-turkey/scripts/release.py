@@ -5,6 +5,7 @@
 
 Writes <dest>/releases/<version>/ and mirrors it to <dest>/latest/:
   graphs/<name>.nq.gz   one gzipped N-Quads file per named graph, as produced by transform.py and link.py
+  graphs/<name>.ttl.gz  the same graph as gzipped Turtle (the graph's name is in metadata.json, not the file)
   provenance/<source>/<date>/manifest.json   what was harvested: URL, time, HTTP status, SHA-256 of every file
   sources.yaml          the source list, licences and namespaces the release was built with
   metadata.json         schema.org / DCAT description: one distribution per graph, each with its licence
@@ -16,12 +17,14 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import hashlib
 import json
 import shutil
 import sys
 
 import yaml
+from pyoxigraph import RdfFormat, Triple, parse, serialize
 
 import hgtr as H
 
@@ -31,6 +34,32 @@ SOURCE_OF = {"kahvetabela-gi": "kahvetabela", "links-kahvetabela": "kahvetabela"
 SHARED = {"places": "shared administrative places (il, ilçe, mahalle) and calendars",
           "links": "links between sources: skos:exactMatch and skos:closeMatch",
           "links-kahvetabela": "Kahve Tabela -> Wikidata skos:exactMatch, from the atlas's own Wikidata ids"}
+
+
+PREFIXES = {  # the longest prefix that fits is used, so the narrower ones keep local names short
+    "hg": H.HG, "crm": H.CRM, "tr": H.TR, "wdtr": H.TR + "wd/", "src": H.TR + "source/", "g": H.GRAPH,
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#", "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#", "dcterms": "http://purl.org/dc/terms/",
+    "schema": "http://schema.org/", "wd": "http://www.wikidata.org/entity/",
+}
+
+
+def to_turtle(nq, ttl, graph: str) -> int:
+    """Write the one named graph in nq as Turtle; return its triple count. Fails on a quad of another graph."""
+    n = 0
+
+    def triples(fh):
+        nonlocal n
+        for q in parse(fh, format=RdfFormat.N_QUADS):
+            if str(q.graph_name.value) != graph:
+                sys.exit(f"{nq}: quad outside <{graph}>")
+            n += 1
+            yield Triple(q.subject, q.predicate, q.object)
+
+    with gzip.open(nq, "rb") as i, gzip.open(ttl, "wb") as o:
+        serialize(triples(i), o, RdfFormat.TURTLE, prefixes=PREFIXES)
+    return n
 
 
 def sha256(p) -> str:
@@ -59,13 +88,14 @@ def main():
     for f in sorted(H.OUT.glob("*.nq.gz")):
         name = f.name[:-6]
         shutil.copy2(f, rel / "graphs" / f.name)
+        ttl_n = to_turtle(f, rel / "graphs" / f"{name}.ttl.gz", H.GRAPH + name)
         src = SRC.get(SOURCE_OF.get(name, name))
         lic = (src or {}).get("graph_license") or CFG["release"]["license"]
         quads = stats.get(name, {}).get("triples")
         if quads is None:  # links is written by link.py, which keeps no stats
-            import gzip
-            with gzip.open(f, "rt", encoding="utf-8") as fh:
-                quads = sum(1 for _ in fh)
+            quads = ttl_n
+        if quads != ttl_n:
+            sys.exit(f"{name}: stats.json says {quads} quads, the file holds {ttl_n}")
         total_q += quads
         dists.append({
             "@type": "DataDownload",
@@ -73,6 +103,8 @@ def main():
             "contentUrl": f"graphs/{f.name}",
             "encodingFormat": "application/n-quads",
             "compression": "gzip",
+            "alternateFormats": [{"contentUrl": f"graphs/{name}.ttl.gz", "encodingFormat": "text/turtle",
+                                  "compression": "gzip"}],
             "namedGraph": H.GRAPH + name,
             "license": lic["url"],
             "licenseName": lic["name"],
