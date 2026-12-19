@@ -29,7 +29,7 @@ and run `load.sh` with `OLD_GRAPHS=<previous graphs base>` so the old graphs are
 | `link.py` | the mapped graphs | the `links` graph and a review list of every candidate link |
 | `validate.py` | the mapped graphs | SHACL reports in `data/rdf/shacl/` |
 | `load.sh` | the mapped graphs | the named graphs in an Oxigraph store, each count checked against its file; then, on the host that runs the store's container, a compacted store (see below) |
-| `release.py` | the mapped graphs, manifests and `sources.yaml` | a release: every graph as gzipped N-Quads and as gzipped Turtle, with `metadata.json` and checksums |
+| `release.py` | the mapped graphs, manifests and `sources.yaml` | a release: every graph as gzipped N-Quads and as gzipped Turtle, with `metadata.json` and checksums; `latest/release.json` points to it (no copy of the data) |
 
 `data/raw` is never edited after a harvest. Corrections belong in the mapping, so the raw data stays the
 record of what each publisher said on the day it was harvested. Only the manifests are tracked in git;

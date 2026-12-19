@@ -3,7 +3,7 @@
 
     release.py --version v1.0.0 --dest <HeritageGraphDataset checkout>/turkey [--notes "..."] [--no-latest]
 
-Writes <dest>/releases/<version>/ and mirrors it to <dest>/latest/:
+Writes <dest>/releases/<version>/ and points <dest>/latest/ at it:
   graphs/<name>.nq.gz   one gzipped N-Quads file per named graph, as produced by transform.py and link.py
   graphs/<name>.ttl.gz  the same graph as gzipped Turtle (the graph's name is in metadata.json, not the file)
   provenance/<source>/<date>/manifest.json   what was harvested: URL, time, HTTP status, SHA-256 of every file
@@ -12,6 +12,10 @@ Writes <dest>/releases/<version>/ and mirrors it to <dest>/latest/:
   checksums.sha256      SHA-256 of every file above (sha256sum -c checksums.sha256)
 
 The raw harvests themselves are not copied (113 MB at v1.0.0); the manifests pin them.
+
+latest/ holds no data, only release.json (the version and the paths of its files, relative to latest/) and a
+README: the graphs are gzipped and git cannot store a new version of them as a small change, so a copy in
+latest/ would add every release's size to the repository a second time.
 """
 from __future__ import annotations
 
@@ -165,8 +169,24 @@ def main():
         latest = dest / "latest"
         if latest.exists():
             shutil.rmtree(latest)
-        shutil.copytree(rel, latest)
-        print(f"{latest} mirrors {a.version}")
+        latest.mkdir()
+        up = f"../releases/{a.version}/"
+        pointer = {
+            "version": a.version,
+            "datePublished": meta["datePublished"],
+            "release": up,
+            "metadata": up + "metadata.json",
+            "checksums": up + "checksums.sha256",
+            "graphs": {d["name"]: {"n-quads": up + d["contentUrl"],
+                                   "turtle": up + d["alternateFormats"][0]["contentUrl"],
+                                   "namedGraph": d["namedGraph"], "license": d["license"]} for d in dists},
+        }
+        (latest / "release.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=1) + "\n")
+        (latest / "README.md").write_text(
+            f"# Latest release: {a.version}\n\nThe most recent release is [{a.version}]({up}), published "
+            f"{meta['datePublished']}. [release.json](release.json) gives the path of each of its files, relative "
+            "to this folder. No data is kept here: a copy would add the release's size to the repository twice.\n")
+        print(f"{latest} points to {a.version}")
 
 
 if __name__ == "__main__":
