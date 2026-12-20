@@ -55,17 +55,33 @@ PY
 if [ -n "$PRIOR" ] && [ -f "$ROOT/docs/releases/$PRIOR/ontology.ttl" ]; then
   # a prior release in another namespace (1.1.0 and earlier: cair-nepal.org) is
   # compared in the current one, so the changelog lists changed terms rather
-  # than every term removed and added; CHANGELOG.md records the namespace move
+  # than every term removed and added; CHANGELOG.md records the namespace move.
+  # Its owl:versionIRI and owl:priorVersion keep the IRIs it was published with.
   "$PY" - "$ROOT/ontology/HeritageGraph.ttl" "$ROOT/docs/releases/$PRIOR/ontology.ttl" "$WORK/previous.ttl" <<'PY'
 import sys
-from rdflib import Graph, OWL, RDF
+from rdflib import Graph, Literal, OWL, RDF, URIRef
 from rdflib.namespace import VANN
-def ns(path):
+def load(path):
     g = Graph(); g.parse(path, format="turtle")
-    return str(g.value(next(g.subjects(RDF.type, OWL.Ontology)), VANN.preferredNamespaceUri))
-new, old = ns(sys.argv[1]), ns(sys.argv[2])
-text = open(sys.argv[2], encoding="utf-8").read()
-open(sys.argv[3], "w", encoding="utf-8").write(text.replace(old, new) if old != new else text)
+    v = g.value(next(g.subjects(RDF.type, OWL.Ontology)), VANN.preferredNamespaceUri)
+    return g, (str(v) if v is not None else None)
+_, new = load(sys.argv[1])
+g, old = load(sys.argv[2])
+if new and old and old != new:
+    def move(x):
+        if isinstance(x, URIRef) and str(x).startswith(old):
+            return URIRef(new + str(x)[len(old):])
+        if isinstance(x, Literal) and str(x) == old:   # vann:preferredNamespaceUri
+            return Literal(new, lang=x.language, datatype=x.datatype)
+        return x
+    keep = {OWL.versionIRI, OWL.priorVersion}
+    h = Graph()
+    for prefix, uri in g.namespaces():
+        h.bind(prefix, move(URIRef(uri)), replace=True)
+    for s, p, o in g:
+        h.add((move(s), p, o if p in keep else move(o)))
+    g = h
+g.serialize(sys.argv[3], format="turtle")
 PY
   ARGS+=(--previous "$WORK/previous.ttl")
 fi

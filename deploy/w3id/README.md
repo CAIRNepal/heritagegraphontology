@@ -33,7 +33,9 @@ serialisation directly.
 
 - `.htaccess`: the rules registered in [perma-id/w3id.org](https://github.com/perma-id/w3id.org)
   as `ids/heritagegraph/.htaccess`. Keep this copy and the registered one the same; a change is
-  made by a pull request to perma-id/w3id.org.
+  made by a pull request to perma-id/w3id.org. The `crm-prov-bridge` rule was added after the
+  first registration request (perma-id/w3id.org#7610) and must be registered too; until it is,
+  the bridge IRI resolves as a term (to the main ontology).
 - `check_conneg.py`: requests the ontology IRI, the version IRI and a sample of terms with each
   Accept type and checks the redirects and the returned RDF.
 

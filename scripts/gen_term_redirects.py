@@ -3,12 +3,11 @@
 
 w3id.org redirects the HTML request for a class or property IRI,
 https://w3id.org/heritagegraph/<Term>, to the documentation home page with the
-local name as fragment (…/heritagegraph-ontology/#<Term>): a redirect rule
+local name as fragment (…/heritagegraphontology/#<Term>): a redirect rule
 cannot tell a class from a property. The entries themselves are on the
 per-kind pages (classes.html, object-properties.html, ...), under an anchor
-that is the local name, or the local name with a suffix where an external term
-already took it (hg:Activity is classes.html#Activity-2 when prov:Activity is
-#Activity).
+that is the local name, or the local name with a suffix (e.g. -2) where another
+term on the page already took it.
 
 This script reads every term entry (<article class="term" id="..."> with the
 term's IRI in its data-copy attribute) of the term pages in the built site,

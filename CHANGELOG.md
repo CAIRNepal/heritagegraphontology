@@ -17,6 +17,8 @@
   Nothing else changes: with the namespace rewritten, the 2.0.0 ontology is the 1.1.0 ontology
   apart from its version annotations, and data valid under 1.1.0 is valid under 2.0.0.
 - The 1.0.0 to 1.1.0 release copies (`releases/<version>/`) keep the IRIs they were published with.
+- Drafts before 1.0.0 used `https://w3id.org/heritagegraph/` without registering it, and some of their
+  local names had other meanings (e.g. `hg:Activity`); in 2.0.0 every term means what it means in 1.1.0.
 
 ### Changed
 - The IRIs resolve through w3id.org, which redirects with content negotiation to the documentation
@@ -24,8 +26,8 @@
   for cair-nepal.org (`deploy/nginx/`) is removed; `make conneg` checks the w3id.org redirects.
 - The documentation home page forwards `#<Term>`, where w3id.org sends a term's HTML request, to the
   term's entry (`scripts/gen_term_redirects.py`).
-- The CRM-PROV bridge module is published with the documentation (`crm-prov-bridge.ttl`) and its
-  IRI, `https://w3id.org/heritagegraph/crm-prov-bridge`, redirects to it.
+- The CRM-PROV bridge module is published with the documentation (`crm-prov-bridge.ttl`);
+  `deploy/w3id/.htaccess` redirects its IRI, `https://w3id.org/heritagegraph/crm-prov-bridge`, to it.
 - LUX module 2.0.0: the alignment, queries, migrator and named graphs use the new namespace.
 
 ## [1.1.0] - 2026-11-26

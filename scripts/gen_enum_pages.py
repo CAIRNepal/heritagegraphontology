@@ -4,8 +4,9 @@
 Enumeration individuals are hash IRIs (https://w3id.org/heritagegraph/
 ConditionType#Damaged). A browser never sends the fragment to the server, but
 it keeps it across a redirect whose Location has no fragment of its own. The
-nginx rules therefore send HTML requests for an enumeration IRI to
-docs/enum/<Enum>.html (no fragment), and the browser lands on #Damaged there.
+w3id.org rules (deploy/w3id/.htaccess) therefore send HTML requests for an
+enumeration IRI to enum/<Enum>.html (no fragment), and the browser lands on
+#Damaged there.
 Each page carries id="<value>" for every permissible value (per-enumeration
 pages keep value names that clash with class names, e.g. Stupa, apart).
 
