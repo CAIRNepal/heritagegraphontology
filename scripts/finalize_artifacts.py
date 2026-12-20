@@ -2348,7 +2348,7 @@ def gen_json_schema() -> None:
     # m23: licence and provenance of the schema itself (an annotation keyword, no validation effect)
     js["$comment"] = (f"HeritageGraph JSON Schema, version {js.get('version', '')}, generated from "
                       "ontology/HeritageGraph.yaml (HeritageGraph-container.yaml). Licence: CC BY 4.0 "
-                      "(https://creativecommons.org/licenses/by/4.0/). Ontology: https://cair-nepal.org/heritagegraph/ontology")
+                      "(https://creativecommons.org/licenses/by/4.0/). Ontology: https://w3id.org/heritagegraph/ontology")
     out.write_text(json.dumps(js, indent=4) + "\n\n", encoding="utf-8")  # gen-json-schema layout
     print(f"generated {out.name}")
 

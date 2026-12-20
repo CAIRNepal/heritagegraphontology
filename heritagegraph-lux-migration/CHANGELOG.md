@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file. Format insp
 
 ## [Unreleased]
 
+## [2.0.0] — 2026-12-20 (follows HeritageGraph 2.0.0)
+
+### Changed
+- Namespace `https://cair-nepal.org/heritagegraph/` → `https://w3id.org/heritagegraph/`, as in the core: terms,
+  the module IRI (`…/alignment/lux`, version IRI `…/alignment/lux/2.0.0`), the named graphs (`…/imported/lux`,
+  `…/alignment/lux`) and minted instance IRIs, in the alignment, queries, migrator, Docker scripts and docs.
+  The axioms are those of 1.1.0 (772 triples). A store loaded with 1.1.0 output is reloaded, or its IRIs
+  rewritten with the same namespace replacement.
+
 ## [1.1.0] — 2026-11-28 (follows HeritageGraph 1.1.0)
 
 ### Changed — alignment (`alignment/heritagegraph-lux-alignment.ttl`)

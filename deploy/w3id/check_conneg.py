@@ -2,25 +2,27 @@
 """Check content negotiation for the HeritageGraph IRIs on a deployed server.
 
 Given the base URL under which the namespace is served (normally the namespace
-itself, https://cair-nepal.org/heritagegraph/; for a local test e.g.
+itself, https://w3id.org/heritagegraph/; for a local test of the w3id rules e.g.
 http://localhost:8080/heritagegraph/), requests the ontology IRI, the version
 IRI, and a sample of term IRIs (a class, an object property, a datatype
 property, and an enumeration individual, taken from ontology/HeritageGraph.ttl)
 with each Accept type:
 
-  text/html             -> 200 text/html; term IRIs 303 to the term's docs anchor;
-                           an enumeration individual (…/Enum#Value) 303s to
-                           docs/enum/<Enum>.html with no fragment, so the
+  text/html             -> 200 text/html; term IRIs 303 to the docs home page with
+                           #<Term>, whose forwarding table (written by
+                           scripts/gen_term_redirects.py) sends it on to the
+                           term's entry; an enumeration individual (…/Enum#Value)
+                           303s to enum/<Enum>.html with no fragment, so the
                            browser keeps #Value, and that page has id="Value"
   text/turtle           -> 200 text/turtle, parses, contains the expected node
   application/rdf+xml   -> 200 application/rdf+xml, parses, contains it
   application/ld+json   -> 200 application/ld+json, parses, contains it
 
-The version IRI must resolve into docs/releases/<version>/ and its RDF must carry
+The version IRI must resolve into releases/<version>/ and its RDF must carry
 that owl:versionIRI. IRIs are requested at their path relative to the namespace,
 appended to the base URL, so the check runs against a staging server too.
 
-Run:  python3 deploy/nginx/check_conneg.py https://cair-nepal.org/heritagegraph/
+Run:  python3 deploy/w3id/check_conneg.py https://w3id.org/heritagegraph/
 """
 from __future__ import annotations
 
@@ -74,10 +76,16 @@ def fetch(url: str, accept: str, hops: int = 5):
 
 
 def sample(g: Graph, ns: str) -> list[tuple[str, URIRef]]:
+    # an enumeration (a class whose values are <Enum>#<Value>) goes to its own
+    # page, and a deprecated term has no entry in the docs: sample neither
+    enums = {str(s).split("#", 1)[0] for s in g.subjects(RDF.type, OWL.NamedIndividual)
+             if str(s).startswith(ns) and "#" in str(s)}
+
     def first(kind) -> URIRef:
         return sorted(s for s in g.subjects(RDF.type, kind)
                       if isinstance(s, URIRef) and str(s).startswith(ns)
-                      and "#" not in str(s)[len(ns):])[0]
+                      and "#" not in str(s)[len(ns):] and str(s) not in enums
+                      and (s, OWL.deprecated, None) not in g)[0]
     individual = sorted(s for s in g.subjects(RDF.type, OWL.NamedIndividual)
                         if str(s).startswith(ns))[0]
     return [("class", first(OWL.Class)), ("object property", first(OWL.ObjectProperty)),
@@ -116,8 +124,8 @@ def main(argv: list[str]) -> int:
                 problems.append("not served from this release's files")
             if accept == "text/html" and label == "enumeration individual":
                 final = chain[-1][1] if chain else ""
-                if not final.endswith(f"/docs/enum/{path}.html"):
-                    problems.append(f"not redirected to docs/enum/{path}.html")
+                if not final.endswith(f"/enum/{path}.html"):
+                    problems.append(f"not redirected to enum/{path}.html")
                 if any("#" in u for _, u in chain[1:]):
                     problems.append("redirect carries a fragment (would replace #" + fragment + ")")
                 if f'id="{fragment}"'.encode() not in body:
@@ -125,6 +133,9 @@ def main(argv: list[str]) -> int:
             elif accept == "text/html" and label not in ("ontology IRI", "version IRI"):
                 if not any(url_.endswith(f"#{path}") for _, url_ in chain):
                     problems.append(f"no redirect to the docs anchor #{path}")
+                elif (f'id="{path}"'.encode() not in body
+                      and f'"{path}":"'.encode() not in body):
+                    problems.append(f"the page has neither id=\"{path}\" nor a forwarding entry for it")
             if fmt and status == 200:
                 try:
                     rg = Graph()
@@ -143,7 +154,7 @@ def main(argv: list[str]) -> int:
                   + (f"   ({'; '.join(problems)})" if problems else ""))
         if fragment:
             print(f"  note: '#{fragment}' is not sent to the server; the browser keeps it "
-                  f"and lands on docs/enum/{path}.html#{fragment}")
+                  f"and lands on enum/{path}.html#{fragment}")
     print(f"\n{'PASS' if not failures else f'FAIL: {failures} check(s) failed'}")
     return 0 if not failures else 1
 

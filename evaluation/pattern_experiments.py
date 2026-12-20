@@ -62,12 +62,12 @@ def run_ablation() -> int:
     statically IS attached. A degraded variant of each failing static query
     shows what survives flattening, so the baseline is lossy, not a strawman.
     """
-    PFX = """PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PFX = """PREFIX hg:  <https://w3id.org/heritagegraph/>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX crminf: <http://www.cidoc-crm.org/extensions/crminf/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX ex:  <https://cair-nepal.org/heritagegraph/example/>
-PREFIX st:  <https://cair-nepal.org/heritagegraph/example/static/>
+PREFIX ex:  <https://w3id.org/heritagegraph/example/>
+PREFIX st:  <https://w3id.org/heritagegraph/example/static/>
 """
 
     event_g = Graph()
@@ -75,16 +75,16 @@ PREFIX st:  <https://cair-nepal.org/heritagegraph/example/static/>
 
     static_g = Graph()
     static_g.parse(data="""
-@prefix hg:  <https://cair-nepal.org/heritagegraph/> .
+@prefix hg:  <https://w3id.org/heritagegraph/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix ex:  <https://cair-nepal.org/heritagegraph/example/> .
-@prefix st:  <https://cair-nepal.org/heritagegraph/example/static/> .
+@prefix ex:  <https://w3id.org/heritagegraph/example/> .
+@prefix st:  <https://w3id.org/heritagegraph/example/static/> .
 @prefix aat: <http://vocab.getty.edu/aat/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 ex:Kasthamandap a hg:Sattal ;
     rdfs:label "Kasthamandap" ;
-    hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
+    hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
     crm:P55_has_current_location ex:KathmanduDurbarSquare ;
     st:builtBy ex:LicchaviBuilders ;
     st:constructionDate "12th century CE", "7th century CE" ;
@@ -186,10 +186,10 @@ def run_tenure() -> int:
     misses an answer or the constraint check behaves unexpectedly."""
     from pyshacl import validate
 
-    PFX = """PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PFX = """PREFIX hg:  <https://w3id.org/heritagegraph/>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
-PREFIX ex:  <https://cair-nepal.org/heritagegraph/example/>
-PREFIX b:   <https://cair-nepal.org/heritagegraph/example/baseline/>
+PREFIX ex:  <https://w3id.org/heritagegraph/example/>
+PREFIX b:   <https://w3id.org/heritagegraph/example/baseline/>
 PREFIX p:   <http://www.wikidata.org/prop/>
 PREFIX ps:  <http://www.wikidata.org/prop/statement/>
 PREFIX pq:  <http://www.wikidata.org/prop/qualifier/>
@@ -200,8 +200,8 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
     hg_g.parse(ROOT / "ontology/HeritageGraph.ttl", format="turtle")
 
     CRM_ROLE = """@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix ex:  <https://cair-nepal.org/heritagegraph/example/> .
-@prefix b:   <https://cair-nepal.org/heritagegraph/example/baseline/> .
+@prefix ex:  <https://w3id.org/heritagegraph/example/> .
+@prefix b:   <https://w3id.org/heritagegraph/example/baseline/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 b:KumariService a crm:E7_Activity ;
     crm:P01i_is_domain_of b:pc1 , b:pc2 ;
@@ -223,8 +223,8 @@ b:Retirement a crm:E5_Event ; crm:P2_has_type b:KumariRetirement .
 b:KumariEnthronement a crm:E55_Type . b:KumariRetirement a crm:E55_Type .
 """
     CRM_TYPED = """@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix ex:  <https://cair-nepal.org/heritagegraph/example/> .
-@prefix b:   <https://cair-nepal.org/heritagegraph/example/baseline/> .
+@prefix ex:  <https://w3id.org/heritagegraph/example/> .
+@prefix b:   <https://w3id.org/heritagegraph/example/baseline/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 b:KumariService a crm:E7_Activity ; crm:P2_has_type b:KumariOffice ;
     crm:P14_carried_out_by ex:RoyalKumariHolder_2017 ;
@@ -245,8 +245,8 @@ b:KumariEnthronement a crm:E55_Type . b:KumariRetirement a crm:E55_Type .
     WIKIDATA = """@prefix p:  <http://www.wikidata.org/prop/> .
 @prefix ps: <http://www.wikidata.org/prop/statement/> .
 @prefix pq: <http://www.wikidata.org/prop/qualifier/> .
-@prefix ex: <https://cair-nepal.org/heritagegraph/example/> .
-@prefix b:  <https://cair-nepal.org/heritagegraph/example/baseline/> .
+@prefix ex: <https://w3id.org/heritagegraph/example/> .
+@prefix b:  <https://w3id.org/heritagegraph/example/baseline/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 ex:RoyalKumariHolder_2017 p:P39 b:stmt .
 b:stmt ps:P39 b:KumariOffice ;
@@ -388,9 +388,9 @@ Reading: all four encodings state the facts, with these differences.
 
     # constraint check: 'exactly one embodied deity per tenure' under the published shapes
     shapes, ont = _shapes(), _ont_for_shacl()
-    bad = Graph().parse(data="""@prefix hg: <https://cair-nepal.org/heritagegraph/> .
+    bad = Graph().parse(data="""@prefix hg: <https://w3id.org/heritagegraph/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix ex: <https://cair-nepal.org/heritagegraph/example/> .
+@prefix ex: <https://w3id.org/heritagegraph/example/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 ex:T a hg:KumariTenure ; rdfs:label "tenure" ; hg:embodiedDeity ex:D1 , ex:D2 ;
     hg:tenureHolder ex:P ; hg:residenceStructure ex:H ; crm:P4_has_time-span ex:TS .
@@ -403,11 +403,11 @@ ex:TS a crm:E52_Time-Span .""", format="turtle")
     # Core can state it as well)
     CRM_SHAPE = """@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix b: <https://cair-nepal.org/heritagegraph/example/baseline/> .
+@prefix b: <https://w3id.org/heritagegraph/example/baseline/> .
 b:OneDeityShape a sh:NodeShape ; sh:targetClass crm:E7_Activity ;
   sh:sparql [ sh:message "a Kumari service has at most one deity" ; sh:select \"\"\"
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
-    PREFIX b: <https://cair-nepal.org/heritagegraph/example/baseline/>
+    PREFIX b: <https://w3id.org/heritagegraph/example/baseline/>
     SELECT $this WHERE { $this crm:P01i_is_domain_of/crm:P14.1_in_the_role_of b:KumariOffice ;
       crm:P15_was_influenced_by ?d1 , ?d2 . FILTER(?d1 != ?d2) } \"\"\" ] ."""
     crm_shapes = Graph().parse(data=CRM_SHAPE, format="turtle")
@@ -437,19 +437,19 @@ def run_sameas() -> int:
     """
     from owlrl import DeductiveClosure, OWLRL_Semantics
 
-    PFX = """PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PFX = """PREFIX hg:  <https://w3id.org/heritagegraph/>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-PREFIX ex:  <https://cair-nepal.org/heritagegraph/example/>
+PREFIX ex:  <https://w3id.org/heritagegraph/example/>
 """
 
-    BASE = """@prefix hg:  <https://cair-nepal.org/heritagegraph/> .
+    BASE = """@prefix hg:  <https://w3id.org/heritagegraph/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix ex:  <https://cair-nepal.org/heritagegraph/example/> .
+@prefix ex:  <https://w3id.org/heritagegraph/example/> .
 
 ex:Avalokitesvara a hg:Deity ; rdfs:label "Avalokiteshvara" ;
     hg:hasReligiousTradition ex:Buddhist .
@@ -465,7 +465,7 @@ ex:Src_Alsop a hg:DataSource ; rdfs:label "Alsop, Bunga Dya / Avalokiteshvara (R
     REIFIED = """ex:Syn a hg:SyncreticRelationship ; rdfs:label "equivalence claim" ;
     crm:P140_assigned_attribute_to ex:Avalokitesvara ;
     crm:P141_assigned ex:Matsyendranath ;
-    hg:syncreticType <https://cair-nepal.org/heritagegraph/SyncreticType#Equivalence> ;
+    hg:syncreticType <https://w3id.org/heritagegraph/SyncreticType#Equivalence> ;
     hg:mentionedInSource ex:Src_Alsop .
 """
 
@@ -523,22 +523,22 @@ def run_custodianship() -> int:
     """
     from pyshacl import validate
 
-    PFX = """PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PFX = """PREFIX hg:  <https://w3id.org/heritagegraph/>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
-PREFIX ex:  <https://cair-nepal.org/heritagegraph/example/cust/>
+PREFIX ex:  <https://w3id.org/heritagegraph/example/cust/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 """
 
-    SCENARIO = """@prefix hg:  <https://cair-nepal.org/heritagegraph/> .
+    SCENARIO = """@prefix hg:  <https://w3id.org/heritagegraph/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix ex:  <https://cair-nepal.org/heritagegraph/example/cust/> .
+@prefix ex:  <https://w3id.org/heritagegraph/example/cust/> .
 
 ex:Pavilion a hg:Sattal ; rdfs:label "Public pavilion (illustrative)" .
 ex:PrivateGuthi a hg:Guthi ; rdfs:label "Pavilion guthi (illustrative)" ;
-    hg:guthiType <https://cair-nepal.org/heritagegraph/GuthiType#TempleGuthi> .
+    hg:guthiType <https://w3id.org/heritagegraph/GuthiType#TempleGuthi> .
 ex:StateBody a hg:StateHeritageAuthority ; rdfs:label "State guthi corporation (illustrative)" .
 
 # custody chain: the guthi, then the state body from 13 April 1964 (open: no end)
@@ -642,25 +642,25 @@ def run_supersession() -> int:
     """
     from pyshacl import validate
 
-    PFX = """PREFIX hg:     <https://cair-nepal.org/heritagegraph/>
+    PFX = """PREFIX hg:     <https://w3id.org/heritagegraph/>
 PREFIX crm:    <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX crminf: <http://www.cidoc-crm.org/extensions/crminf/>
 PREFIX prov:   <http://www.w3.org/ns/prov#>
-PREFIX ex:     <https://cair-nepal.org/heritagegraph/example/>
+PREFIX ex:     <https://w3id.org/heritagegraph/example/>
 PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
 """
 
-    SCENARIO = """@prefix hg:     <https://cair-nepal.org/heritagegraph/> .
+    SCENARIO = """@prefix hg:     <https://w3id.org/heritagegraph/> .
 @prefix crm:    <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crminf: <http://www.cidoc-crm.org/extensions/crminf/> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
-@prefix ex:     <https://cair-nepal.org/heritagegraph/example/> .
+@prefix ex:     <https://w3id.org/heritagegraph/example/> .
 
 ex:Kasthamandap a hg:Sattal ;
     rdfs:label "Kasthamandap" ;
-    hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> .
+    hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> .
 
 ex:Src_Early a hg:DataSource ; rdfs:label "Early gazetteer attribution" .
 ex:Src_Slusser a hg:DataSource ; rdfs:label "Slusser and Vajracarya, Two Medieval Nepalese Buildings (1974)" .
@@ -729,8 +729,8 @@ ex:Prop_Date a hg:Proposition ;
 
     def short(x) -> str:
         return (str(x)
-                .replace("https://cair-nepal.org/heritagegraph/example/", "ex:")
-                .replace("https://cair-nepal.org/heritagegraph/", "hg:")
+                .replace("https://w3id.org/heritagegraph/example/", "ex:")
+                .replace("https://w3id.org/heritagegraph/", "hg:")
                 .replace("http://www.cidoc-crm.org/cidoc-crm/", "crm:"))
 
     g = Graph()
@@ -790,18 +790,18 @@ def run_multicalendar() -> int:
     """
     from pyshacl import validate
 
-    PFX = """PREFIX hg:   <https://cair-nepal.org/heritagegraph/>
+    PFX = """PREFIX hg:   <https://w3id.org/heritagegraph/>
 PREFIX crm:  <http://www.cidoc-crm.org/cidoc-crm/>
-PREFIX ex:   <https://cair-nepal.org/heritagegraph/example/>
+PREFIX ex:   <https://w3id.org/heritagegraph/example/>
 PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 """
 
-    SCENARIO = """@prefix hg:   <https://cair-nepal.org/heritagegraph/> .
+    SCENARIO = """@prefix hg:   <https://w3id.org/heritagegraph/> .
 @prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix ex:   <https://cair-nepal.org/heritagegraph/example/> .
+@prefix ex:   <https://w3id.org/heritagegraph/example/> .
 
 # --- Religious traditions the calendars serve ---------------------------
 ex:HinduTradition a hg:ReligiousTradition ; rdfs:label "Hindu tradition" .
@@ -848,7 +848,7 @@ ex:IndraJatra_2015 a hg:RitualEvent ;
 ex:TS_IJ_Exact a crm:E52_Time-Span ;
     rdfs:label "Indra Jatra 2015 start, Gregorian record" ;
     hg:recordedDate "2015-09-25" ; hg:calendarSystem ex:GregorianCalendar ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Exact> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Exact> ;
     crm:P82a_begin_of_the_begin "2015-09-25T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2015-09-25T23:59:59"^^xsd:dateTime ;
     crm:P86_falls_within ex:TS_IJ_BS , ex:TS_IJ_NS ;
@@ -856,14 +856,14 @@ ex:TS_IJ_Exact a crm:E52_Time-Span ;
 ex:TS_IJ_BS a crm:E52_Time-Span ;
     rdfs:label "Indra Jatra 2015, Bikram Sambat record (B.S. 2072)" ;
     hg:recordedDate "2072" ; hg:calendarSystem ex:BikramSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2015-04-14T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2016-04-12T23:59:59"^^xsd:dateTime ;
     crm:P3_has_note "B.S. 2072 runs from 1 Baisakh (14 April 2015) to the end of Chaitra (12 April 2016)." .
 ex:TS_IJ_NS a crm:E52_Time-Span ;
     rdfs:label "Indra Jatra 2015, Nepal Sambat record (N.S. 1135)" ;
     hg:recordedDate "1135" ; hg:calendarSystem ex:NepalSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2014-10-24T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2015-11-11T23:59:59"^^xsd:dateTime ;
     crm:P3_has_note "N.S. 1135 runs from Mha Puja 2014 (24 October) to the day before Mha Puja 2015 (12 November)." .
@@ -877,7 +877,7 @@ ex:ShreePanchami_2016 a hg:RitualEvent ;
 ex:TS_SP_Exact a crm:E52_Time-Span ;
     rdfs:label "Shree Panchami 2016, Gregorian record" ;
     hg:recordedDate "2016-02-12" ; hg:calendarSystem ex:GregorianCalendar ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Exact> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Exact> ;
     crm:P82a_begin_of_the_begin "2016-02-12T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2016-02-12T23:59:59"^^xsd:dateTime ;
     crm:P86_falls_within ex:TS_SP_BS , ex:TS_SP_NS ;
@@ -888,13 +888,13 @@ ex:TS_SP_Exact a crm:E52_Time-Span ;
 ex:TS_SP_BS a crm:E52_Time-Span ;
     rdfs:label "Shree Panchami 2016, Bikram Sambat record (B.S. 2072, Magh)" ;
     hg:recordedDate "2072" ; hg:calendarSystem ex:BikramSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2015-04-14T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2016-04-12T23:59:59"^^xsd:dateTime .
 ex:TS_SP_NS a crm:E52_Time-Span ;
     rdfs:label "Shree Panchami 2016, Nepal Sambat record (N.S. 1136)" ;
     hg:recordedDate "1136" ; hg:calendarSystem ex:NepalSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2015-11-12T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2016-10-30T23:59:59"^^xsd:dateTime .
 # Conversion-error case: the same B.S. year converted naively as one
@@ -902,32 +902,32 @@ ex:TS_SP_NS a crm:E52_Time-Span ;
 ex:TS_SP_BS_naive a crm:E52_Time-Span ;
     rdfs:label "Shree Panchami 2016, B.S. 2072 record converted naively (ERROR CASE)" ;
     hg:recordedDate "2072" ; hg:calendarSystem ex:BikramSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2015-01-01T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2015-12-31T23:59:59"^^xsd:dateTime .
 # Correct conversions (positive controls for the full-bound check): B.S. 2073
 # began on 13 April 2016, N.S. 1138 at Mha Puja, 20 October 2017.
 ex:TS_BS_2073 a crm:E52_Time-Span ; rdfs:label "B.S. 2073 (correct conversion)" ;
     hg:recordedDate "2073" ; hg:calendarSystem ex:BikramSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2016-04-13T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2017-04-13T23:59:59"^^xsd:dateTime .
 ex:TS_NS_1138 a crm:E52_Time-Span ; rdfs:label "N.S. 1138 (correct conversion)" ;
     hg:recordedDate "1138" ; hg:calendarSystem ex:NepalSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2017-10-20T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2018-11-07T23:59:59"^^xsd:dateTime .
 # Conversion-error case for Nepal Sambat: N.S. 1138 begun two months early.
 ex:TS_NS_early a crm:E52_Time-Span ; rdfs:label "N.S. 1138 record begun two months early (ERROR CASE)" ;
     hg:recordedDate "1138" ; hg:calendarSystem ex:NepalSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2017-08-20T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2018-08-19T23:59:59"^^xsd:dateTime .
 # Conversion-error case: a month late (B.S. 2072 begun on 14 May 2015).
 ex:TS_BS_month_late a crm:E52_Time-Span ;
     rdfs:label "B.S. 2072 record begun a month late (ERROR CASE)" ;
     hg:recordedDate "2072" ; hg:calendarSystem ex:BikramSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2015-05-14T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2016-05-13T23:59:59"^^xsd:dateTime .
 # Conversion-error case the year-only check cannot see: the right Gregorian
@@ -935,7 +935,7 @@ ex:TS_BS_month_late a crm:E52_Time-Span ;
 ex:TS_BS_wrong_months a crm:E52_Time-Span ;
     rdfs:label "B.S. 2072 record converted with the wrong new year (ERROR CASE)" ;
     hg:recordedDate "2072" ; hg:calendarSystem ex:BikramSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "2015-10-01T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "2016-09-30T23:59:59"^^xsd:dateTime .
 """
@@ -945,7 +945,7 @@ ex:TS_BS_wrong_months a crm:E52_Time-Span ;
             PFX + """SELECT ?record ?calendar ?srcYear ?ceLow ?ceHigh WHERE {
               ?record a crm:E52_Time-Span ;
                       hg:recordedDate ?rec ;
-                      hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+                      hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
                       hg:calendarSystem ?cal .
               ?cal rdfs:label ?calendar ;
                    hg:yearOffsetFromGregorian ?off ;
@@ -968,7 +968,7 @@ ex:TS_BS_wrong_months a crm:E52_Time-Span ;
         "Q4 conversion check: records whose stored Gregorian bounds disagree with their recorded year":
             PFX + """SELECT ?record ?srcYear ?storedFrom ?storedTo WHERE {
               ?record hg:recordedDate ?rec ;
-                      hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+                      hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
                       hg:calendarSystem ?cal ;
                       crm:P82a_begin_of_the_begin ?b ; crm:P82b_end_of_the_end ?e .
               ?cal hg:yearOffsetFromGregorian ?off ; hg:epochDateGregorian ?epoch .
@@ -996,7 +996,7 @@ ex:TS_BS_wrong_months a crm:E52_Time-Span ;
         print(f"[{len(rows)} row(s)] {name}")
         for r in rows:
             print("   -> " + " | ".join(
-                str(x).replace("https://cair-nepal.org/heritagegraph/example/", "")
+                str(x).replace("https://w3id.org/heritagegraph/example/", "")
                 for x in r))
     print()
 
@@ -1010,7 +1010,7 @@ ex:TS_BS_wrong_months a crm:E52_Time-Span ;
 
     # --- expected results (the experiment fails if any differs) -----------
     def res(name):
-        return [tuple(str(x).replace("https://cair-nepal.org/heritagegraph/example/", "")
+        return [tuple(str(x).replace("https://w3id.org/heritagegraph/example/", "")
                       if x is not None else None for x in r)
                 for r in g.query(QUERIES[name])]
     q1 = {(r[0], int(r[3]), int(r[4])) for r in res(next(k for k in QUERIES if k.startswith("Q1")))}
@@ -1029,7 +1029,7 @@ ex:TS_BS_wrong_months a crm:E52_Time-Span ;
     # parse, lacks a bound, a calendar, a known calendar or a date precision
     # is reported, not skipped.
     from datetime import date, datetime, timedelta
-    EXN = "https://cair-nepal.org/heritagegraph/example/"
+    EXN = "https://w3id.org/heritagegraph/example/"
     NEW_YEAR_WINDOW = {EXN + "BikramSambat": ((4, 13), (4, 15)),
                        EXN + "NepalSambat": ((10, 13), (11, 15)),
                        EXN + "GregorianCalendar": ((1, 1), (1, 1))}
@@ -1105,7 +1105,7 @@ REUSE_GENERIC = {"Tenure", "Office", "tenureHolder", "tenureOffice", "tenureOpen
 # enumerations a non-Nepali record may use (values are <hg>Enum#Value)
 REUSE_GENERIC_ENUMS = {"AccessProtocol", "DatePrecision", "ExistenceStatus"}
 REUSE_QUERY = """
-PREFIX hg: <https://cair-nepal.org/heritagegraph/>
+PREFIX hg: <https://w3id.org/heritagegraph/>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?tenure ?holder ?office ?from WHERE {
@@ -1125,7 +1125,7 @@ def run_reuse() -> int:
     query returns every tenure of both, with holder and office, through the
     subclass and subproperty hierarchy (no per-class query)."""
     from pyshacl import validate
-    HG = "https://cair-nepal.org/heritagegraph/"
+    HG = "https://w3id.org/heritagegraph/"
     fixture = Graph().parse(ROOT / "examples" / "reuse-tenure-beyond-nepal.ttl", format="turtle")
     hg_terms = {str(t)[len(HG):] for tr in fixture for t in tr
                 if str(t).startswith(HG) and "/example/" not in str(t)}

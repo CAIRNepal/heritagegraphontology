@@ -31,7 +31,7 @@ CORE = ROOT / "ontology" / "HeritageGraph.ttl"
 LUX = ROOT / "heritagegraph-lux-migration" / "alignment" / "heritagegraph-lux-alignment.ttl"
 RATER = ROOT / "evaluation" / "mapping_rater_verdicts.csv"
 OUT = ROOT / "ontology" / "mappings" / "HeritageGraph.sssom.tsv"
-HG = "https://cair-nepal.org/heritagegraph/"
+HG = "https://w3id.org/heritagegraph/"
 
 CURIE_MAP = {
     "hg": HG,
@@ -113,7 +113,7 @@ def build() -> str:
         if key not in known:
             print(f"WARNING: rater verdict for {' '.join(key)} matches no mapping (typo?)", file=sys.stderr)
     out = io.StringIO()
-    out.write("# mapping_set_id: https://cair-nepal.org/heritagegraph/mappings/HeritageGraph.sssom.tsv\n")
+    out.write("# mapping_set_id: https://w3id.org/heritagegraph/mappings/HeritageGraph.sssom.tsv\n")
     out.write("# mapping_set_description: Mappings from HeritageGraph terms (core and the LUX alignment module) "
               "to external vocabularies.\n")
     out.write("# license: https://creativecommons.org/licenses/by/4.0/\n")

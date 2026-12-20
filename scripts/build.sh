@@ -68,8 +68,9 @@ echo "▶ 1/2  ontoreview build (previous release: ${PRIOR:-none})"
 "$ONTOREVIEW" build "$ROOT/ontology/HeritageGraph.ttl" "${ARGS[@]}"
 
 # OntoReview also writes self-hosting scaffolding (Docker, nginx, its own Pages
-# workflow); the site is deployed by this repository's CI and served by
-# deploy/nginx, so those files are left out of the published folder
+# workflow); the site is deployed to GitHub Pages by this repository's CI and its
+# IRIs are redirected by w3id.org (deploy/w3id/), so those files are left out of
+# the published folder
 SITE="$WORK/site"
 rm -rf "$SITE/.github" "$SITE/deploy" "$SITE/Dockerfile" "$SITE/docker-compose.yml" \
        "$SITE/.dockerignore" "$SITE/DEPLOY.md" "$SITE/nginx.conf.example" "$SITE/w3id.htaccess" \
@@ -85,6 +86,10 @@ else
 fi
 "$PY" "$ROOT/scripts/publish_release.py" "$OUT"
 "$PY" "$ROOT/scripts/gen_enum_pages.py" "$OUT"
+# w3id sends a term IRI to index.html#<Term>; forward it to the term's entry
+"$PY" "$ROOT/scripts/gen_term_redirects.py" "$OUT"
+# the optional CRM-PROV bridge module, served at <namespace>crm-prov-bridge
+cp -f "$ROOT/ontology/HeritageGraph-crm-prov-bridge.ttl" "$OUT/crm-prov-bridge.ttl"
 
 # Linked-Art-style JSON-LD term context for compact HeritageGraph JSON-LD.
 echo "   generating JSON-LD @context → $OUT/context.jsonld"

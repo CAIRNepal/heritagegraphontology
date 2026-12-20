@@ -73,10 +73,10 @@ JAVA = (str(Path(os.environ["JAVA_HOME"]) / "bin" / "java")
 # injection: the OWL axioms are load-bearing.
 # ===========================================================================
 def run_injection() -> int:
-    COMMON = """@prefix hg:  <https://cair-nepal.org/heritagegraph/> .
+    COMMON = """@prefix hg:  <https://w3id.org/heritagegraph/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix ex:  <https://cair-nepal.org/heritagegraph/example/> .
+@prefix ex:  <https://w3id.org/heritagegraph/example/> .
 
 # The declaration is required so that the OWLAPI Turtle parser reads the
 # embodiment triples as ObjectPropertyAssertions; undeclared predicates are
@@ -90,10 +90,10 @@ ex:D2 a hg:Deity , owl:NamedIndividual ; rdfs:label "deity two" .
 """
     DIFFERENT = "ex:D1 owl:differentFrom ex:D2 .\n"
 
-    DISJOINT_JOINT = """@prefix hg:  <https://cair-nepal.org/heritagegraph/> .
+    DISJOINT_JOINT = """@prefix hg:  <https://w3id.org/heritagegraph/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix ex:  <https://cair-nepal.org/heritagegraph/example/> .
+@prefix ex:  <https://w3id.org/heritagegraph/example/> .
 
 ex:J a hg:Temple , hg:Deity , owl:NamedIndividual ;
     rdfs:label "joint Temple-and-Deity individual" .
@@ -102,10 +102,10 @@ ex:J a hg:Temple , hg:Deity , owl:NamedIndividual ;
     # m1: enumeration values are owl:AllDifferent, so two values of a
     # single-valued enumeration slot clash without any owl:differentFrom in
     # the data (arm D); one value is consistent (arm E, control)
-    ENUM_BASE = """@prefix hg:  <https://cair-nepal.org/heritagegraph/> .
+    ENUM_BASE = """@prefix hg:  <https://w3id.org/heritagegraph/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix es:  <https://cair-nepal.org/heritagegraph/ExistenceStatus#> .
-@prefix ex:  <https://cair-nepal.org/heritagegraph/example/> .
+@prefix es:  <https://w3id.org/heritagegraph/ExistenceStatus#> .
+@prefix ex:  <https://w3id.org/heritagegraph/example/> .
 hg:existenceStatus a owl:ObjectProperty .
 """
     ENUM_TWO = ENUM_BASE + "ex:S a hg:Temple ; hg:existenceStatus es:Destroyed , es:Extant .\n"
@@ -173,7 +173,7 @@ hg:existenceStatus a owl:ObjectProperty .
 # ===========================================================================
 # merged-import: HermiT over HG + CIDOC-CRM + CRMinf + CRMsci + PROV-O.
 # ===========================================================================
-HG_NS = "https://cair-nepal.org/heritagegraph/"
+HG_NS = "https://w3id.org/heritagegraph/"
 PROV_NS = "http://www.w3.org/ns/prov#"
 CACHE = Path(os.environ.get("VOCAB_CACHE", "/tmp/hgtools/vocab"))
 
@@ -556,7 +556,7 @@ def run_no_external_superclass() -> int:
     control, _, _ = _hijacks(
         "<http://www.cidoc-crm.org/cidoc-crm/E57_Material> "
         "<http://www.w3.org/2000/01/rdf-schema#subClassOf> "
-        "<https://cair-nepal.org/heritagegraph/Deity> .")
+        "<https://w3id.org/heritagegraph/Deity> .")
     caught = any("E57_Material" in v and "Deity" in v and "not classifiable" not in v
                  for v in control)
     print(f"negative control (crm:E57_Material ⊑ hg:Deity): "

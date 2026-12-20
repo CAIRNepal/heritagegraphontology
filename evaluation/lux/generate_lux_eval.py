@@ -19,8 +19,9 @@ The endpoint is the pilot's Oxigraph store, which is access-restricted (HTTP
 Basic authentication): live mode reads the credentials from LUX_SPARQL_USER and
 LUX_SPARQL_PASSWORD, and the endpoint and migrated-graph IRIs can be overridden
 with LUX_SPARQL_ENDPOINT and LUX_E3_GRAPH. The pilot's migrated graph uses the
-pre-1.0.0 namespace (https://w3id.org/heritagegraph/imported/lux); its
-w3id-namespace types are read as hg: terms.
+pre-1.0.0 namespace (https://w3id.org/heritagegraph/imported/lux), which 2.0.0
+uses again; its types are read as hg: terms (the pre-1.0.0 local names that
+differ are mapped by LEGACY_TYPES).
 
 Usage:
   python evaluation/lux/generate_lux_eval.py            # live endpoint
@@ -49,8 +50,8 @@ BRIDGE = ROOT / "heritagegraph-lux-migration" / "alignment" / "heritagegraph-lux
 ENDPOINT = os.environ.get("LUX_SPARQL_ENDPOINT", "https://semihyumusak.com.tr/oxigraph/query")
 # Migrated graph of the May 2026 pilot (written by the pre-1.0.0 module, w3id namespace).
 E3_GRAPH = os.environ.get("LUX_E3_GRAPH", "https://w3id.org/heritagegraph/imported/lux")
-LEGACY_HG = "https://w3id.org/heritagegraph/"   # pre-1.0.0 namespace of the pilot's types
-HG = "https://cair-nepal.org/heritagegraph/"
+LEGACY_HG = "https://w3id.org/heritagegraph/"   # pre-1.0.0 namespace of the pilot's types (= HG since 2.0.0)
+HG = "https://w3id.org/heritagegraph/"
 CRM = "http://www.cidoc-crm.org/cidoc-crm/"
 HG_DIRECT = URIRef(HG + "alignmentLuxDirectlyReuses")
 NAMESPACES = {

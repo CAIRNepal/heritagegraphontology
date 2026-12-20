@@ -8,7 +8,7 @@
 # The full demonstrator validates conformant against HeritageGraph.shacl.ttl
 # (released open; see scripts/finalize_artifacts.py). A separate
 # minimal instance is examples/kathmandu-conformant.ttl.
-@prefix hg:   <https://cair-nepal.org/heritagegraph/> .
+@prefix hg:   <https://w3id.org/heritagegraph/> .
 @prefix aat: <http://vocab.getty.edu/aat/> .
 @prefix crminf: <http://www.cidoc-crm.org/extensions/crminf/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -22,7 +22,7 @@
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix wd:   <http://www.wikidata.org/entity/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix ex:   <https://cair-nepal.org/heritagegraph/example/> .
+@prefix ex:   <https://w3id.org/heritagegraph/example/> .
 
 # --- places & time-spans ---
 ex:KathmanduDurbarSquare a crm:E53_Place ; rdfs:label "Kathmandu Durbar Square" .
@@ -33,8 +33,8 @@ ex:TS_Festival a crm:E52_Time-Span ; rdfs:label "Indra Jatra 2025 (from the rais
 # a Gorakhnath shrine, not a temple (Kathmandu Post 2018, Src_KP_MaruSatta).
 ex:Kasthamandap a hg:Sattal ;
     rdfs:label "Kasthamandap" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/site/kasthamandap"^^xsd:anyURI ;
-    hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
+    dcterms:identifier "https://w3id.org/heritagegraph/example/site/kasthamandap"^^xsd:anyURI ;
+    hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
     crm:P55_has_current_location ex:KathmanduDurbarSquare .
 
 ex:Prod_Kasthamandap a crm:E12_Production ;
@@ -106,12 +106,12 @@ ex:Syn_Karunamaya a hg:SyncreticRelationship ;
     rdfs:label "Bungadyah worshipped by Newar Buddhists as Karunamaya (Bunga Lokeshvara), a form of Avalokiteshvara" ;
     crm:P140_assigned_attribute_to ex:Bungadyah ;
     crm:P141_assigned ex:Avalokitesvara ;
-    hg:syncreticType <https://cair-nepal.org/heritagegraph/SyncreticType#Equivalence> .
+    hg:syncreticType <https://w3id.org/heritagegraph/SyncreticType#Equivalence> .
 ex:Syn_Matsyendranath a hg:SyncreticRelationship ;
     rdfs:label "Bungadyah associated with the Nath yogi Matsyendranath (from the seventeenth century)" ;
     crm:P140_assigned_attribute_to ex:Bungadyah ;
     crm:P141_assigned ex:Matsyendranath ;
-    hg:syncreticType <https://cair-nepal.org/heritagegraph/SyncreticType#Equivalence> ;
+    hg:syncreticType <https://w3id.org/heritagegraph/SyncreticType#Equivalence> ;
     crm:P3_has_note "Alsop (2023): in the seventeenth century Bunga Dya became associated with the Hindu Nath yogi Matsyendranath, as Rato Macchendranath." ;
     hg:mentionedInSource ex:Src_Alsop_BungaDya .
 
@@ -192,7 +192,7 @@ ex:KathmanduDurbarSquare crm:P53i_is_former_or_current_location_of ex:Kasthamand
 
 ex:TalejuTemple a hg:Temple ;
     rdfs:label "Taleju Temple, Hanuman Dhoka" ;
-    hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
+    hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
     crm:P55_has_current_location ex:KathmanduDurbarSquare .
 
 # --- enshrinement (CQ7) ---
@@ -248,7 +248,7 @@ ex:Yewals a hg:CasteGroup ;
 
 ex:NityaPuja_KM a hg:RitualEvent ;
     rdfs:label "Daily nitya puja at Kasthamandap" ;
-    hg:ritualType <https://cair-nepal.org/heritagegraph/RitualType#NityaPuja> ;
+    hg:ritualType <https://w3id.org/heritagegraph/RitualType#NityaPuja> ;
     crm:P8_took_place_on_or_within ex:Kasthamandap ;
     hg:recurrencePattern "daily" .
 
@@ -265,7 +265,7 @@ ex:YosinErection a hg:RitualEvent ;
     hg:mentionedInSource ex:Src_KP_IndraJatra2019 .
 ex:KumariProcession a hg:RitualEvent ;
     rdfs:label "Kumari chariot procession" ;
-    hg:ritualType <https://cair-nepal.org/heritagegraph/RitualType#ChariotProcession> ;
+    hg:ritualType <https://w3id.org/heritagegraph/RitualType#ChariotProcession> ;
     hg:hadParticipant ex:RoyalKumariHolder_2017 ;
     crm:P183i_starts_after_the_end_of ex:YosinErection .
 
@@ -281,7 +281,7 @@ ex:Murti_Taleju a hg:Murti ;
     rdfs:label "Murti of Taleju Bhavani" ;
     crm:P62_depicts ex:Taleju ;
     crm:P55_has_current_location ex:KathmanduDurbarSquare ;
-    hg:accessProtocol <https://cair-nepal.org/heritagegraph/AccessProtocol#InitiatesOnly> ;
+    hg:accessProtocol <https://w3id.org/heritagegraph/AccessProtocol#InitiatesOnly> ;
     hg:mentionedInSource ex:Src_OK_Taleju .
 
 # --- procession with route, materials, techniques (CQ13, CQ15, CQ24) ---
@@ -299,7 +299,7 @@ ex:ChariotConstruction a crm:E29_Design_or_Procedure ; rdfs:label "Traditional c
 # versions started the 2025 procession at Bungamati.
 ex:BungadyahProcession a hg:RitualEvent ;
     rdfs:label "Bungadyah (Rato Machhindranath) chariot procession, 2025" ;
-    hg:ritualType <https://cair-nepal.org/heritagegraph/RitualType#ProcessionRitual> ;
+    hg:ritualType <https://w3id.org/heritagegraph/RitualType#ProcessionRitual> ;
     hg:invokesDeity ex:Bungadyah ;
     hg:startPlace ex:Pulchowk ;
     hg:endPlace ex:Jawalakhel ;
@@ -314,13 +314,13 @@ ex:BungadyahProcession a hg:RitualEvent ;
 # hermits, each under another identity.
 ex:BungamatiTemple a hg:Temple ;
     rdfs:label "Karunamaya Mandira (temple of Bungadyah), Bungamati" ;
-    hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Shikhara> ;
+    hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Shikhara> ;
     hg:hasReligiousTradition ex:Buddhist , ex:Hindu ;
     crm:P55_has_current_location ex:Bungamati ;
     hg:mentionedInSource ex:Src_DANAM_Bungamati .
 ex:NityaPuja_Bungamati a hg:RitualEvent ;
     rdfs:label "Daily nitya puja for Bungadyah" ;
-    hg:ritualType <https://cair-nepal.org/heritagegraph/RitualType#NityaPuja> ;
+    hg:ritualType <https://w3id.org/heritagegraph/RitualType#NityaPuja> ;
     crm:P8_took_place_on_or_within ex:BungamatiTemple ;
     hg:invokesDeity ex:Bungadyah ;
     hg:recurrencePattern "daily" .
@@ -342,7 +342,7 @@ ex:BungadyahJatra a hg:Festival ;
 
 # --- patronage (CQ20) ---
 ex:KingMahendraMalla a crm:E21_Person ; rdfs:label "King Mahendra Malla of Kathmandu" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/person/mahendra-malla"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/person/mahendra-malla"^^xsd:anyURI .
 ex:Prod_TalejuTemple a crm:E12_Production ;
     rdfs:label "Construction of the Taleju Temple, Hanuman Dhoka" ;
     crm:P108_has_produced ex:TalejuTemple ;
@@ -379,7 +379,7 @@ ex:Tenure_2017 hg:tenureHolder ex:RoyalKumariHolder_2017 ;
     crm:P4_has_time-span ex:TS_Tenure2017 .
 ex:KumariNityaPuja a hg:RitualEvent ;
     rdfs:label "Daily nitya puja at Kumari Ghar" ;
-    hg:ritualType <https://cair-nepal.org/heritagegraph/RitualType#NityaPuja> ;
+    hg:ritualType <https://w3id.org/heritagegraph/RitualType#NityaPuja> ;
     crm:P8_took_place_on_or_within ex:KumariGhar ;
     hg:hadParticipant ex:RoyalKumariHolder_2017 ;
     hg:recurrencePattern "daily" .
@@ -486,16 +486,16 @@ ex:BungadyahJatra crm:P4_has_time-span ex:TS_Bungadyah .
 # location and identifiers for structures and objects
 ex:SwayambhuHill a crm:E53_Place ; rdfs:label "Swayambhu hill" .
 ex:SwayambhuMahachaitya crm:P55_has_current_location ex:SwayambhuHill ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/site/swayambhu"^^xsd:anyURI .
-ex:TalejuTemple dcterms:identifier "https://cair-nepal.org/heritagegraph/example/site/taleju-temple"^^xsd:anyURI .
-ex:BungamatiTemple dcterms:identifier "https://cair-nepal.org/heritagegraph/example/site/bungamati-temple"^^xsd:anyURI .
-ex:KumariGhar dcterms:identifier "https://cair-nepal.org/heritagegraph/example/site/kumari-ghar"^^xsd:anyURI .
-ex:Murti_Taleju dcterms:identifier "https://cair-nepal.org/heritagegraph/example/object/murti-taleju"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/site/swayambhu"^^xsd:anyURI .
+ex:TalejuTemple dcterms:identifier "https://w3id.org/heritagegraph/example/site/taleju-temple"^^xsd:anyURI .
+ex:BungamatiTemple dcterms:identifier "https://w3id.org/heritagegraph/example/site/bungamati-temple"^^xsd:anyURI .
+ex:KumariGhar dcterms:identifier "https://w3id.org/heritagegraph/example/site/kumari-ghar"^^xsd:anyURI .
+ex:Murti_Taleju dcterms:identifier "https://w3id.org/heritagegraph/example/object/murti-taleju"^^xsd:anyURI .
 
 # identifiers for persons and attributed agents
-ex:RoyalKumariHolder_2017 dcterms:identifier "https://cair-nepal.org/heritagegraph/example/role-holder/royal-kumari-tenure-2017"^^xsd:anyURI .
-ex:Slusser dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/slusser"^^xsd:anyURI .
-ex:IllustrativeAgent dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/illustrative"^^xsd:anyURI .
+ex:RoyalKumariHolder_2017 dcterms:identifier "https://w3id.org/heritagegraph/example/role-holder/royal-kumari-tenure-2017"^^xsd:anyURI .
+ex:Slusser dcterms:identifier "https://w3id.org/heritagegraph/example/agent/slusser"^^xsd:anyURI .
+ex:IllustrativeAgent dcterms:identifier "https://w3id.org/heritagegraph/example/agent/illustrative"^^xsd:anyURI .
 
 # provenance completeness
 ex:Assert_BuildA prov:generatedAtTime "2026-06-23T00:00:00"^^xsd:dateTime .
@@ -506,7 +506,7 @@ ex:Assert_RouteChange prov:generatedAtTime "2026-06-23T00:00:00"^^xsd:dateTime .
 # demonstrator uses only on beliefs)
 
 # condition-state typing
-ex:CS_Ruined hg:hasConditionType <https://cair-nepal.org/heritagegraph/ConditionType#Ruined> .
+ex:CS_Ruined hg:hasConditionType <https://w3id.org/heritagegraph/ConditionType#Ruined> .
 
 # =====================================================================
 # CITED GOLD-STANDARD LAYER
@@ -567,7 +567,7 @@ ex:Src_Owens a hg:DataSource ; rdfs:label "Owens, The Politics of Divinity (1989
     hg:sourceCreator ex:Owens ; dcterms:date "1989" ;
     hg:sourceCitation "Owens, B. M. (1989). The Politics of Divinity in the Kathmandu Valley: The Festival of Bungadya/Rato Matsyendranath. PhD dissertation, Columbia University." .
 ex:Allen a crm:E39_Actor ; rdfs:label "Michael Allen" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/allen"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/allen"^^xsd:anyURI .
 
 # --- per-cluster source attribution (hg:mentionedInSource) ---
 # Allen (1975) documents the tradition, not the 2017--2025 tenure, its selection,
@@ -613,7 +613,7 @@ ex:Assert_KumariVajradevi a crminf:I2_Belief ;
     crminf:J4_that ex:Prop_KumariVajradevi .
 ex:Prop_KumariVajradevi a hg:Proposition ;
     hg:propositionSubject ex:RoyalKumariRole ;
-    hg:propositionPredicate "https://cair-nepal.org/heritagegraph/roleDeity"^^xsd:anyURI ;
+    hg:propositionPredicate "https://w3id.org/heritagegraph/roleDeity"^^xsd:anyURI ;
     hg:propositionObjectEntity ex:Vajradevi .
 
 # =====================================================================
@@ -708,16 +708,16 @@ ex:Bhaktapur a crm:E53_Place ; rdfs:label "Khauma Tol, Bhaktapur" .
 ex:Sankhu a crm:E53_Place ; rdfs:label "Sankhu" .
 ex:BhavanishankarMandira a hg:Temple ;
     rdfs:label "Bhavanishankara Mandira (Shiva-Parvati), Bhaktapur" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/site/bhavanishankara"^^xsd:anyURI ;
-    hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
-    hg:existenceStatus <https://cair-nepal.org/heritagegraph/ExistenceStatus#PartiallyExtant> ;
+    dcterms:identifier "https://w3id.org/heritagegraph/example/site/bhavanishankara"^^xsd:anyURI ;
+    hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
+    hg:existenceStatus <https://w3id.org/heritagegraph/ExistenceStatus#PartiallyExtant> ;
     crm:P55_has_current_location ex:Bhaktapur ;
     crm:P3_has_note "Tiered temple; collapsed in the 1934 earthquake, only its plinth levels survive." ;
     hg:mentionedInSource ex:Src_DANAM_BKT0030 .
 ex:JogeshvaraMandira a hg:Temple ;
     rdfs:label "Jogeshvara Mandira (Gu Bahah), Sankhu" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/site/jogeshvara"^^xsd:anyURI ;
-    hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
+    dcterms:identifier "https://w3id.org/heritagegraph/example/site/jogeshvara"^^xsd:anyURI ;
+    hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
     crm:P55_has_current_location ex:Sankhu ;
     hg:mentionedInSource ex:Src_DANAM_SKH0510 .
 
@@ -735,7 +735,7 @@ ex:NepalSambat a hg:CalendarSystem ; rdfs:label "Nepal Sambat" ;
 ex:TS_Bhavanishankar a crm:E52_Time-Span ; rdfs:label "NS 787 (late 1666 to late 1667 CE), date of the recording inscription" ;
     hg:recordedDate "787" ;
     hg:calendarSystem ex:NepalSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "1666-10-15T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "1667-11-30T23:59:59"^^xsd:dateTime .
 ex:TS_BhavanishankarRituals a crm:E52_Time-Span ; rdfs:label "Rituals at Bhavanishankara Mandira, from the founding (NS 787)" ;
@@ -746,7 +746,7 @@ ex:BhavanishankarRituals a hg:RitualEvent ;
     hg:recurrencePattern "daily and annual" ;
     crm:P4_has_time-span ex:TS_BhavanishankarRituals .
 ex:JagatprakashaMalla a crm:E21_Person ; rdfs:label "King Jagatprakasha Malla of Bhaktapur" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/person/jagatprakasha-malla"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/person/jagatprakasha-malla"^^xsd:anyURI .
 ex:BhavanishankarGuthi a hg:Guthi ; rdfs:label "Guthi of Bhavanishankara Mandira" ;
     crm:P50i_is_current_keeper_of ex:BhavanishankarMandira ;
     hg:performsRitual ex:BhavanishankarRituals .
@@ -758,7 +758,7 @@ ex:Endow_Bhavanishankar a hg:Endowment ;
 ex:EE_Bhavanishankar_Founding a hg:EndowmentEvent ;
     rdfs:label "Founding of the Bhavanishankara guthi by land endowment" ;
     hg:concernsEndowment ex:Endow_Bhavanishankar ;
-    hg:endowmentEventType <https://cair-nepal.org/heritagegraph/EndowmentEventType#Founding> ;
+    hg:endowmentEventType <https://w3id.org/heritagegraph/EndowmentEventType#Founding> ;
     hg:endowmentDonor ex:JagatprakashaMalla ;
     hg:endowmentRecipient ex:BhavanishankarGuthi ;
     crm:P4_has_time-span ex:TS_Bhavanishankar ;
@@ -768,13 +768,13 @@ ex:EE_Bhavanishankar_Founding a hg:EndowmentEvent ;
 ex:TS_Jogeshvara1849 a crm:E52_Time-Span ; rdfs:label "NS 969 (late 1848 to late 1849 CE)" ;
     hg:recordedDate "969" ;
     hg:calendarSystem ex:NepalSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "1848-10-15T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "1849-11-30T23:59:59"^^xsd:dateTime .
 ex:Bhikhvadhana a crm:E21_Person ; rdfs:label "Bhikhvadhana (donor)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/person/bhikhvadhana"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/person/bhikhvadhana"^^xsd:anyURI .
 ex:Mayajudham a crm:E21_Person ; rdfs:label "Mayajudham (donor)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/person/mayajudham"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/person/mayajudham"^^xsd:anyURI .
 ex:JogeshvaraLand a crm:E53_Place ; rdfs:label "Plots of land donated to the Jogeshvara guthi" .
 ex:JogeshvaraGuthi a hg:Guthi ; rdfs:label "Guthi of Jogeshvara Mandira" .
 ex:Endow_Jogeshvara a hg:Endowment ;
@@ -786,7 +786,7 @@ ex:Endow_Jogeshvara a hg:Endowment ;
 ex:EE_Jogeshvara_Founding a hg:EndowmentEvent ;
     rdfs:label "Founding of the Jogeshvara guthi by land donation (1849)" ;
     hg:concernsEndowment ex:Endow_Jogeshvara ;
-    hg:endowmentEventType <https://cair-nepal.org/heritagegraph/EndowmentEventType#Founding> ;
+    hg:endowmentEventType <https://w3id.org/heritagegraph/EndowmentEventType#Founding> ;
     hg:endowmentDonor ex:Bhikhvadhana , ex:Mayajudham ;
     hg:endowmentRecipient ex:JogeshvaraGuthi ;
     crm:P4_has_time-span ex:TS_Jogeshvara1849 ;
@@ -797,7 +797,7 @@ ex:EE_Jogeshvara_Founding a hg:EndowmentEvent ;
 ex:TS_1964 a crm:E52_Time-Span ; rdfs:label "VS 2021 (mid-April 1964 to mid-April 1965 CE)" ;
     hg:recordedDate "2021" ;
     hg:calendarSystem ex:BikramSambat ;
-    hg:datePrecision <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ;
+    hg:datePrecision <https://w3id.org/heritagegraph/DatePrecision#Year> ;
     crm:P82a_begin_of_the_begin "1964-04-12T00:00:00"^^xsd:dateTime ;
     crm:P82b_end_of_the_end "1965-04-13T23:59:59"^^xsd:dateTime .
 ex:Endow_GuthiSansthan a hg:Endowment ;
@@ -808,7 +808,7 @@ ex:Endow_GuthiSansthan a hg:Endowment ;
 ex:EE_Nationalisation_1964 a hg:EndowmentEvent ;
     rdfs:label "Guthi land brought under the Guthi Sansthan" ;
     hg:concernsEndowment ex:Endow_GuthiSansthan ;
-    hg:endowmentEventType <https://cair-nepal.org/heritagegraph/EndowmentEventType#Nationalisation> ;
+    hg:endowmentEventType <https://w3id.org/heritagegraph/EndowmentEventType#Nationalisation> ;
     hg:endowmentRecipient ex:GuthiSansthan ;
     crm:P4_has_time-span ex:TS_1964 ;
     hg:mentionedInSource ex:Src_KP_GuthiBill .
@@ -835,7 +835,7 @@ ex:HRT_BarahiChariot a hg:HereditaryRoleTenure ;
 
 # --- dated custody period: Kasthamandap during its reconstruction (2018-2022) ---
 ex:KRC a crm:E39_Actor ; rdfs:label "Kasthamandap Reconstruction Committee" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/kasthamandap-reconstruction-committee"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/kasthamandap-reconstruction-committee"^^xsd:anyURI .
 ex:TS_KRC2018 a crm:E52_Time-Span ; rdfs:label "May 2018" ;
     crm:P82a_begin_of_the_begin "2018-05-01T00:00:00"^^xsd:dateTime .
 ex:TS_Reopen2022 a crm:E52_Time-Span ; rdfs:label "4 April 2022" ;
@@ -880,42 +880,42 @@ ex:Rebuild_Kasthamandap a crm:E11_Modification ;
     crm:P14_carried_out_by ex:KRC ;
     crm:P4_has_time-span ex:TS_KasthamandapRebuild ;
     hg:mentionedInSource ex:Src_KP_MaruSatta , ex:Src_HT_Kasthamandap2022 .
-ex:Kasthamandap hg:existenceStatus <https://cair-nepal.org/heritagegraph/ExistenceStatus#Reconstructed> .
+ex:Kasthamandap hg:existenceStatus <https://w3id.org/heritagegraph/ExistenceStatus#Reconstructed> .
 # The rebuilt state is recorded by the reconstruction (E11, ending with the
 # reopening of 4 April 2022) and the status Reconstructed; the 2015
 # assessment (CA_2015, CQ8) is the last condition assessment on record.
 
 # --- authors and publishers of the cited sources (hg:sourceCreator) ---
 ex:MyRepublica a crm:E39_Actor ; rdfs:label "myRepublica (newspaper)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/myrepublica"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/myrepublica"^^xsd:anyURI .
 ex:Toffin a crm:E39_Actor ; rdfs:label "G\u00e9rard Toffin" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/toffin"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/toffin"^^xsd:anyURI .
 ex:Gutschow a crm:E39_Actor ; rdfs:label "Niels Gutschow" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/gutschow"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/gutschow"^^xsd:anyURI .
 ex:Owens a crm:E39_Actor ; rdfs:label "Bruce McCoy Owens" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/owens"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/owens"^^xsd:anyURI .
 ex:KathmanduPost a crm:E39_Actor ; rdfs:label "The Kathmandu Post (newspaper)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/kathmandupost"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/kathmandupost"^^xsd:anyURI .
 ex:AssociatedPress a crm:E39_Actor ; rdfs:label "Associated Press (news agency)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/associatedpress"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/associatedpress"^^xsd:anyURI .
 ex:NepaliTimes a crm:E39_Actor ; rdfs:label "Nepali Times (newspaper)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/nepalitimes"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/nepalitimes"^^xsd:anyURI .
 ex:HimalayanTimes a crm:E39_Actor ; rdfs:label "The Himalayan Times (newspaper)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/himalayantimes"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/himalayantimes"^^xsd:anyURI .
 ex:Onlinekhabar a crm:E39_Actor ; rdfs:label "Onlinekhabar (news site)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/onlinekhabar"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/onlinekhabar"^^xsd:anyURI .
 ex:Alsop a crm:E39_Actor ; rdfs:label "Ian Alsop" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/alsop"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/alsop"^^xsd:anyURI .
 ex:Locke a crm:E39_Actor ; rdfs:label "John K. Locke" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/locke"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/locke"^^xsd:anyURI .
 ex:HimalPress a crm:E39_Actor ; rdfs:label "Himal Press (news site)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/himalpress"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/himalpress"^^xsd:anyURI .
 ex:Tree a crm:E39_Actor ; rdfs:label "Isabella Tree" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/tree"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/tree"^^xsd:anyURI .
 ex:HinduismToday a crm:E39_Actor ; rdfs:label "Hinduism Today (magazine)" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/hinduismtoday"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/hinduismtoday"^^xsd:anyURI .
 ex:DANAM a crm:E39_Actor ; rdfs:label "DANAM, Heidelberg Academy of Sciences and Humanities" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/agent/danam"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/agent/danam"^^xsd:anyURI .
 
 # --- what each belief holds true, as a CRMinf proposition (J4 that) ---
 # each build-date account holds two propositions along the CRM path
@@ -945,12 +945,12 @@ ex:Prop_BuildB_date a hg:Proposition ;
 ex:Assert_RouteChange crminf:J4_that ex:Prop_RouteChange .
 ex:Prop_RouteChange a hg:Proposition ;
     hg:propositionSubject ex:BungadyahProcession ;
-    hg:propositionPredicate "https://cair-nepal.org/heritagegraph/routeDescription"^^xsd:anyURI ;
+    hg:propositionPredicate "https://w3id.org/heritagegraph/routeDescription"^^xsd:anyURI ;
     hg:propositionLiteralValue "Illustrative only: a route change after the 1934 earthquake (no source)" .
 ex:Assert_KumariSyncretism crminf:J4_that ex:Prop_KumariSyncretism .
 ex:Prop_KumariSyncretism a hg:Proposition ;
     hg:propositionSubject ex:Tenure_2017 ;
-    hg:propositionPredicate "https://cair-nepal.org/heritagegraph/embodiedDeity"^^xsd:anyURI ;
+    hg:propositionPredicate "https://w3id.org/heritagegraph/embodiedDeity"^^xsd:anyURI ;
     hg:propositionObjectEntity ex:Taleju .
 
 # --- successive Kumaris: the successor tenure of the same office (Src_AP_Kumari2025) ---

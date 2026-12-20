@@ -67,7 +67,7 @@ RESULTS = Path(__file__).resolve().parent / "results"
 CACHE = RESULTS / ".vocab_cache"
 CACHE.mkdir(parents=True, exist_ok=True)
 
-HG = "https://cair-nepal.org/heritagegraph/"
+HG = "https://w3id.org/heritagegraph/"
 
 # Rater verdicts are recorded by a human rater in evaluation/mapping_rater_verdicts.csv
 # (subject_id, predicate_id, object_id as in the SSSOM file; verdict; rater; date;

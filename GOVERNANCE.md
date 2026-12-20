@@ -36,6 +36,9 @@ From 1.1.0 on, each release is tagged, archived with a version DOI, and listed i
 with its migration notes. (1.0.0 is tagged and archived; 1.0.1 was published without a tag.)
 Release 1.1.0 is an exception to the rules above: it tightens the validation of some data that
 1.0.x accepted, and `CHANGELOG.md` gives a migration rule for each such change.
+Release 2.0.0 moves the namespace from `https://cair-nepal.org/heritagegraph/` to
+`https://w3id.org/heritagegraph/`; the local names, and the ontology itself, are those of 1.1.0.
+The earlier releases keep their IRIs in their published files.
 
 ## Deprecation policy
 

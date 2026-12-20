@@ -85,9 +85,9 @@ LOG = logging.getLogger("lux2hg")
 # =============================================================================
 
 DEFAULT_GRAPH_RAW       = "https://lux.collections.yale.edu/"
-DEFAULT_GRAPH_ALIGNMENT = "https://cair-nepal.org/heritagegraph/alignment/lux"
-DEFAULT_GRAPH_HG        = "https://cair-nepal.org/heritagegraph/"
-DEFAULT_GRAPH_IMPORTED  = "https://cair-nepal.org/heritagegraph/imported/lux"
+DEFAULT_GRAPH_ALIGNMENT = "https://w3id.org/heritagegraph/alignment/lux"
+DEFAULT_GRAPH_HG        = "https://w3id.org/heritagegraph/"
+DEFAULT_GRAPH_IMPORTED  = "https://w3id.org/heritagegraph/imported/lux"
 
 LUX_REST_ROOT = "https://lux.collections.yale.edu/api"
 LUX_SEARCH_EP = LUX_REST_ROOT + "/search"
@@ -272,8 +272,8 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     "object": """
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
-    PREFIX hgi: <https://cair-nepal.org/heritagegraph/imported/lux/object/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
+    PREFIX hgi: <https://w3id.org/heritagegraph/imported/lux/object/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgObj a crm:E22_Human-Made_Object ;
@@ -291,7 +291,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
           ?obj a crm:E22_Human-Made_Object .
         } ORDER BY ?obj LIMIT {LIMIT} OFFSET {OFFSET}
       }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/object/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/object/",
                       REPLACE(STR(?obj), "^.*/", ""))) AS ?hgObj)
       OPTIONAL { ?obj rdfs:label ?label }
       OPTIONAL { ?obj crm:P2_has_type ?type }
@@ -306,14 +306,14 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     "person": """
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgPerson a crm:E21_Person ; owl:sameAs ?p ; <http://www.w3.org/2000/01/rdf-schema#label> ?name ;
                 hg:wasBornBy ?birth ; hg:diedInEvent ?death .
     } } WHERE {
       { SELECT ?p WHERE { ?p a crm:E21_Person . } ORDER BY ?p LIMIT {LIMIT} OFFSET {OFFSET} }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/person/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/person/",
                       REPLACE(STR(?p), "^.*/", ""))) AS ?hgPerson)
       OPTIONAL { ?p rdfs:label ?name }
       OPTIONAL { ?p crm:P98i_was_born ?birth }
@@ -323,14 +323,14 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     "group": """
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgGroup a crm:E74_Group ; owl:sameAs ?g ; <http://www.w3.org/2000/01/rdf-schema#label> ?gname ;
                hg:wasFormedBy ?formed ; hg:dissolvedBy ?dissolved .
     } } WHERE {
       { SELECT ?g WHERE { ?g a crm:E74_Group . } ORDER BY ?g LIMIT {LIMIT} OFFSET {OFFSET} }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/group/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/group/",
                       REPLACE(STR(?g), "^.*/", ""))) AS ?hgGroup)
       OPTIONAL { ?g rdfs:label ?gname }
       OPTIONAL { ?g crm:P95i_was_formed_by    ?formed }
@@ -340,14 +340,14 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     "place": """
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgPlace a crm:E53_Place ; owl:sameAs ?pl ;
                <http://www.w3.org/2000/01/rdf-schema#label> ?plname ; crm:P168_place_is_defined_by ?wkt .
     } } WHERE {
       { SELECT ?pl WHERE { ?pl a crm:E53_Place . } ORDER BY ?pl LIMIT {LIMIT} OFFSET {OFFSET} }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/place/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/place/",
                       REPLACE(STR(?pl), "^.*/", ""))) AS ?hgPlace)
       OPTIONAL { ?pl rdfs:label ?plname }
       OPTIONAL { ?pl crm:P168_place_is_defined_by ?wkt }
@@ -362,7 +362,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     PREFIX sci: <http://www.ics.forth.gr/isl/CRMsci/>
     PREFIX la:  <https://linked.art/ns/terms/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgEv a ?hgClass ; owl:sameAs ?ev ;
@@ -428,7 +428,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
                     FILTER(?sub IN (crm:E5_Event, crm:E7_Activity, crm:E93_Presence)) } }
         } ORDER BY ?ev LIMIT {LIMIT} OFFSET {OFFSET}
       }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/event/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/event/",
                       REPLACE(STR(?ev), "^.*/", ""))) AS ?hgEv)
       OPTIONAL { ?ev crm:P14_carried_out_by ?actor }
       OPTIONAL { ?ev crm:P7_took_place_at   ?place }
@@ -440,7 +440,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX dig: <http://www.ics.forth.gr/isl/CRMdig/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgWork a ?hgClass ; owl:sameAs ?w ; <http://www.w3.org/2000/01/rdf-schema#label> ?wname .
@@ -460,7 +460,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
           UNION { ?w a dig:D1_Digital_Object . BIND(hg:DigitalObject        AS ?hgClass) }
         } ORDER BY ?w LIMIT {LIMIT} OFFSET {OFFSET}
       }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/work/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/work/",
                       REPLACE(STR(?w), "^.*/", ""))) AS ?hgWork)
       OPTIONAL { ?w rdfs:label ?wname }
     }""",
@@ -469,7 +469,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX la:  <https://linked.art/ns/terms/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgX a ?hgClass ; owl:sameAs ?x ; <http://www.w3.org/2000/01/rdf-schema#label> ?xname .
@@ -479,7 +479,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
           UNION { ?x a crm:E78_Curated_Holding . BIND(hg:CuratedHolding AS ?hgClass) }
         } ORDER BY ?x LIMIT {LIMIT} OFFSET {OFFSET}
       }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/set/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/set/",
                       REPLACE(STR(?x), "^.*/", ""))) AS ?hgX)
       OPTIONAL { ?x rdfs:label ?xname }
     }""",
@@ -487,7 +487,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     "concept": """
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgC a ?hgClass ; owl:sameAs ?c ; <http://www.w3.org/2000/01/rdf-schema#label> ?cname .
@@ -506,7 +506,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
           UNION { ?c a crm:E99_Product_Type     . BIND(hg:ProductType     AS ?hgClass) }
         } ORDER BY ?c LIMIT {LIMIT} OFFSET {OFFSET}
       }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/concept/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/concept/",
                       REPLACE(STR(?c), "^.*/", ""))) AS ?hgC)
       OPTIONAL { ?c rdfs:label ?cname }
     }""",
@@ -514,7 +514,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     "identifier_name": """
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgA a ?hgClass ; owl:sameAs ?a ; <http://www.w3.org/2000/01/rdf-schema#label> ?content .
@@ -528,7 +528,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
                               crm:E35_Title)) } }
         } ORDER BY ?a LIMIT {LIMIT} OFFSET {OFFSET}
       }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/appellation/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/appellation/",
                       REPLACE(STR(?a), "^.*/", ""))) AS ?hgA)
       OPTIONAL { ?a crm:P190_has_symbolic_content ?content }
     }""",
@@ -537,7 +537,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
     PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
     PREFIX la:  <https://linked.art/ns/terms/>
     PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#>
-    PREFIX hg:  <https://cair-nepal.org/heritagegraph/>
+    PREFIX hg:  <https://w3id.org/heritagegraph/>
     PREFIX owl: <http://www.w3.org/2002/07/owl#>
     INSERT { GRAPH <{TARGET}> {
       ?hgE a ?hgClass ; owl:sameAs ?e ; <http://www.w3.org/2000/01/rdf-schema#label> ?elabel ;
@@ -559,7 +559,7 @@ TRANSFORM_TEMPLATES: dict[str, str] = {
           UNION { ?e a crm:E3_Condition_State . BIND(crm:E3_Condition_State AS ?hgClass) }
         } ORDER BY ?e LIMIT {LIMIT} OFFSET {OFFSET}
       }
-      BIND(IRI(CONCAT("https://cair-nepal.org/heritagegraph/imported/lux/embedded/",
+      BIND(IRI(CONCAT("https://w3id.org/heritagegraph/imported/lux/embedded/",
                       REPLACE(STR(?e), "^.*/", ""))) AS ?hgE)
       OPTIONAL { ?e rdfs:label ?elabel }
       OPTIONAL { ?e crm:P91_has_unit ?unit }

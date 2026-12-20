@@ -40,7 +40,7 @@ sys.path.insert(0, str(ROOT / "evaluation"))
 from run_abox_cq32 import (ABOX, EXPECTED, PAIRS, QUERIES, TBOX, actual_rows,  # noqa: E402
                            load_queries, sameas_alias)
 
-HG = "https://cair-nepal.org/heritagegraph/"
+HG = "https://w3id.org/heritagegraph/"
 RESULTS = ROOT / "evaluation" / "results"
 
 

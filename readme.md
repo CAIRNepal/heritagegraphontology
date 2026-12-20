@@ -1,7 +1,7 @@
 # HeritageGraph Ontology
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](CHANGELOG.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23435676.svg)](https://doi.org/10.5281/zenodo.23435676)
 [![Documentation](https://img.shields.io/badge/docs-online-blue.svg)](https://cairnepal.github.io/heritagegraphontology/)
 
@@ -18,9 +18,9 @@ at the Center for Artificial Intelligence Research Nepal (CAIR-Nepal).
 
 | | |
 |---|---|
-| Namespace | `https://cair-nepal.org/heritagegraph/` (prefix `hg:`) |
-| Ontology IRI | `https://cair-nepal.org/heritagegraph/ontology` |
-| Version IRI | `https://cair-nepal.org/heritagegraph/ontology/1.1.0` |
+| Namespace | `https://w3id.org/heritagegraph/` (prefix `hg:`) |
+| Ontology IRI | `https://w3id.org/heritagegraph/ontology` |
+| Version IRI | `https://w3id.org/heritagegraph/ontology/2.0.0` |
 | Ontology | [`ontology/HeritageGraph.ttl`](ontology/HeritageGraph.ttl) (Turtle; RDF/XML and JSON-LD in the [documentation](https://cairnepal.github.io/heritagegraphontology/)) |
 | SHACL shapes | [`ontology/HeritageGraph.shacl.ttl`](ontology/HeritageGraph.shacl.ttl) |
 | JSON Schema | [`ontology/HeritageGraph.schema.json`](ontology/HeritageGraph.schema.json) |
@@ -28,7 +28,7 @@ at the Center for Artificial Intelligence Research Nepal (CAIR-Nepal).
 | Linked Art alignment | [`heritagegraph-lux-migration/`](heritagegraph-lux-migration/) |
 | Archived releases | Zenodo, [doi:10.5281/zenodo.23435676](https://doi.org/10.5281/zenodo.23435676) (all versions) |
 
-## At a glance (v1.1.0)
+## At a glance (v2.0.0)
 
 | | |
 |---|---|
@@ -91,19 +91,19 @@ change the meaning of the vocabularies it reuses; a release check enforces this.
 | `RitualType` | 19 values, e.g. NityaPuja, Homa, Jatra, ChariotProcession, InstallationRitual |
 
 Each value has its own IRI, e.g.
-`https://cair-nepal.org/heritagegraph/ConditionType#Damaged`.
+`https://w3id.org/heritagegraph/ConditionType#Damaged`.
 
 ## Example
 
 A building, its production, and a condition assessment after the 2015 earthquake:
 
 ```turtle
-@prefix hg:  <https://cair-nepal.org/heritagegraph/> .
+@prefix hg:  <https://w3id.org/heritagegraph/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix ex:  <https://cair-nepal.org/heritagegraph/example/> .
+@prefix ex:  <https://w3id.org/heritagegraph/example/> .
 
 ex:Kasthamandap a hg:Sattal ;
-    hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
+    hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> ;
     crm:P34i_was_assessed_by ex:CA_2015 .
 
 ex:Prod_Kasthamandap a crm:E12_Production ;
@@ -115,13 +115,13 @@ ex:CA_2015 a crm:E14_Condition_Assessment ;
     crm:P35_has_identified ex:CS_Damaged .
 
 ex:CS_Damaged a crm:E3_Condition_State ;
-    hg:hasConditionType <https://cair-nepal.org/heritagegraph/ConditionType#Damaged> .
+    hg:hasConditionType <https://w3id.org/heritagegraph/ConditionType#Damaged> .
 ```
 
 Reconstructing a Kumari tenure from its lifecycle events:
 
 ```sparql
-PREFIX hg: <https://cair-nepal.org/heritagegraph/>
+PREFIX hg: <https://w3id.org/heritagegraph/>
 
 SELECT ?tenure ?selection ?enthronement ?retirement WHERE {
   ?tenure a hg:KumariTenure .
@@ -161,7 +161,7 @@ examples/                     Demonstrator data and the 32 competency queries
 evaluation/                   Evaluation scripts and results (see evaluation/README.md)
 heritagegraph-lux-migration/  Linked Art alignment module and Yale LUX migration tooling
 docs/                         Generated documentation (OntoReview)
-deploy/nginx/                 Content-negotiation configuration for cair-nepal.org
+deploy/w3id/                  w3id.org redirect rules for the IRIs, and a content-negotiation check
 scripts/                      Build pipeline
 ```
 
@@ -191,7 +191,7 @@ cd evaluation && make all
 @software{heritagegraph_2026,
   author    = {Karki, Niraj and Oli, Nabin and Sapkota, Anu and Chhetri, Tek Raj and Yumusak, Semih},
   title     = {{HeritageGraph Ontology}},
-  version   = {1.1.0},
+  version   = {2.0.0},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.23435676},

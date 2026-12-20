@@ -12,20 +12,20 @@
 @prefix wikidata:      <http://www.wikidata.org/entity/> .
 @prefix prov:          <http://www.w3.org/ns/prov#> .
 @prefix time:          <http://www.w3.org/2006/time#> .
-@prefix hg:            <https://cair-nepal.org/heritagegraph/> .
+@prefix hg:            <https://w3id.org/heritagegraph/> .
 
 #####################################################################
 # HeritageGraph  ↔  LUX (Linked Art / CIDOC-CRM)  alignment ontology
 #
 # Companion to HeritageGraph.ttl  (CAIRNepal/heritagegraphontology, main branch,
-#               release 1.1.0)
-# Version     : 1.1.0 (November 2026), versionIRI
-#               <https://cair-nepal.org/heritagegraph/alignment/lux/1.1.0>
+#               release 2.0.0)
+# Version     : 2.0.0 (December 2026), versionIRI
+#               <https://w3id.org/heritagegraph/alignment/lux/2.0.0>
 # Author      : Semih Yumuşak, May 2026
 # Contributor : Niraj Karki (CAIR Nepal) — orphan fix (§4) + OWL/DL cleanup,
-#               June 2026; sync to HeritageGraph 1.0.0 and 1.1.0 (see the
+#               June 2026; sync to HeritageGraph 1.0.0, 1.1.0 and 2.0.0 (see the
 #               official copy at heritagegraph-lux-migration/alignment/ in the
-#               heritagegraphontology repo, main branch, 1.1.0)
+#               heritagegraphontology repo, main branch, 2.0.0)
 # Goal   : LUX → HG migration. LUX records are JSON-LD whose @context
 #          maps short names ('HumanMadeObject', 'Person', …) to
 #          *crm:* / *dig:* / *sci:* URIs (the real URIs that appear in
@@ -52,7 +52,7 @@
 #
 # Source (October 2026): imported from CAIRNepal/heritagegraph-lux-migration,
 # alignment/heritagegraph-lux-alignment.ttl at commit 6772240 (2026-07-26), and
-# migrated to the v1.0.0 core: namespace https://cair-nepal.org/heritagegraph/,
+# migrated to the v1.0.0 core: namespace https://w3id.org/heritagegraph/,
 # camelCase property names, official CRMinf namespace, no logical axioms
 # whose subject is an external term, no equivalence to external classes
 # (Activity, Concept, HistoricalEvent now rdfs:subClassOf; Deity ≡ crm:E28 and
@@ -71,19 +71,21 @@
 # restate axioms the core already has (e.g. Guthi ⊑ crm:E74_Group): the
 # validation queries V1/V4 look only inside the alignment named graph, so
 # they are kept here. See CHANGELOG.md [1.1.0].
+# 2.0.0 (December 2026): follows HeritageGraph 2.0.0, which moves the namespace
+# to https://w3id.org/heritagegraph/; the axioms are those of 1.1.0.
 #
 # Apply with:  owl:imports  or  cat alignment.ttl >> HeritageGraph.ttl
 #####################################################################
 
-<https://cair-nepal.org/heritagegraph/alignment/lux> a owl:Ontology ;
+<https://w3id.org/heritagegraph/alignment/lux> a owl:Ontology ;
     rdfs:label "HeritageGraph–LUX alignment (Linked Art / CIDOC-CRM)"@en ;
     dct:description "Class- and property-level mapping from CAIR Nepal HeritageGraph to LUX, the Yale Linked Art / CIDOC-CRM dataset, validated against the official Linked Art JSON-LD context. Version 1.1.0 (November 2026) follows HeritageGraph 1.1.0: no logical axiom whose subject is an external term, no class equivalence to external classes (one property equivalence, destructionEvent with crm:P13i_was_destroyed_by), conservative over the core (lux-conservativity gate), direct reuse of the 15 CIDOC-CRM classes the core reuses, and terms it mints marked rdfs:isDefinedBy."@en ;
     dct:creator "Semih Yumuşak" , "Niraj Karki" ;
     dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     rdfs:comment "Licensed under Apache-2.0 (the heritagegraph-lux-migration folder), unlike the core ontology (CC BY 4.0). Terms in the HeritageGraph namespace that this module mints are marked rdfs:isDefinedBy this module."@en ;
-    owl:versionIRI <https://cair-nepal.org/heritagegraph/alignment/lux/1.1.0> ;
-    owl:versionInfo "1.1.0" ;
-    owl:imports <https://cair-nepal.org/heritagegraph/ontology> .
+    owl:versionIRI <https://w3id.org/heritagegraph/alignment/lux/2.0.0> ;
+    owl:versionInfo "2.0.0" ;
+    owl:imports <https://w3id.org/heritagegraph/ontology> .
 
 #####################################################################
 # 1. CLASS-LEVEL ALIGNMENT
@@ -1067,11 +1069,11 @@ hg:digitallyAvailableVia a owl:ObjectProperty ;
 # true regardless of run size. V1/t11 check this in addition to (not instead
 # of) the imported/lux instance check.
 hg:alignmentLuxDirectlyReuses a owl:AnnotationProperty ;
-    rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> ;
     rdfs:label "directly reuses (no hg: wrapper)"@en ;
     rdfs:comment "Declares that a LUX/CRM class is migrated by direct URI reuse (§6) rather than via an owl:equivalentClass/subClassOf edge to a hg: class. Used by V1_unmapped_lux_classes as a schema-level coverage proof that does not depend on how many instances a given pilot run happened to migrate."@en .
 
-<https://cair-nepal.org/heritagegraph/alignment/lux>
+<https://w3id.org/heritagegraph/alignment/lux>
     hg:alignmentLuxDirectlyReuses
         crm:E22_Human-Made_Object, crm:E21_Person, crm:E39_Actor,
         crm:E53_Place, crm:E52_Time-Span, crm:E57_Material,
@@ -1196,98 +1198,98 @@ crm:P90_has_value a owl:DatatypeProperty .
 #    module, not by the core ontology; rdfs:isDefinedBy says so. (Their
 #    IRIs are kept: LUX migration data and reports already use them.)
 #####################################################################
-hg:Acquisition rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Activity rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Appellation rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:AttributeAssignment rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:AuthorityDocument rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:BeginningOfExistence rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:BiologicalObject rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Birth rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Concept rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Creation rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:CuratedHolding rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:CurationActivity rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Currency rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Death rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:DigitalObject rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:DigitalService rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Dimension rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Dissolution rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Encounter rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:EndOfExistence rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Formation rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Group rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Identifier rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:IdentifierAssignment rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Inscription rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Joining rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Language rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Leaving rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:LegalObject rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:LinguisticObject rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Mark rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Measurement rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:MeasurementUnit rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Modification rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:MonetaryAmount rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Move rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Name rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:PartAddition rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:PartRemoval rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Payment rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Period rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:PhysicalFeature rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Presence rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:ProductType rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:PropositionalObject rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:ProvenanceActivity rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Purchase rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Right rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:RightAcquisition rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Set rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:SetAddition rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:SetRemoval rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Site rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Title rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Transfer rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:Transformation rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:TypeAssignment rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:TypeCreation rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:VisualItem rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:aboutProposition rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:acquisitionAmount rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:amountInCurrency rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:carriesInscription rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:diedInEvent rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:digitallyAvailableVia rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:dimensionHasUnit rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:dissolvedBy rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:hasDataCustodian rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:hasDigitalRepresentation rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:hasDimension rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:hasLanguage rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:hasMetadata rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:hasRight rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:hasVisualItem rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:holdsItem rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:identifiedByIdentifier rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:identifiedByName rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:identifiedByTitle rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:measurementObserves rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:memberOfSet rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:occursDuringPeriod rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:paidAmount rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:paidFrom rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:paidTo rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:subjectToLegalObject rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:transferredThing rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:wasAcquiredThrough rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:wasBornBy rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:wasEncounteredIn rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:wasFormedBy rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:wasMeasuredBy rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:wasModifiedBy rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
-hg:wasMovedBy rdfs:isDefinedBy <https://cair-nepal.org/heritagegraph/alignment/lux> .
+hg:Acquisition rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Activity rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Appellation rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:AttributeAssignment rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:AuthorityDocument rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:BeginningOfExistence rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:BiologicalObject rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Birth rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Concept rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Creation rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:CuratedHolding rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:CurationActivity rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Currency rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Death rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:DigitalObject rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:DigitalService rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Dimension rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Dissolution rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Encounter rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:EndOfExistence rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Formation rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Group rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Identifier rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:IdentifierAssignment rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Inscription rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Joining rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Language rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Leaving rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:LegalObject rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:LinguisticObject rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Mark rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Measurement rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:MeasurementUnit rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Modification rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:MonetaryAmount rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Move rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Name rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:PartAddition rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:PartRemoval rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Payment rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Period rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:PhysicalFeature rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Presence rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:ProductType rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:PropositionalObject rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:ProvenanceActivity rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Purchase rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Right rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:RightAcquisition rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Set rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:SetAddition rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:SetRemoval rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Site rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Title rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Transfer rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:Transformation rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:TypeAssignment rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:TypeCreation rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:VisualItem rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:aboutProposition rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:acquisitionAmount rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:amountInCurrency rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:carriesInscription rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:diedInEvent rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:digitallyAvailableVia rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:dimensionHasUnit rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:dissolvedBy rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:hasDataCustodian rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:hasDigitalRepresentation rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:hasDimension rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:hasLanguage rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:hasMetadata rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:hasRight rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:hasVisualItem rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:holdsItem rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:identifiedByIdentifier rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:identifiedByName rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:identifiedByTitle rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:measurementObserves rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:memberOfSet rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:occursDuringPeriod rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:paidAmount rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:paidFrom rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:paidTo rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:subjectToLegalObject rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:transferredThing rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:wasAcquiredThrough rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:wasBornBy rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:wasEncounteredIn rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:wasFormedBy rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:wasMeasuredBy rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:wasModifiedBy rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
+hg:wasMovedBy rdfs:isDefinedBy <https://w3id.org/heritagegraph/alignment/lux> .
 
 # end of file

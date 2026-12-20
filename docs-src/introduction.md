@@ -39,4 +39,4 @@ dimensions — *structural* (architecture, typology, location), *ritual/festival
 (activities, sequences, materials), *institutional/syncretic* (Guthi, multi-tradition
 relationships), and *living-goddess* (Kumari selection, tenure, retirement) — while
 remaining a clean, reusable OWL vocabulary published under a permanent
-`https://cair-nepal.org/heritagegraph/` identifier.
+`https://w3id.org/heritagegraph/` identifier.

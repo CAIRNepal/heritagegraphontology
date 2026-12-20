@@ -79,9 +79,9 @@ Keep LUX raw, alignment, HG-native, and HG-imported in separate graphs so we can
 | Graph URI | Contents |
 |---|---|
 | `<https://lux.collections.yale.edu/>` | Raw LUX dump (read-only after load) |
-| `<https://cair-nepal.org/heritagegraph/alignment/lux>` | The alignment ontology (772 triples, v1.1.0) |
-| `<https://cair-nepal.org/heritagegraph/>` | HeritageGraph.ttl + native (Niraj/Nabin's) data |
-| `<https://cair-nepal.org/heritagegraph/imported/lux>` | LUX records transformed into HG instances (this graph is the migration output) |
+| `<https://w3id.org/heritagegraph/alignment/lux>` | The alignment ontology (772 triples, v2.0.0) |
+| `<https://w3id.org/heritagegraph/>` | HeritageGraph.ttl + native (Niraj/Nabin's) data |
+| `<https://w3id.org/heritagegraph/imported/lux>` | LUX records transformed into HG instances (this graph is the migration output) |
 
 ---
 
@@ -142,9 +142,9 @@ oxigraph load \
 
 ```bash
 oxigraph load --location /var/lib/oxigraph \
-  --file HeritageGraph.ttl              --graph "https://cair-nepal.org/heritagegraph/"
+  --file HeritageGraph.ttl              --graph "https://w3id.org/heritagegraph/"
 oxigraph load --location /var/lib/oxigraph \
-  --file heritagegraph-lux-alignment.ttl --graph "https://cair-nepal.org/heritagegraph/alignment/lux"
+  --file heritagegraph-lux-alignment.ttl --graph "https://w3id.org/heritagegraph/alignment/lux"
 ```
 
 ### 4.3 Materialize subClassOf inferences (optional but recommended)
@@ -152,13 +152,13 @@ oxigraph load --location /var/lib/oxigraph \
 Oxigraph does NOT do automatic OWL inference. We materialize the alignment closure once so transformation queries are simpler:
 
 ```sparql
-INSERT { GRAPH <https://cair-nepal.org/heritagegraph/alignment/lux> {
+INSERT { GRAPH <https://w3id.org/heritagegraph/alignment/lux> {
   ?inst a ?super .
 } }
 WHERE { GRAPH ?g {
   ?inst a ?sub .
   ?sub  rdfs:subClassOf+ ?super .
-  FILTER (STRSTARTS(STR(?sub), "https://cair-nepal.org/heritagegraph/"))
+  FILTER (STRSTARTS(STR(?sub), "https://w3id.org/heritagegraph/"))
 } }
 ```
 
@@ -177,7 +177,7 @@ python migrate_lux_to_hg.py \
   --mode transform \
   --endpoint http://127.0.0.1:7878 \
   --queries lux_to_hg_migration.sparql \
-  --target-graph "https://cair-nepal.org/heritagegraph/imported/lux" \
+  --target-graph "https://w3id.org/heritagegraph/imported/lux" \
   --batch-size 50000 \
   --log-file migration.log
 ```
@@ -220,7 +220,7 @@ LUX URIs look like `https://lux.collections.yale.edu/data/object/abcd-efgh-…`.
 ```
 https://lux.collections.yale.edu/data/object/UUID
               ↓
-https://cair-nepal.org/heritagegraph/imported/lux/object/UUID
+https://w3id.org/heritagegraph/imported/lux/object/UUID
 ```
 
 The original LUX URI is preserved as `owl:sameAs`, so federated discovery still works:
@@ -264,12 +264,12 @@ WHERE {
       || STRSTARTS(STR(?luxClass),"http://www.ics.forth.gr/isl/CRMsci/")
       || STRSTARTS(STR(?luxClass),"https://linked.art/ns/terms/"))
   FILTER NOT EXISTS {
-    GRAPH <https://cair-nepal.org/heritagegraph/alignment/lux> {
-      ?hg rdfs:subClassOf+ ?luxClass .   FILTER (STRSTARTS(STR(?hg), "https://cair-nepal.org/heritagegraph/"))
+    GRAPH <https://w3id.org/heritagegraph/alignment/lux> {
+      ?hg rdfs:subClassOf+ ?luxClass .   FILTER (STRSTARTS(STR(?hg), "https://w3id.org/heritagegraph/"))
     }
     UNION
-    GRAPH <https://cair-nepal.org/heritagegraph/alignment/lux> {
-      ?hg owl:equivalentClass ?luxClass . FILTER (STRSTARTS(STR(?hg), "https://cair-nepal.org/heritagegraph/"))
+    GRAPH <https://w3id.org/heritagegraph/alignment/lux> {
+      ?hg owl:equivalentClass ?luxClass . FILTER (STRSTARTS(STR(?hg), "https://w3id.org/heritagegraph/"))
     }
   }
 }
@@ -330,7 +330,7 @@ Two-engineer-week realistic estimate including pilot iteration.
 Migration writes to one isolated named graph. Rollback is one SPARQL Update:
 
 ```sparql
-DROP GRAPH <https://cair-nepal.org/heritagegraph/imported/lux> ;
+DROP GRAPH <https://w3id.org/heritagegraph/imported/lux> ;
 ```
 
 The raw LUX graph and HG-native graph are untouched, so nothing else is affected. The snapshot from Phase 7 is the disaster-recovery fallback.
@@ -351,8 +351,8 @@ gunzip -k /data/lux/lux.nq.gz
 oxigraph load --location /var/lib/oxigraph --file /data/lux/lux.nq --format application/n-quads
 
 # 4. load HG ontology + alignment
-oxigraph load --location /var/lib/oxigraph --file HeritageGraph.ttl              --graph "https://cair-nepal.org/heritagegraph/"
-oxigraph load --location /var/lib/oxigraph --file heritagegraph-lux-alignment.ttl --graph "https://cair-nepal.org/heritagegraph/alignment/lux"
+oxigraph load --location /var/lib/oxigraph --file HeritageGraph.ttl              --graph "https://w3id.org/heritagegraph/"
+oxigraph load --location /var/lib/oxigraph --file heritagegraph-lux-alignment.ttl --graph "https://w3id.org/heritagegraph/alignment/lux"
 
 # 5. pilot transform (religious subset, dry-run first)
 python migrate_lux_to_hg.py --mode transform --endpoint http://127.0.0.1:7878 \
@@ -360,7 +360,7 @@ python migrate_lux_to_hg.py --mode transform --endpoint http://127.0.0.1:7878 \
 
 # 6. full transform
 python migrate_lux_to_hg.py --mode transform --endpoint http://127.0.0.1:7878 \
-       --queries lux_to_hg_migration.sparql --target-graph https://cair-nepal.org/heritagegraph/imported/lux
+       --queries lux_to_hg_migration.sparql --target-graph https://w3id.org/heritagegraph/imported/lux
 
 # 7. validate
 python migrate_lux_to_hg.py --mode validate --endpoint http://127.0.0.1:7878 \

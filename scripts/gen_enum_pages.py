@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write one HTML page per enumeration, with an anchor for every value.
 
-Enumeration individuals are hash IRIs (https://cair-nepal.org/heritagegraph/
+Enumeration individuals are hash IRIs (https://w3id.org/heritagegraph/
 ConditionType#Damaged). A browser never sends the fragment to the server, but
 it keeps it across a redirect whose Location has no fragment of its own. The
 nginx rules therefore send HTML requests for an enumeration IRI to

@@ -11,7 +11,7 @@
 #  - a local building type given as a StructureType term (hg:structureType)
 #  - one production of two objects, one custody transfer of two objects
 #    from one actor to two (CRM: many objects and actors per event)
-@prefix hg:<https://cair-nepal.org/heritagegraph/> .
+@prefix hg:<https://w3id.org/heritagegraph/> .
 @prefix crm:<http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix dcterms:<http://purl.org/dc/terms/> .
 @prefix owl:<http://www.w3.org/2002/07/owl#> .
@@ -20,7 +20,7 @@
 @prefix schema:<http://schema.org/> .
 @prefix rdfs:<http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:<http://www.w3.org/2001/XMLSchema#> .
-@prefix ex:<https://cair-nepal.org/heritagegraph/example/ml/> .
+@prefix ex:<https://w3id.org/heritagegraph/example/ml/> .
 
 ex:Pulchowk a crm:E53_Place ; rdfs:label "Pulchowk"@en , "पुल्चोक"@ne .
 ex:Lagankhel a crm:E53_Place ; rdfs:label "Lagankhel"@en , "लगनखेल"@ne .
@@ -40,7 +40,7 @@ ex:Procession a hg:RitualEvent ;
 
 ex:Temple a hg:Temple ;
     rdfs:label "Test temple"@en , "परीक्षण मन्दिर"@ne , "Test temple" ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/ml/temple"^^xsd:anyURI ;
+    dcterms:identifier "https://w3id.org/heritagegraph/example/ml/temple"^^xsd:anyURI ;
     crm:P3_has_note "Two notes on one temple."@en , "Second, untagged note." .
 
 ex:Deity a hg:Deity ; rdfs:label "Taleju Bhawani"@en , "तलेजु भवानी"@ne .
@@ -77,7 +77,7 @@ ex:Claim a crminf:I2_Belief ;
 
 # a destruction (crm:E6) of a structure, linked by destroyed (crm:P13)
 ex:Shrine a hg:Temple ; rdfs:label "Test shrine"@en ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/ml/shrine"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/ml/shrine"^^xsd:anyURI .
 ex:ShrineDestruction a crm:E6_Destruction ;
     rdfs:label "Destruction of the test shrine"@en ;
     crm:P13_destroyed ex:Shrine ;
@@ -90,5 +90,5 @@ ex:TSDestruction a crm:E52_Time-Span ;
 ex:BahahType a hg:StructureType ; rdfs:label "Bahah"@en , "बहाः"@new .
 ex:TestBahah a hg:ReligiousStructure ; rdfs:label "Test bahah"@en ;
     hg:structureType ex:BahahType ;
-    dcterms:identifier "https://cair-nepal.org/heritagegraph/example/ml/bahah"^^xsd:anyURI .
+    dcterms:identifier "https://w3id.org/heritagegraph/example/ml/bahah"^^xsd:anyURI .
 

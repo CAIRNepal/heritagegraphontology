@@ -22,7 +22,7 @@ from rdflib import Graph, RDFS, OWL, URIRef
 HERE = Path(__file__).resolve().parent
 BRIDGE = HERE.parents[1] / "heritagegraph-lux-migration" / "alignment" / "heritagegraph-lux-alignment.ttl"
 MODULE_COPY = HERE.parents[1] / "heritagegraph-lux-migration" / "docs" / "heritagegraph-alignment-graph.html"
-HG = "https://cair-nepal.org/heritagegraph/"
+HG = "https://w3id.org/heritagegraph/"
 CRM = "http://www.cidoc-crm.org/cidoc-crm/"
 
 
