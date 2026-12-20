@@ -18,7 +18,7 @@ An object property to express the accountability of an agent towards another age
 
 ### Architectural structures
 
-**IRI:** `https://cair-nepal.org/heritagegraph/architecturalStructures` · `hg:architecturalStructures`
+**IRI:** `https://w3id.org/heritagegraph/architecturalStructures` · `hg:architecturalStructures`
 
 Heritage structures affected by or present during this historical event.
 
@@ -31,7 +31,7 @@ Heritage structures affected by or present during this historical event.
 
 ### Asserts about
 
-**IRI:** `https://cair-nepal.org/heritagegraph/assertsAbout` · `hg:assertsAbout`
+**IRI:** `https://w3id.org/heritagegraph/assertsAbout` · `hg:assertsAbout`
 
 Heritage entity or event that is the subject of this assertion.
 
@@ -43,7 +43,7 @@ Heritage entity or event that is the subject of this assertion.
 
 ### Assesses candidate
 
-**IRI:** `https://cair-nepal.org/heritagegraph/assessesCandidate` · `hg:assessesCandidate`
+**IRI:** `https://w3id.org/heritagegraph/assessesCandidate` · `hg:assessesCandidate`
 
 Candidate being assessed.
 
@@ -102,7 +102,7 @@ In First Order Logic:
 
 ### Assumes role
 
-**IRI:** `https://cair-nepal.org/heritagegraph/assumesRole` · `hg:assumesRole`
+**IRI:** `https://w3id.org/heritagegraph/assumesRole` · `hg:assumesRole`
 
 KumariRole held during this tenure.
 
@@ -116,7 +116,7 @@ KumariRole held during this tenure.
 
 ### Birth timespan
 
-**IRI:** `https://cair-nepal.org/heritagegraph/birthTimespan` · `hg:birthTimespan`
+**IRI:** `https://w3id.org/heritagegraph/birthTimespan` · `hg:birthTimespan`
 
 Person's birth timespan (shortcut for crm:P98i_was_born / crm:P4_has_time-span).
 
@@ -128,7 +128,7 @@ Person's birth timespan (shortcut for crm:P98i_was_born / crm:P4_has_time-span).
 
 ### Bounds tenure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/boundsTenure` · `hg:boundsTenure`
+**IRI:** `https://w3id.org/heritagegraph/boundsTenure` · `hg:boundsTenure`
 
 The KumariTenure period that this lifecycle event bounds (initiates or terminates). Specialized by hg:initiatedTenure (selection) and hg:endedTenureOf (retirement).
 
@@ -169,7 +169,7 @@ In First Order Logic:
 
 ### Commissioned by
 
-**IRI:** `https://cair-nepal.org/heritagegraph/commissionedBy` · `hg:commissionedBy`
+**IRI:** `https://w3id.org/heritagegraph/commissionedBy` · `hg:commissionedBy`
 
 Person or group who commissioned production.
 
@@ -204,7 +204,7 @@ In First Order Logic:
 
 ### Concerns endowment
 
-**IRI:** `https://cair-nepal.org/heritagegraph/concernsEndowment` · `hg:concernsEndowment`
+**IRI:** `https://w3id.org/heritagegraph/concernsEndowment` · `hg:concernsEndowment`
 
 Endowment founded, augmented, nationalised or alienated by this event.
 
@@ -217,20 +217,20 @@ Endowment founded, augmented, nationalised or alienated by this event.
 
 ### Confers role
 
-**IRI:** `https://cair-nepal.org/heritagegraph/confersRole` · `hg:confersRole`
+**IRI:** `https://w3id.org/heritagegraph/confersRole` · `hg:confersRole`
 
 KumariRole conferred by this selection or enthronement event.
 
 | | |
 |---|---|
-| Domain | [Kumari Selection Event](classes.md#kumariselectionevent); [Kumari Enthronement Event](classes.md#kumarienthronementevent) |
+| Domain | [Kumari Enthronement Event](classes.md#kumarienthronementevent); [Kumari Selection Event](classes.md#kumariselectionevent) |
 | Range | [Kumari Role](classes.md#kumarirole) |
 | Used in | used in axioms of [Kumari Enthronement Event](classes.md#kumarienthronementevent); used in axioms of [Kumari Selection Event](classes.md#kumariselectionevent) |
-| domainIncludes | hg:KumariSelectionEvent; hg:KumariEnthronementEvent |
+| domainIncludes | hg:KumariEnthronementEvent; hg:KumariSelectionEvent |
 
 ### Confidence method
 
-**IRI:** `https://cair-nepal.org/heritagegraph/confidenceMethod` · `hg:confidenceMethod`
+**IRI:** `https://w3id.org/heritagegraph/confidenceMethod` · `hg:confidenceMethod`
 
 The documented procedure (crm:E29 Design or Procedure) by which the confidence score was assigned, described once (e.g. an expert 5-point scale mapped to 0-1, agreement between independent sources, or coding of the source's hedging: 0.9 stated plainly, 0.7 mild hedging, 0.5 explicitly uncertain, 0.3 disputed by the author).
 
@@ -241,7 +241,7 @@ The documented procedure (crm:E29 Design or Procedure) by which the confidence s
 
 ### Consecrated by event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/consecratedByEvent` · `hg:consecratedByEvent`
+**IRI:** `https://w3id.org/heritagegraph/consecratedByEvent` · `hg:consecratedByEvent`
 
 Consecration event that activated this murti.
 
@@ -278,7 +278,7 @@ In First Order Logic:
 
 ### Custody closed by
 
-**IRI:** `https://cair-nepal.org/heritagegraph/custodyClosedBy` · `hg:custodyClosedBy`
+**IRI:** `https://w3id.org/heritagegraph/custodyClosedBy` · `hg:custodyClosedBy`
 
 Transfer of custody that ended the period.
 
@@ -292,7 +292,7 @@ Transfer of custody that ended the period.
 
 ### Custody holder
 
-**IRI:** `https://cair-nepal.org/heritagegraph/custodyHolder` · `hg:custodyHolder`
+**IRI:** `https://w3id.org/heritagegraph/custodyHolder` · `hg:custodyHolder`
 
 Actor (typically a Guthi) holding custody during the period.
 
@@ -306,7 +306,7 @@ Actor (typically a Guthi) holding custody during the period.
 
 ### Custody object
 
-**IRI:** `https://cair-nepal.org/heritagegraph/custodyObject` · `hg:custodyObject`
+**IRI:** `https://w3id.org/heritagegraph/custodyObject` · `hg:custodyObject`
 
 Structure or object in custody during the period (any heritage structure, element or human-made object, e.g. a museum object).
 
@@ -319,7 +319,7 @@ Structure or object in custody during the period (any heritage structure, elemen
 
 ### Custody opened by
 
-**IRI:** `https://cair-nepal.org/heritagegraph/custodyOpenedBy` · `hg:custodyOpenedBy`
+**IRI:** `https://w3id.org/heritagegraph/custodyOpenedBy` · `hg:custodyOpenedBy`
 
 Transfer of custody that began the period.
 
@@ -396,7 +396,7 @@ In First Order Logic of the inverse property:
 
 ### Datacite publisher
 
-**IRI:** `https://cair-nepal.org/heritagegraph/sourcePublisher` · `hg:sourcePublisher`
+**IRI:** `https://w3id.org/heritagegraph/sourcePublisher` · `hg:sourcePublisher`
 
 Entity responsible for making the source available.
 
@@ -409,7 +409,7 @@ Entity responsible for making the source available.
 
 ### Death timespan
 
-**IRI:** `https://cair-nepal.org/heritagegraph/deathTimespan` · `hg:deathTimespan`
+**IRI:** `https://w3id.org/heritagegraph/deathTimespan` · `hg:deathTimespan`
 
 Person's death timespan (shortcut for crm:P100i_died_in / crm:P4_has_time-span).
 
@@ -490,20 +490,20 @@ In First Order Logic of the inverse property:
 
 ### Documented in source
 
-**IRI:** `https://cair-nepal.org/heritagegraph/mentionedInSource` · `hg:mentionedInSource`
+**IRI:** `https://w3id.org/heritagegraph/mentionedInSource` · `hg:mentionedInSource`
 
 Source(s) that mention/document this entity: the normative way to cite a source for a description of a heritage thing, event, actor or relationship. Distinct from prov:wasDerivedFrom, which is used only on assertions (I2 Belief) with prov:wasAttributedTo for the claimant. A source's own bibliographic data uses hg:sourceCitation, hg:sourceCreator, hg:sourceUrl and hg:persistentIdentifier. Entity-mention is not logical derivation.
 
 | | |
 |---|---|
-| Domain | [Syncretic Relationship](classes.md#syncreticrelationship); [Architectural Structure](classes.md#architecturalstructure) |
+| Domain | [Architectural Structure](classes.md#architecturalstructure); [Syncretic Relationship](classes.md#syncreticrelationship) |
 | Range | [Data Source](classes.md#datasource) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Syncretic Relationship](classes.md#syncreticrelationship) |
-| domainIncludes | hg:SyncreticRelationship; hg:ArchitecturalStructure |
+| domainIncludes | hg:ArchitecturalStructure; hg:SyncreticRelationship |
 
 ### Duty for
 
-**IRI:** `https://cair-nepal.org/heritagegraph/dutyFor` · `hg:dutyFor`
+**IRI:** `https://w3id.org/heritagegraph/dutyFor` · `hg:dutyFor`
 
 Ritual or festival the hereditary duty serves.
 
@@ -516,7 +516,7 @@ Ritual or festival the hereditary duty serves.
 
 ### Embodied deity
 
-**IRI:** `https://cair-nepal.org/heritagegraph/embodiedDeity` · `hg:embodiedDeity`
+**IRI:** `https://w3id.org/heritagegraph/embodiedDeity` · `hg:embodiedDeity`
 
 Deity role embodied by participant.
 
@@ -529,7 +529,7 @@ Deity role embodied by participant.
 
 ### End place
 
-**IRI:** `https://cair-nepal.org/heritagegraph/endPlace` · `hg:endPlace`
+**IRI:** `https://w3id.org/heritagegraph/endPlace` · `hg:endPlace`
 
 Ending location of movement ritual.
 
@@ -542,7 +542,7 @@ Ending location of movement ritual.
 
 ### Ended tenure of
 
-**IRI:** `https://cair-nepal.org/heritagegraph/endedTenureOf` · `hg:endedTenureOf`
+**IRI:** `https://w3id.org/heritagegraph/endedTenureOf` · `hg:endedTenureOf`
 
 Points from a KumariRetirementEvent to the tenure that it terminated. Enables reconstruction of the complete Kumari lifecycle.
 
@@ -557,7 +557,7 @@ Points from a KumariRetirementEvent to the tenure that it terminated. Enables re
 
 ### Endowed land
 
-**IRI:** `https://cair-nepal.org/heritagegraph/endowedLand` · `hg:endowedLand`
+**IRI:** `https://w3id.org/heritagegraph/endowedLand` · `hg:endowedLand`
 
 Land (plots, fields) dedicated to the endowment.
 
@@ -570,7 +570,7 @@ Land (plots, fields) dedicated to the endowment.
 
 ### Endowment donor
 
-**IRI:** `https://cair-nepal.org/heritagegraph/endowmentDonor` · `hg:endowmentDonor`
+**IRI:** `https://w3id.org/heritagegraph/endowmentDonor` · `hg:endowmentDonor`
 
 Person or group who gave the property (the donor in a founding or augmentation).
 
@@ -584,7 +584,7 @@ Person or group who gave the property (the donor in a founding or augmentation).
 
 ### Endowment recipient
 
-**IRI:** `https://cair-nepal.org/heritagegraph/endowmentRecipient` · `hg:endowmentRecipient`
+**IRI:** `https://w3id.org/heritagegraph/endowmentRecipient` · `hg:endowmentRecipient`
 
 Guthi or state body that received the property (e.g. the Guthi Sansthan in a nationalisation).
 
@@ -639,7 +639,7 @@ In First Order Logic:
 
 ### Enshrined deity
 
-**IRI:** `https://cair-nepal.org/heritagegraph/enshrinedDeity` · `hg:enshrinedDeity`
+**IRI:** `https://w3id.org/heritagegraph/enshrinedDeity` · `hg:enshrinedDeity`
 
 Deity installed through enshrinement.
 
@@ -654,7 +654,7 @@ Deity installed through enshrinement.
 
 ### Enshrined in structure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/enshrinedInStructure` · `hg:enshrinedInStructure`
+**IRI:** `https://w3id.org/heritagegraph/enshrinedInStructure` · `hg:enshrinedInStructure`
 
 Temple where deity was enshrined.
 
@@ -669,7 +669,7 @@ Temple where deity was enshrined.
 
 ### Enshrines deity through event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/enshrinesDeityThroughEvent` · `hg:enshrinesDeityThroughEvent`
+**IRI:** `https://w3id.org/heritagegraph/enshrinesDeityThroughEvent` · `hg:enshrinesDeityThroughEvent`
 
 Enshrinement event that installed deity in temple.
 
@@ -683,7 +683,7 @@ Enshrinement event that installed deity in temple.
 
 ### Enthroned person
 
-**IRI:** `https://cair-nepal.org/heritagegraph/enthronedPerson` · `hg:enthronedPerson`
+**IRI:** `https://w3id.org/heritagegraph/enthronedPerson` · `hg:enthronedPerson`
 
 Girl enthroned as Kumari by this enthronement event.
 
@@ -696,7 +696,7 @@ Girl enthroned as Kumari by this enthronement event.
 
 ### Enthroned through
 
-**IRI:** `https://cair-nepal.org/heritagegraph/enthronedThrough` · `hg:enthronedThrough`
+**IRI:** `https://w3id.org/heritagegraph/enthronedThrough` · `hg:enthronedThrough`
 
 Enthronement event that activated this tenure.
 
@@ -791,20 +791,20 @@ In First Order Logic of the inverse property:
 
 ### Had participant
 
-**IRI:** `https://cair-nepal.org/heritagegraph/hadParticipant` · `hg:hadParticipant`
+**IRI:** `https://w3id.org/heritagegraph/hadParticipant` · `hg:hadParticipant`
 
 Actor(s) participating in this period, situation or ritual without carrying it out (e.g. the Kumari in a chariot procession). The holder of a tenure is given with hg:tenureHolder.
 
 | | |
 |---|---|
-| Domain | [Kumari Tenure](classes.md#kumaritenure); [Ritual Event](classes.md#ritualevent) |
+| Domain | [Ritual Event](classes.md#ritualevent); [Kumari Tenure](classes.md#kumaritenure) |
 | Range | [Actor](classes.md#e39_actor) |
 | Used in | used in axioms of [Kumari Tenure](classes.md#kumaritenure); used in axioms of [Ritual Event](classes.md#ritualevent) |
-| domainIncludes | hg:KumariTenure; hg:RitualEvent |
+| domainIncludes | hg:RitualEvent; hg:KumariTenure |
 
 ### has access protocol
 
-**IRI:** `https://cair-nepal.org/heritagegraph/accessProtocol` · `hg:accessProtocol`
+**IRI:** `https://w3id.org/heritagegraph/accessProtocol` · `hg:accessProtocol`
 
 Cultural access protocol for the thing or its record (e.g. restricted to initiates, secret or sacred, seasonal), set with the community concerned; a subproperty of dcterms:accessRights. Data under a restriction should not be published.
 
@@ -812,11 +812,11 @@ Cultural access protocol for the thing or its record (e.g. restricted to initiat
 |---|---|
 | Super-properties | [Access Rights](object-properties.md#accessrights) |
 | Domain | [Transfer of Custody](classes.md#e10_transfer_of_custody) *or* [Production](classes.md#e12_production) *or* [Condition Assessment](classes.md#e14_condition_assessment) *or* [Human-Made Object](classes.md#e22_human-made_object) *or* [Design or Procedure](classes.md#e29_design_or_procedure) *or* [Condition State](classes.md#e3_condition_state) *or* [Time-Span](classes.md#e52_time-span) *or* [Place](classes.md#e53_place) *or* [Material](classes.md#e57_material) *or* [Destruction](classes.md#e6_destruction) *or* [Belief](classes.md#i2_belief) *or* [Architectural Element](classes.md#architecturalelement) *or* [Calendar System](classes.md#calendarsystem) *or* [Data Source](classes.md#datasource) *or* [Deity](classes.md#deity) *or* [Documentation Activity](classes.md#documentationactivity) *or* [Endowment](classes.md#endowment) *or* [Endowment Event](classes.md#endowmentevent) *or* [Historical Event](classes.md#historicalevent) *or* [Office](classes.md#office) *or* [Physical Heritage Thing](classes.md#physicalheritagething) *or* [Proposition](classes.md#proposition) *or* [Religious Tradition](classes.md#religioustradition) *or* [Ritual Event](classes.md#ritualevent) *or* [Selection Criterion](classes.md#selectioncriterion) *or* [Structure Type](classes.md#structuretype) *or* [Syncretic Relationship](classes.md#syncreticrelationship) *or* [Tenure](classes.md#tenure) |
-| Range | [Access Protocol](classes.md#accessprotocol) |
+| Range | [Access Protocol](classes.md#accessprotocol-2) |
 
 ### Has architectural style
 
-**IRI:** `https://cair-nepal.org/heritagegraph/hasArchitecturalStyle` · `hg:hasArchitecturalStyle`
+**IRI:** `https://w3id.org/heritagegraph/hasArchitecturalStyle` · `hg:hasArchitecturalStyle`
 
 Architectural style classification.
 
@@ -830,7 +830,7 @@ Architectural style classification.
 
 ### Has assertion
 
-**IRI:** `https://cair-nepal.org/heritagegraph/hasAssertion` · `hg:hasAssertion`
+**IRI:** `https://w3id.org/heritagegraph/hasAssertion` · `hg:hasAssertion`
 
 Provenance-bearing assertion made about this entity or event.
 
@@ -843,7 +843,7 @@ Provenance-bearing assertion made about this entity or event.
 
 ### has calendar system
 
-**IRI:** `https://cair-nepal.org/heritagegraph/calendarSystem` · `hg:calendarSystem`
+**IRI:** `https://w3id.org/heritagegraph/calendarSystem` · `hg:calendarSystem`
 
 Calendar system used for date representation.
 
@@ -854,7 +854,7 @@ Calendar system used for date representation.
 
 ### Has condition type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/hasConditionType` · `hg:hasConditionType`
+**IRI:** `https://w3id.org/heritagegraph/hasConditionType` · `hg:hasConditionType`
 
 Categorization of the condition state.
 
@@ -862,11 +862,11 @@ Categorization of the condition state.
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Condition State](classes.md#e3_condition_state) |
-| Range | [Condition Type](classes.md#conditiontype) |
+| Range | [Condition Type](classes.md#conditiontype-2) |
 
 ### Has criterion
 
-**IRI:** `https://cair-nepal.org/heritagegraph/hasCriterion` · `hg:hasCriterion`
+**IRI:** `https://w3id.org/heritagegraph/hasCriterion` · `hg:hasCriterion`
 
 Eligibility criterion applied in this selection.
 
@@ -930,7 +930,7 @@ In First Order Logic:
 
 ### has date precision
 
-**IRI:** `https://cair-nepal.org/heritagegraph/datePrecision` · `hg:datePrecision`
+**IRI:** `https://w3id.org/heritagegraph/datePrecision` · `hg:datePrecision`
 
 The level of precision for a recorded date.
 
@@ -941,7 +941,7 @@ The level of precision for a recorded date.
 
 ### has destruction event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/destructionEvent` · `hg:destructionEvent`
+**IRI:** `https://w3id.org/heritagegraph/destructionEvent` · `hg:destructionEvent`
 
 Event that destroyed this structure (if known).
 
@@ -955,33 +955,33 @@ Event that destroyed this structure (if known).
 
 ### has endowment event type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/endowmentEventType` · `hg:endowmentEventType`
+**IRI:** `https://w3id.org/heritagegraph/endowmentEventType` · `hg:endowmentEventType`
 
 Kind of endowment event (founding, augmentation, nationalisation, alienation).
 
 | | |
 |---|---|
 | Domain | [Endowment Event](classes.md#endowmentevent) |
-| Range | [Endowment Event Type](classes.md#endowmenteventtype-2) |
+| Range | [Endowment Event Type](classes.md#endowmenteventtype) |
 | Used in | used in axioms of [Endowment Event](classes.md#endowmentevent) |
 | domainIncludes | hg:EndowmentEvent |
 
 ### has existence status
 
-**IRI:** `https://cair-nepal.org/heritagegraph/existenceStatus` · `hg:existenceStatus`
+**IRI:** `https://w3id.org/heritagegraph/existenceStatus` · `hg:existenceStatus`
 
 Current physical status of the structure.
 
 | | |
 |---|---|
 | Domain | [Architectural Structure](classes.md#architecturalstructure) |
-| Range | [Existence Status](classes.md#existencestatus-2) |
+| Range | [Existence Status](classes.md#existencestatus) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure) |
 | domainIncludes | hg:ArchitecturalStructure |
 
 ### has guthi type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/guthiType` · `hg:guthiType`
+**IRI:** `https://w3id.org/heritagegraph/guthiType` · `hg:guthiType`
 
 Type of Guthi (Si, Jatra, Temple).
 
@@ -989,7 +989,7 @@ Type of Guthi (Si, Jatra, Temple).
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Guthi](classes.md#guthi) |
-| Range | [Guthi Type](classes.md#guthitype) |
+| Range | [Guthi Type](classes.md#guthitype-2) |
 | Used in | used in axioms of [Guthi](classes.md#guthi) |
 | domainIncludes | hg:Guthi |
 
@@ -1037,21 +1037,21 @@ In First Order Logic:
 
 ### Has religious tradition
 
-**IRI:** `https://cair-nepal.org/heritagegraph/hasReligiousTradition` · `hg:hasReligiousTradition`
+**IRI:** `https://w3id.org/heritagegraph/hasReligiousTradition` · `hg:hasReligiousTradition`
 
 Religious tradition(s) within which this deity is venerated, or which use this structure (a temple, or a pavilion, rest house or water spout with a shrine).
 
 | | |
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
-| Domain | [Deity](classes.md#deity); [Architectural Structure](classes.md#architecturalstructure) |
+| Domain | [Architectural Structure](classes.md#architecturalstructure); [Deity](classes.md#deity) |
 | Range | [Religious Tradition](classes.md#religioustradition) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Deity](classes.md#deity) |
-| domainIncludes | hg:Deity; hg:ArchitecturalStructure |
+| domainIncludes | hg:ArchitecturalStructure; hg:Deity |
 
 ### has ritual type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ritualType` · `hg:ritualType`
+**IRI:** `https://w3id.org/heritagegraph/ritualType` · `hg:ritualType`
 
 Classification of ritual (puja, jatra, consecration).
 
@@ -1059,13 +1059,13 @@ Classification of ritual (puja, jatra, consecration).
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Ritual Event](classes.md#ritualevent) |
-| Range | [Ritual Type](classes.md#ritualtype) |
+| Range | [Ritual Type](classes.md#ritualtype-2) |
 | Used in | used in axioms of [Ritual Event](classes.md#ritualevent) |
 | domainIncludes | hg:RitualEvent |
 
 ### has structure type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/structureType` · `hg:structureType`
+**IRI:** `https://w3id.org/heritagegraph/structureType` · `hg:structureType`
 
 Type of the structure from a controlled vocabulary or a local term list (e.g. bahah, dyochhen), finer than its class; a subproperty of crm:P2_has_type.
 
@@ -1079,7 +1079,7 @@ Type of the structure from a controlled vocabulary or a local term list (e.g. ba
 
 ### has syncretic type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/syncreticType` · `hg:syncreticType`
+**IRI:** `https://w3id.org/heritagegraph/syncreticType` · `hg:syncreticType`
 
 The kind of identification that a syncretic relationship records: Equivalence, Appropriation, Fusion, or Historical.
 
@@ -1087,7 +1087,7 @@ The kind of identification that a syncretic relationship records: Equivalence, A
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Syncretic Relationship](classes.md#syncreticrelationship) |
-| Range | [Syncretic Type](classes.md#syncretictype-2) |
+| Range | [Syncretic Type](classes.md#syncretictype) |
 | Used in | used in axioms of [Syncretic Relationship](classes.md#syncreticrelationship) |
 | domainIncludes | hg:SyncreticRelationship |
 
@@ -1136,7 +1136,7 @@ In First Order Logic:
 
 ### Hypothesized location
 
-**IRI:** `https://cair-nepal.org/heritagegraph/hypothesizedLocation` · `hg:hypothesizedLocation`
+**IRI:** `https://w3id.org/heritagegraph/hypothesizedLocation` · `hg:hypothesizedLocation`
 
 Possible locations if the structure is lost.
 
@@ -1149,7 +1149,7 @@ Possible locations if the structure is lost.
 
 ### Initiated tenure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/initiatedTenure` · `hg:initiatedTenure`
+**IRI:** `https://w3id.org/heritagegraph/initiatedTenure` · `hg:initiatedTenure`
 
 Kumari tenure that was initiated by this selection event.
 
@@ -1164,7 +1164,7 @@ Kumari tenure that was initiated by this selection event.
 
 ### Invokes deity
 
-**IRI:** `https://cair-nepal.org/heritagegraph/invokesDeity` · `hg:invokesDeity`
+**IRI:** `https://w3id.org/heritagegraph/invokesDeity` · `hg:invokesDeity`
 
 Deity invoked or made present through ritual.
 
@@ -1197,7 +1197,7 @@ In First Order Logic:
 
 ### Is about deity
 
-**IRI:** `https://cair-nepal.org/heritagegraph/isAboutDeity` · `hg:isAboutDeity`
+**IRI:** `https://w3id.org/heritagegraph/isAboutDeity` · `hg:isAboutDeity`
 
 Deity represented and ritually associated with the Murti.
 
@@ -1311,7 +1311,7 @@ In First Order Logic of the inverse property:
 
 ### Is enshrined through event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/isEnshrinedThroughEvent` · `hg:isEnshrinedThroughEvent`
+**IRI:** `https://w3id.org/heritagegraph/isEnshrinedThroughEvent` · `hg:isEnshrinedThroughEvent`
 
 Events where this deity was enshrined.
 
@@ -1345,7 +1345,7 @@ In First Order Logic of the inverse property:
 
 ### Is invoked in ritual
 
-**IRI:** `https://cair-nepal.org/heritagegraph/isInvokedInRitual` · `hg:isInvokedInRitual`
+**IRI:** `https://w3id.org/heritagegraph/isInvokedInRitual` · `hg:isInvokedInRitual`
 
 Rituals where this deity is invoked.
 
@@ -1360,7 +1360,7 @@ Rituals where this deity is invoked.
 
 ### Is primary for tradition
 
-**IRI:** `https://cair-nepal.org/heritagegraph/isPrimaryForTradition` · `hg:isPrimaryForTradition`
+**IRI:** `https://w3id.org/heritagegraph/isPrimaryForTradition` · `hg:isPrimaryForTradition`
 
 Religious tradition(s) that use this calendar system for their rites. Calendars are not divided by religion in Nepal: Nepal Sambat is the era of the Newar ritual calendar, used by Newar Hindus and Buddhists alike, and Bikram Sambat is the official civil era.
 
@@ -1373,7 +1373,7 @@ Religious tradition(s) that use this calendar system for their rites. Calendars 
 
 ### Makes deity present
 
-**IRI:** `https://cair-nepal.org/heritagegraph/makesDeityPresent` · `hg:makesDeityPresent`
+**IRI:** `https://w3id.org/heritagegraph/makesDeityPresent` · `hg:makesDeityPresent`
 
 Deity made present through consecration.
 
@@ -1386,20 +1386,20 @@ Deity made present through consecration.
 
 ### Managed by guthi
 
-**IRI:** `https://cair-nepal.org/heritagegraph/managedByGuthi` · `hg:managedByGuthi`
+**IRI:** `https://w3id.org/heritagegraph/managedByGuthi` · `hg:managedByGuthi`
 
 Guthi organization managing this structure or ritual.
 
 | | |
 |---|---|
-| Domain | [Architectural Structure](classes.md#architecturalstructure); [Ritual Event](classes.md#ritualevent) |
+| Domain | [Ritual Event](classes.md#ritualevent); [Architectural Structure](classes.md#architecturalstructure) |
 | Range | [Guthi](classes.md#guthi) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Ritual Event](classes.md#ritualevent) |
-| domainIncludes | hg:ArchitecturalStructure; hg:RitualEvent |
+| domainIncludes | hg:RitualEvent; hg:ArchitecturalStructure |
 
 ### Mandated by
 
-**IRI:** `https://cair-nepal.org/heritagegraph/mandatedBy` · `hg:mandatedBy`
+**IRI:** `https://w3id.org/heritagegraph/mandatedBy` · `hg:mandatedBy`
 
 Guthi or state body that mandates (and usually funds) the hereditary duty.
 
@@ -1412,229 +1412,229 @@ Guthi or state body that mandates (and usually funds) the hereditary duty.
 
 ### obsolete actors ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/actors` · `hg:actors`
+**IRI:** `https://w3id.org/heritagegraph/actors` · `hg:actors`
 
 Collection of generic Actor instances.
 
 ### obsolete architectural elements ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/architectural_elements` · `hg:architectural_elements`
+**IRI:** `https://w3id.org/heritagegraph/architectural_elements` · `hg:architectural_elements`
 
 Collection of ArchitecturalElement instances.
 
 ### obsolete assertions ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/assertions` · `hg:assertions`
+**IRI:** `https://w3id.org/heritagegraph/assertions` · `hg:assertions`
 
 Collection of Assertion instances.
 
 ### obsolete calendar systems ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/calendar_systems` · `hg:calendar_systems`
+**IRI:** `https://w3id.org/heritagegraph/calendar_systems` · `hg:calendar_systems`
 
 Collection of CalendarSystem instances.
 
 ### obsolete caste groups ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/caste_groups` · `hg:caste_groups`
+**IRI:** `https://w3id.org/heritagegraph/caste_groups` · `hg:caste_groups`
 
 Collection of CasteGroup instances.
 
 ### obsolete condition assessments ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/condition_assessments` · `hg:condition_assessments`
+**IRI:** `https://w3id.org/heritagegraph/condition_assessments` · `hg:condition_assessments`
 
 Collection of ConditionAssessment instances.
 
 ### obsolete condition states ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/condition_states` · `hg:condition_states`
+**IRI:** `https://w3id.org/heritagegraph/condition_states` · `hg:condition_states`
 
 Collection of ConditionState instances.
 
 ### obsolete consecration events ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/consecration_events` · `hg:consecration_events`
+**IRI:** `https://w3id.org/heritagegraph/consecration_events` · `hg:consecration_events`
 
 Collection of Consecration event instances.
 
 ### obsolete custody events ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/custody_events` · `hg:custody_events`
+**IRI:** `https://w3id.org/heritagegraph/custody_events` · `hg:custody_events`
 
 Collection of TransferOfCustody event instances.
 
 ### obsolete data custodians ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/data_custodians` · `hg:data_custodians`
+**IRI:** `https://w3id.org/heritagegraph/data_custodians` · `hg:data_custodians`
 
 Collection of DataCustodian instances.
 
 ### obsolete data sources ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/data_sources` · `hg:data_sources`
+**IRI:** `https://w3id.org/heritagegraph/data_sources` · `hg:data_sources`
 
 Collection of DataSource instances.
 
 ### obsolete deities ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/deities` · `hg:deities`
+**IRI:** `https://w3id.org/heritagegraph/deities` · `hg:deities`
 
 Collection of Deity instances.
 
 ### obsolete documentation activities ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/documentation_activities` · `hg:documentation_activities`
+**IRI:** `https://w3id.org/heritagegraph/documentation_activities` · `hg:documentation_activities`
 
 Collection of DocumentationActivity instances.
 
 ### obsolete enshrinement events ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/enshrinement_events` · `hg:enshrinement_events`
+**IRI:** `https://w3id.org/heritagegraph/enshrinement_events` · `hg:enshrinement_events`
 
 Collection of Enshrinement event instances.
 
 ### obsolete festivals ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/festivals` · `hg:festivals`
+**IRI:** `https://w3id.org/heritagegraph/festivals` · `hg:festivals`
 
 Collection of Festival instances.
 
 ### obsolete guthis ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/guthis` · `hg:guthis`
+**IRI:** `https://w3id.org/heritagegraph/guthis` · `hg:guthis`
 
 Collection of Guthi instances.
 
 ### obsolete has metadata ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/metadata` · `hg:metadata`
+**IRI:** `https://w3id.org/heritagegraph/metadata` · `hg:metadata`
 
 Dataset metadata.
 
 ### obsolete historical events ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/historical_events` · `hg:historical_events`
+**IRI:** `https://w3id.org/heritagegraph/historical_events` · `hg:historical_events`
 
 Collection of HistoricalEvent (incl. DestructionEvent) instances.
 
 ### obsolete human made objects ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/human_made_objects` · `hg:human_made_objects`
+**IRI:** `https://w3id.org/heritagegraph/human_made_objects` · `hg:human_made_objects`
 
 Collection of generic HumanMadeObject instances (use structures / iconographic_objects for subclasses).
 
 ### obsolete iconographic objects ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/iconographic_objects` · `hg:iconographic_objects`
+**IRI:** `https://w3id.org/heritagegraph/iconographic_objects` · `hg:iconographic_objects`
 
 Collection of IconographicObject instances (incl. Murti, Paubha).
 
 ### obsolete information objects ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/information_objects` · `hg:information_objects`
+**IRI:** `https://w3id.org/heritagegraph/information_objects` · `hg:information_objects`
 
 Collection of InformationObject instances.
 
 ### obsolete kumari lifecycle events ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/kumari_lifecycle_events` · `hg:kumari_lifecycle_events`
+**IRI:** `https://w3id.org/heritagegraph/kumari_lifecycle_events` · `hg:kumari_lifecycle_events`
 
 Collection of Kumari lifecycle events (selection, enthronement, retirement).
 
 ### obsolete kumari roles ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/kumari_roles` · `hg:kumari_roles`
+**IRI:** `https://w3id.org/heritagegraph/kumari_roles` · `hg:kumari_roles`
 
 Collection of KumariRole instances.
 
 ### obsolete kumari tenures ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/kumari_tenures` · `hg:kumari_tenures`
+**IRI:** `https://w3id.org/heritagegraph/kumari_tenures` · `hg:kumari_tenures`
 
 Collection of KumariTenure instances.
 
 ### obsolete materials ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/materials` · `hg:materials`
+**IRI:** `https://w3id.org/heritagegraph/materials` · `hg:materials`
 
 Collection of Material instances.
 
 ### obsolete persons ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/persons` · `hg:persons`
+**IRI:** `https://w3id.org/heritagegraph/persons` · `hg:persons`
 
 Collection of Person instances.
 
 ### obsolete physical heritage things ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/physical_heritage_things` · `hg:physical_heritage_things`
+**IRI:** `https://w3id.org/heritagegraph/physical_heritage_things` · `hg:physical_heritage_things`
 
 Collection of all physical heritage objects.
 
 ### obsolete places ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/places` · `hg:places`
+**IRI:** `https://w3id.org/heritagegraph/places` · `hg:places`
 
 Collection of Place instances.
 
 ### obsolete production events ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/production_events` · `hg:production_events`
+**IRI:** `https://w3id.org/heritagegraph/production_events` · `hg:production_events`
 
 Collection of Production event instances.
 
 ### obsolete propositions ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/propositions` · `hg:propositions`
+**IRI:** `https://w3id.org/heritagegraph/propositions` · `hg:propositions`
 
 Collection of Proposition instances referenced by assertions.
 
 ### obsolete religious traditions ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/religious_traditions` · `hg:religious_traditions`
+**IRI:** `https://w3id.org/heritagegraph/religious_traditions` · `hg:religious_traditions`
 
 Collection of ReligiousTradition instances.
 
 ### obsolete ritual assessments ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ritual_assessments` · `hg:ritual_assessments`
+**IRI:** `https://w3id.org/heritagegraph/ritual_assessments` · `hg:ritual_assessments`
 
 Collection of RitualAssessment (e.g. FearlessnessAssessment) instances.
 
 ### obsolete ritual events ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ritual_events` · `hg:ritual_events`
+**IRI:** `https://w3id.org/heritagegraph/ritual_events` · `hg:ritual_events`
 
 Collection of RitualEvent instances.
 
 ### obsolete selection criteria ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/selection_criteria` · `hg:selection_criteria`
+**IRI:** `https://w3id.org/heritagegraph/selection_criteria` · `hg:selection_criteria`
 
 Collection of SelectionCriterion instances.
 
 ### obsolete structures ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/structures` · `hg:structures`
+**IRI:** `https://w3id.org/heritagegraph/structures` · `hg:structures`
 
 Collection of ArchitecturalStructure instances (incl. subclasses).
 
 ### obsolete syncretic relationships ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/syncretic_relationships` · `hg:syncretic_relationships`
+**IRI:** `https://w3id.org/heritagegraph/syncretic_relationships` · `hg:syncretic_relationships`
 
 Collection of SyncreticRelationship instances.
 
 ### obsolete techniques ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/techniques` · `hg:techniques`
+**IRI:** `https://w3id.org/heritagegraph/techniques` · `hg:techniques`
 
 Collection of Technique instances.
 
 ### obsolete time spans ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/time_spans` · `hg:time_spans`
+**IRI:** `https://w3id.org/heritagegraph/time_spans` · `hg:time_spans`
 
 Collection of TimeSpan instances.
 
@@ -1662,7 +1662,7 @@ In First Order Logic:
 
 ### Part of selection
 
-**IRI:** `https://cair-nepal.org/heritagegraph/partOfSelection` · `hg:partOfSelection`
+**IRI:** `https://w3id.org/heritagegraph/partOfSelection` · `hg:partOfSelection`
 
 Selection event this assessment is part of.
 
@@ -1675,7 +1675,7 @@ Selection event this assessment is part of.
 
 ### Participates in ritual
 
-**IRI:** `https://cair-nepal.org/heritagegraph/participatesInRitual` · `hg:participatesInRitual`
+**IRI:** `https://w3id.org/heritagegraph/participatesInRitual` · `hg:participatesInRitual`
 
 Rituals in which this structure participates.
 
@@ -1712,7 +1712,7 @@ In First Order Logic of the inverse property:
 
 ### Performed by group
 
-**IRI:** `https://cair-nepal.org/heritagegraph/performedByGroup` · `hg:performedByGroup`
+**IRI:** `https://w3id.org/heritagegraph/performedByGroup` · `hg:performedByGroup`
 
 Group (Guthi, caste) responsible for ritual.
 
@@ -1726,7 +1726,7 @@ Group (Guthi, caste) responsible for ritual.
 
 ### Performs ritual
 
-**IRI:** `https://cair-nepal.org/heritagegraph/performsRitual` · `hg:performsRitual`
+**IRI:** `https://w3id.org/heritagegraph/performsRitual` · `hg:performsRitual`
 
 Rituals performed by this Guthi.
 
@@ -1740,7 +1740,7 @@ Rituals performed by this Guthi.
 
 ### Proposition object entity
 
-**IRI:** `https://cair-nepal.org/heritagegraph/propositionObjectEntity` · `hg:propositionObjectEntity`
+**IRI:** `https://w3id.org/heritagegraph/propositionObjectEntity` · `hg:propositionObjectEntity`
 
 Object of the proposition when it is a heritage entity (plays the role of rdf:object).
 
@@ -1753,7 +1753,7 @@ Object of the proposition when it is a heritage entity (plays the role of rdf:ob
 
 ### Proposition subject
 
-**IRI:** `https://cair-nepal.org/heritagegraph/propositionSubject` · `hg:propositionSubject`
+**IRI:** `https://w3id.org/heritagegraph/propositionSubject` · `hg:propositionSubject`
 
 Entity the proposition is about (plays the role of rdf:subject).
 
@@ -1766,7 +1766,7 @@ Entity the proposition is about (plays the role of rdf:subject).
 
 ### Publication timespan
 
-**IRI:** `https://cair-nepal.org/heritagegraph/publicationTimespan` · `hg:publicationTimespan`
+**IRI:** `https://w3id.org/heritagegraph/publicationTimespan` · `hg:publicationTimespan`
 
 When source was published.
 
@@ -1779,7 +1779,7 @@ When source was published.
 
 ### records
 
-**IRI:** `https://cair-nepal.org/heritagegraph/documents` · `hg:documents`
+**IRI:** `https://w3id.org/heritagegraph/documents` · `hg:documents`
 
 Pre-existing heritage entity or event recorded by this documentation activity (inverse of hg:documentedBy).
 
@@ -1793,7 +1793,7 @@ Pre-existing heritage entity or event recorded by this documentation activity (i
 
 ### Residence structure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/residenceStructure` · `hg:residenceStructure`
+**IRI:** `https://w3id.org/heritagegraph/residenceStructure` · `hg:residenceStructure`
 
 Structure where a person resides during a specific period. For Living Goddess, this is typically a Kumari Ghar (god-house).
 
@@ -1806,7 +1806,7 @@ Structure where a person resides during a specific period. For Living Goddess, t
 
 ### Retired through
 
-**IRI:** `https://cair-nepal.org/heritagegraph/retiredThrough` · `hg:retiredThrough`
+**IRI:** `https://w3id.org/heritagegraph/retiredThrough` · `hg:retiredThrough`
 
 Retirement/desanctification event that ended this tenure.
 
@@ -1844,7 +1844,7 @@ In First Order Logic:
 
 ### Role deity
 
-**IRI:** `https://cair-nepal.org/heritagegraph/roleDeity` · `hg:roleDeity`
+**IRI:** `https://w3id.org/heritagegraph/roleDeity` · `hg:roleDeity`
 
 Deity embodied by whoever holds this role (e.g., Taleju).
 
@@ -1857,7 +1857,7 @@ Deity embodied by whoever holds this role (e.g., Taleju).
 
 ### Role holder
 
-**IRI:** `https://cair-nepal.org/heritagegraph/roleHolder` · `hg:roleHolder`
+**IRI:** `https://w3id.org/heritagegraph/roleHolder` · `hg:roleHolder`
 
 Person or caste group holding the hereditary duty during this tenure.
 
@@ -1871,7 +1871,7 @@ Person or caste group holding the hereditary duty during this tenure.
 
 ### Route places
 
-**IRI:** `https://cair-nepal.org/heritagegraph/routePlaces` · `hg:routePlaces`
+**IRI:** `https://w3id.org/heritagegraph/routePlaces` · `hg:routePlaces`
 
 Ordered list of places visited during movement ritual.
 
@@ -1884,7 +1884,7 @@ Ordered list of places visited during movement ritual.
 
 ### Selected person
 
-**IRI:** `https://cair-nepal.org/heritagegraph/selectedPerson` · `hg:selectedPerson`
+**IRI:** `https://w3id.org/heritagegraph/selectedPerson` · `hg:selectedPerson`
 
 Person selected through a ritual selection process to assume a sacred role or office.
 
@@ -1897,7 +1897,7 @@ Person selected through a ritual selection process to assume a sacred role or of
 
 ### Selected through
 
-**IRI:** `https://cair-nepal.org/heritagegraph/selectedThrough` · `hg:selectedThrough`
+**IRI:** `https://w3id.org/heritagegraph/selectedThrough` · `hg:selectedThrough`
 
 Selection event that preceded this tenure. Not a tenure-opening event: the tenure opens with the enthronement (hg:enthronedThrough, a subproperty of hg:tenureOpenedBy).
 
@@ -1911,7 +1911,7 @@ Selection event that preceded this tenure. Not a tenure-opening event: the tenur
 
 ### source creator
 
-**IRI:** `https://cair-nepal.org/heritagegraph/sourceCreator` · `hg:sourceCreator`
+**IRI:** `https://w3id.org/heritagegraph/sourceCreator` · `hg:sourceCreator`
 
 Person or organization primarily responsible for creating the source.
 
@@ -1924,7 +1924,7 @@ Person or organization primarily responsible for creating the source.
 
 ### Start place
 
-**IRI:** `https://cair-nepal.org/heritagegraph/startPlace` · `hg:startPlace`
+**IRI:** `https://w3id.org/heritagegraph/startPlace` · `hg:startPlace`
 
 Starting location of movement ritual.
 
@@ -1978,7 +1978,7 @@ In First Order Logic of the inverse property:
 
 ### succeeds
 
-**IRI:** `https://cair-nepal.org/heritagegraph/succeeds` · `hg:succeeds`
+**IRI:** `https://w3id.org/heritagegraph/succeeds` · `hg:succeeds`
 
 Earlier tenure of the same hereditary office that this tenure succeeds.
 
@@ -1992,7 +1992,7 @@ Earlier tenure of the same hereditary office that this tenure succeeds.
 
 ### Supported by institution
 
-**IRI:** `https://cair-nepal.org/heritagegraph/supportedByInstitution` · `hg:supportedByInstitution`
+**IRI:** `https://w3id.org/heritagegraph/supportedByInstitution` · `hg:supportedByInstitution`
 
 Institution(s) providing economic support (stipend, land endowment) or ritual support (priest salaries) for a Living Goddess during tenure. Extends Guthi role beyond structure management to person support.
 
@@ -2005,7 +2005,7 @@ Institution(s) providing economic support (stipend, land endowment) or ritual su
 
 ### sustains
 
-**IRI:** `https://cair-nepal.org/heritagegraph/sustains` · `hg:sustains`
+**IRI:** `https://w3id.org/heritagegraph/sustains` · `hg:sustains`
 
 Structure, ritual or festival, or sacred office whose upkeep or performance the endowment funds.
 
@@ -2018,7 +2018,7 @@ Structure, ritual or festival, or sacred office whose upkeep or performance the 
 
 ### Tenure closed by
 
-**IRI:** `https://cair-nepal.org/heritagegraph/tenureClosedBy` · `hg:tenureClosedBy`
+**IRI:** `https://w3id.org/heritagegraph/tenureClosedBy` · `hg:tenureClosedBy`
 
 Event that closed the tenure (e.g. a retirement, a death, a transfer of custody).
 
@@ -2032,7 +2032,7 @@ Event that closed the tenure (e.g. a retirement, a death, a transfer of custody)
 
 ### Tenure holder
 
-**IRI:** `https://cair-nepal.org/heritagegraph/tenureHolder` · `hg:tenureHolder`
+**IRI:** `https://w3id.org/heritagegraph/tenureHolder` · `hg:tenureHolder`
 
 Actor holding the office, duty or custody during the tenure.
 
@@ -2046,7 +2046,7 @@ Actor holding the office, duty or custody during the tenure.
 
 ### Tenure office
 
-**IRI:** `https://cair-nepal.org/heritagegraph/tenureOffice` · `hg:tenureOffice`
+**IRI:** `https://w3id.org/heritagegraph/tenureOffice` · `hg:tenureOffice`
 
 Office, role or duty held during the tenure.
 
@@ -2060,7 +2060,7 @@ Office, role or duty held during the tenure.
 
 ### Tenure opened by
 
-**IRI:** `https://cair-nepal.org/heritagegraph/tenureOpenedBy` · `hg:tenureOpenedBy`
+**IRI:** `https://w3id.org/heritagegraph/tenureOpenedBy` · `hg:tenureOpenedBy`
 
 Event that opened the tenure (e.g. an enthronement, an appointment, a transfer of custody).
 
@@ -2191,7 +2191,7 @@ In First Order Logic:
 
 ### Transferred to guthi
 
-**IRI:** `https://cair-nepal.org/heritagegraph/transferredToGuthi` · `hg:transferredToGuthi`
+**IRI:** `https://w3id.org/heritagegraph/transferredToGuthi` · `hg:transferredToGuthi`
 
 New custodian (Guthi).
 
@@ -2209,7 +2209,7 @@ A prov:Entity that was used by this prov:Activity. For example, :baking prov:use
 
 ### Used by
 
-**IRI:** `https://cair-nepal.org/heritagegraph/usedBy` · `hg:usedBy`
+**IRI:** `https://w3id.org/heritagegraph/usedBy` · `hg:usedBy`
 
 Actor(s) who use, handle, or are responsible for this object in ritual contexts.
 
@@ -2285,7 +2285,7 @@ In First Order Logic:
 
 ### Verified assertion
 
-**IRI:** `https://cair-nepal.org/heritagegraph/verifiedAssertion` · `hg:verifiedAssertion`
+**IRI:** `https://w3id.org/heritagegraph/verifiedAssertion` · `hg:verifiedAssertion`
 
 Assertions verified by this activity.
 
@@ -2298,7 +2298,7 @@ Assertions verified by this activity.
 
 ### Verified by expert
 
-**IRI:** `https://cair-nepal.org/heritagegraph/verifiedByExpert` · `hg:verifiedByExpert`
+**IRI:** `https://w3id.org/heritagegraph/verifiedByExpert` · `hg:verifiedByExpert`
 
 Expert who performed verification.
 
@@ -2354,7 +2354,7 @@ In First Order Logic of the inverse property:
 
 ### Was documented by
 
-**IRI:** `https://cair-nepal.org/heritagegraph/documentedBy` · `hg:documentedBy`
+**IRI:** `https://w3id.org/heritagegraph/documentedBy` · `hg:documentedBy`
 
 Documentation event that recorded this (pre-existing) entity or event. Uses hg:documentedBy (aligned to prov:wasInfluencedBy). NOTE: prov:wasGeneratedBy was incorrect: a stupa is not *generated by* the survey that records it.
 
