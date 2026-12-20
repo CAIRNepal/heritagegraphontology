@@ -23,7 +23,7 @@ import io
 import sys
 from pathlib import Path
 
-from rdflib import Graph, OWL, RDFS, URIRef
+from rdflib import Graph, OWL, RDF, RDFS, URIRef
 from rdflib.namespace import SKOS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,6 +116,10 @@ def build() -> str:
     out.write("# mapping_set_id: https://w3id.org/heritagegraph/mappings/HeritageGraph.sssom.tsv\n")
     out.write("# mapping_set_description: Mappings from HeritageGraph terms (core and the LUX alignment module) "
               "to external vocabularies.\n")
+    # the mapping set is versioned with the ontology it is read from
+    version = core.value(next(core.subjects(RDF.type, OWL.Ontology)), OWL.versionInfo)
+    if version is not None:
+        out.write(f"# mapping_set_version: {version}\n")
     out.write("# license: https://creativecommons.org/licenses/by/4.0/\n")
     out.write("# curie_map:\n")
     for p, ns in CURIE_MAP.items():
