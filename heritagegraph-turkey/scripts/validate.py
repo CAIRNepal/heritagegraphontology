@@ -12,6 +12,8 @@ from __future__ import annotations
 import argparse
 import collections
 import gzip
+import os
+import pathlib
 import random
 import re
 import sys
@@ -21,7 +23,7 @@ from rdflib import Graph, URIRef
 
 import hgtr as H
 
-ONTO = H.ROOT.parent / "ontology"
+ONTO = pathlib.Path(os.environ.get("HG_ONTOLOGY", H.ROOT.parent / "ontology"))  # shapes of the HG version used
 LINE = re.compile(r"^(<[^>]+>) (<[^>]+>) (.+) <[^>]+> \.$")
 
 

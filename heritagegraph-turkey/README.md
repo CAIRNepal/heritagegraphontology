@@ -1,6 +1,6 @@
 # HeritageGraph Türkiye
 
-A knowledge graph of cultural heritage in Türkiye, mapped to the HeritageGraph ontology (1.1.0) from
+A knowledge graph of cultural heritage in Türkiye, mapped to the HeritageGraph ontology (2.0.0) from
 open sources. Every source is harvested unchanged, kept with a manifest, and mapped into its own named
 graph, so a source can be re-harvested, re-mapped or removed without touching the others.
 
@@ -12,7 +12,7 @@ venv/bin/python scripts/harvest.py                    # all sources -> data/raw/
 venv/bin/python scripts/harvest.py wikidata-classes   # P279* closure for the Wikidata class choice
 venv/bin/python scripts/transform.py                  # -> data/rdf/<graph>.nq.gz, data/rdf/stats.json
 venv/bin/python scripts/link.py                       # -> data/rdf/links.nq.gz, links-review.tsv
-venv/bin/python scripts/validate.py                   # SHACL against ontology/HeritageGraph.shacl.ttl
+venv/bin/python scripts/validate.py                   # SHACL against ontology/HeritageGraph.shacl.ttl (or $HG_ONTOLOGY)
 ENDPOINT=http://127.0.0.1:7878 scripts/load.sh        # replace the graphs in an Oxigraph store, then compact it
 venv/bin/python scripts/release.py --version v1.0.0 --dest <HeritageGraphDataset>/turkey   # package a release
 ```
@@ -90,7 +90,7 @@ so its records enter only through their Wikidata counterparts.
 - **Provenance.** Each harvested file is an `hg:DataSource` with its URL, SHA-256, retrieval time,
   publisher and licence; every record points to it with `hg:mentionedInSource`. Source-local numbers
   (İBB inventory number, Kültür Envanteri id, TÜRKPATENT number) are `crm:E42_Identifier` nodes.
-- **No blank nodes.** Every node has an IRI under `https://cair-nepal.org/heritagegraph/tr/`.
+- **No blank nodes.** Every node has an IRI under `https://w3id.org/heritagegraph/tr/`.
 - **Links between sources** use `skos:exactMatch` (same thing, asserted by a source or by matching
   administrative names and parents) and `skos:closeMatch` (a name-and-distance candidate, for review);
   never `owl:sameAs`. `owl:sameAs` is used only from a record to the publisher's own IRI for that same
@@ -105,7 +105,7 @@ so its records enter only through their Wikidata counterparts.
 
 ## Named graphs
 
-All under `https://cair-nepal.org/heritagegraph/imported/tr/`: one per source (`ibb-envanter`, `wikidata`,
+All under `https://w3id.org/heritagegraph/imported/tr/`: one per source (`ibb-envanter`, `wikidata`,
 ...), `wikidata-places`, `places` (shared administrative places and calendars), `links` (the links this
 pipeline found) and `links-kahvetabela` (the links Kahve Tabela states, under its licence).
 

@@ -131,11 +131,11 @@ def main():
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": "HeritageGraph Türkiye: Cultural Heritage Knowledge Graph of Türkiye",
-        "identifier": f"https://cair-nepal.org/heritagegraph/dataset/turkey/{a.version}",
+        "identifier": f"https://w3id.org/heritagegraph/dataset/turkey/{a.version}",
         "version": a.version,
         "description": ("Cultural heritage of Türkiye from open municipal inventories (İstanbul, İzmir, Konya, "
                         "Gaziantep, Trabzon), Wikidata, Europeana and the Kahve Tabela atlas, mapped to the "
-                        "CAIR-Nepal HeritageGraph ontology 1.1.0 (CIDOC-CRM). One named graph per source; every "
+                        "CAIR-Nepal HeritageGraph ontology 2.0.0 (CIDOC-CRM). One named graph per source; every "
                         "record points to the harvested file it came from (hg:mentionedInSource), with that "
                         "file's URL, SHA-256, retrieval time, publisher and licence."),
         "publisher": {"@type": "Organization",
@@ -152,7 +152,7 @@ def main():
         "keywords": ["Cultural Heritage", "Türkiye", "Knowledge Graph", "Linked Open Data", "CIDOC-CRM",
                      "HeritageGraph", "Wikidata", "Europeana"],
         "spatialCoverage": {"@type": "Place", "name": "Türkiye", "sameAs": "http://www.wikidata.org/entity/Q43"},
-        "conformsTo": "https://cair-nepal.org/heritagegraph/ (HeritageGraph ontology 1.1.0)",
+        "conformsTo": "https://w3id.org/heritagegraph/ontology/2.0.0",
         "releaseNotes": a.notes,
         "statistics": {"quads": total_q, "records": records,
                        "graphs": {d["name"]: {"quads": d["quads"], "records": d["records"]} for d in dists}},

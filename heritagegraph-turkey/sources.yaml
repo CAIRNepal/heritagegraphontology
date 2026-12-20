@@ -13,10 +13,11 @@
 # Where the graph's own IRIs live. Every data IRI and named graph is minted from these two values and
 # from nothing else, so moving the graph to another base (for example the portal's
 # https://heritagegraph.cair-nepal.org/) is this one change, a re-run of transform.py and link.py, and a
-# reload (scripts/load.sh). The ontology's own namespace (classes, properties) is not set here and never moves.
+# reload (scripts/load.sh). The ontology's own namespace (classes, properties) is not set here: it is HG in scripts/hgtr.py,
+# and changes only with an ontology release (2.0.0 moved it to w3id.org).
 namespaces:
-  data: https://cair-nepal.org/heritagegraph/tr/            # records, places, sources: <data><source>/<local-id>
-  graphs: https://cair-nepal.org/heritagegraph/imported/tr/ # named graphs: <graphs><source>
+  data: https://w3id.org/heritagegraph/tr/                 # records, places, sources: <data><source>/<local-id>
+  graphs: https://w3id.org/heritagegraph/imported/tr/      # named graphs: <graphs><source>
 
 # The licence each published named graph states about itself (dcterms:license on the graph IRI). The
 # graphs are released under CC BY 4.0, which every source licence allows with attribution, except a graph

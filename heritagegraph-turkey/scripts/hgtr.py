@@ -30,7 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "rdf"
 
-HG = "https://cair-nepal.org/heritagegraph/"  # the ontology's namespace: fixed
+HG = "https://w3id.org/heritagegraph/"  # the ontology's namespace (2.0.0 on): fixed
 _NS = yaml.safe_load((ROOT / "sources.yaml").read_text())["namespaces"]
 TR = os.environ.get("HGTR_DATA", _NS["data"])        # the graph's own data IRIs: movable
 GRAPH = os.environ.get("HGTR_GRAPHS", _NS["graphs"])
@@ -54,7 +54,7 @@ def crm(x: str) -> URIRef:
     return URIRef(CRM + x)
 
 
-# Classes and properties used (all from HeritageGraph 1.1.0 or CIDOC-CRM, which HG reuses directly)
+# Classes and properties used (all from HeritageGraph 2.0.0 or CIDOC-CRM, which HG reuses directly)
 C_STRUCT = hg("ArchitecturalStructure")
 C_RELIG = hg("ReligiousStructure")
 C_WATER = hg("WaterStructure")
