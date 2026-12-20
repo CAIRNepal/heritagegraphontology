@@ -53,7 +53,21 @@ print(str(p).rstrip("/").rsplit("/", 1)[-1] if p else "")
 PY
 )"
 if [ -n "$PRIOR" ] && [ -f "$ROOT/docs/releases/$PRIOR/ontology.ttl" ]; then
-  ARGS+=(--previous "$ROOT/docs/releases/$PRIOR/ontology.ttl")
+  # a prior release in another namespace (1.1.0 and earlier: cair-nepal.org) is
+  # compared in the current one, so the changelog lists changed terms rather
+  # than every term removed and added; CHANGELOG.md records the namespace move
+  "$PY" - "$ROOT/ontology/HeritageGraph.ttl" "$ROOT/docs/releases/$PRIOR/ontology.ttl" "$WORK/previous.ttl" <<'PY'
+import sys
+from rdflib import Graph, OWL, RDF
+from rdflib.namespace import VANN
+def ns(path):
+    g = Graph(); g.parse(path, format="turtle")
+    return str(g.value(next(g.subjects(RDF.type, OWL.Ontology)), VANN.preferredNamespaceUri))
+new, old = ns(sys.argv[1]), ns(sys.argv[2])
+text = open(sys.argv[2], encoding="utf-8").read()
+open(sys.argv[3], "w", encoding="utf-8").write(text.replace(old, new) if old != new else text)
+PY
+  ARGS+=(--previous "$WORK/previous.ttl")
 fi
 
 # python.org builds of Python on macOS ship without CA certificates; OntoReview's
