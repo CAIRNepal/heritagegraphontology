@@ -78,6 +78,38 @@ Logical alignment uses `rdfs:subClassOf` and `rdfs:subPropertyOf` where inherita
 intended, and SKOS mapping properties otherwise. HeritageGraph asserts no axioms that
 change the meaning of the vocabularies it reuses; a release check enforces this.
 
+## Mapping to Yale's LUX
+
+[LUX](https://lux.collections.yale.edu/) is Yale's cultural heritage dataset, with records about
+objects, works, people, groups, places, concepts and events. It uses Linked Art, a profile of
+CIDOC-CRM. HeritageGraph is also based on CIDOC-CRM, so the two can be mapped and their data queried
+together.
+
+**How the mapping works**
+
+- **Shared classes stay the same.** 15 CIDOC-CRM classes, such as person, place and production, are
+  used directly on both sides.
+- **Other LUX classes get a HeritageGraph class.** A separate LUX module defines 59 classes (3 of them
+  deprecated) and object properties for what the main ontology does not cover, such as births,
+  measurements, inscriptions and sets.
+- **The main ontology stays independent.** The module builds on it, and a release check makes sure the
+  module does not change what the main ontology means.
+
+**How data is migrated**
+
+1. LUX records are loaded into their own graph.
+2. SPARQL queries create the HeritageGraph version in a separate graph, so the original stays unchanged.
+3. Validation queries check that every LUX class has a match.
+
+**Coverage.** The mapping covers all 28 classes in our LUX sample of 898,656 typed nodes
+([results](evaluation/lux/LUX_EVALUATION.md)). It does not mean that all of LUX has been migrated.
+
+| | |
+|---|---|
+| Guide and migration scripts | [`heritagegraph-lux-migration/`](heritagegraph-lux-migration/) |
+| LUX module | [`heritagegraph-lux-alignment.ttl`](heritagegraph-lux-migration/alignment/heritagegraph-lux-alignment.ttl) |
+| Mapping table | [`HeritageGraph_LUX_Mapping.xlsx`](heritagegraph-lux-migration/mapping/HeritageGraph_LUX_Mapping.xlsx) |
+
 ## Controlled vocabularies
 
 | Enumeration | Values |
