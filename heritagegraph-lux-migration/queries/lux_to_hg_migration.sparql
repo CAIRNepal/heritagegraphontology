@@ -314,7 +314,7 @@ CONSTRUCT {
   {  ?w a crm:E31_Document             . BIND(heritageGraph:DataSource          AS ?hgClass)
      FILTER NOT EXISTS { ?w a crm:E32_Authority_Document } }
   UNION
-  {  ?w a dig:D1_Digital_Object        . BIND(heritageGraph:DigitalObject       AS ?hgClass) }   # dig: NOT crmdig:
+  {  ?w a dig:D1_Digital_Object        . BIND(heritageGraph:DigitalObject       AS ?hgClass) }   # LUX uses the older CRMdig address
   BIND(IRI(CONCAT("https://w3id.org/heritagegraph/work/",
                   REPLACE(STR(?w), "^.*/", ""))) AS ?hgWork)
   OPTIONAL { ?w rdfs:label ?wname }

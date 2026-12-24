@@ -62,7 +62,8 @@ SOURCES = {"core": TTL, "lux": LUX}
 MANUAL = Path(__file__).resolve().parent / "mapping_manual_verification.csv"
 CRM_FAMILY = ("http://www.cidoc-crm.org/cidoc-crm/",
               "http://www.cidoc-crm.org/extensions/crminf/",
-              "http://www.cidoc-crm.org/extensions/crmsci/")
+              "http://www.cidoc-crm.org/extensions/crmsci/",
+              "http://www.cidoc-crm.org/extensions/crmdig/")
 RESULTS = Path(__file__).resolve().parent / "results"
 CACHE = RESULTS / ".vocab_cache"
 CACHE.mkdir(parents=True, exist_ok=True)
@@ -105,6 +106,8 @@ DOCS = {
         ("https://cidoc-crm.org/extensions/crminf/rdfs/1.0/CRMinf_v1.0.rdf", "xml"),
     "http://www.cidoc-crm.org/extensions/crmsci/":
         ("https://cidoc-crm.org/extensions/crmsci/rdfs/2.0/CRMsci_v2.0.rdf", "xml"),
+    "http://www.cidoc-crm.org/extensions/crmdig/":
+        ("https://cidoc-crm.org/extensions/crmdig/rdfs/5.0/CRMdig_v5.0.rdf", "xml"),
     "http://www.w3.org/ns/prov#": ("http://www.w3.org/ns/prov.ttl", "turtle"),
     "http://www.w3.org/2006/time#": ("http://www.w3.org/2006/time.ttl", "turtle"),
     "http://www.w3.org/2004/02/skos/core#":

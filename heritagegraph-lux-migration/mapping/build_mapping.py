@@ -209,7 +209,7 @@ MISSING_ROWS = [
     # ---- Actor branch ----
     ("hg:Group",              "Group",                "crm:E74_Group",                "DEPRECATED in 1.1.0: replaced by crm:E74_Group, which the core reuses directly as Group (super-class of Guthi and CasteGroup). Kept for data minted by earlier versions."),
     # ---- Object branch ----
-    ("hg:DigitalObject",      "DigitalObject",        "dig:D1_Digital_Object",        "LUX top-level type at /data/digital/. Note: dig: (CRMdig), NOT crmdig:."),
+    ("hg:DigitalObject",      "DigitalObject",        "dig:D1_Digital_Object",        "LUX top-level type at /data/digital/. LUX uses the older CRMdig address (dig:); same class as crmdig:D1_Digital_Object, used by the core."),
     # ---- Information / work branch ----
     ("hg:VisualItem",         "VisualItem",           "crm:E36_Visual_Item",          "Depicted *content* (scene/deity) separate from the physical Murti/Paubha."),
     ("hg:LinguisticObject",   "LinguisticObject",     "crm:E33_Linguistic_Object",    "Inscriptions, manuscripts, transcribed oral history."),
@@ -504,7 +504,7 @@ NOTES = [
     "Special-case mappings",
     "  Encounter        -> sci:S19_Encounter_Event  (CRMsci, NOT crm:E87 Curation Activity)",
     "  CurationActivity -> crm:E87_Curation_Activity",
-    "  DigitalObject    -> dig:D1_Digital_Object   (CRMdig prefix is 'dig:', NOT 'crmdig:')",
+    "  DigitalObject    -> dig:D1_Digital_Object   (older CRMdig address in LUX; the core uses crmdig:)",
     "  Set              -> la:Set                  (one of the seven genuine la: classes; closeMatch crm:E78)",
     "  Name             -> crm:E33_E41_Linguistic_Appellation  (multi-instantiated CRM class)",
     "  LegalObject      -> crm:E72_Legal_Object    (HG previously called this LegalConcept which is not a LA class)",
@@ -515,7 +515,7 @@ NOTES = [
     "  Material, Production, Destruction, TransferOfCustody, ConditionAssessment, ConditionState, Technique, Group,",
     "  Death, GenericActivity) and aligns its own classes by rdfs:subClassOf or skos:* mappings.",
     "  The module states no owl:equivalentClass and no axioms on external terms, and defines 59 classes",
-    "  (3 of them, hg:Group, hg:Death and hg:Activity, deprecated in 1.1.0) and 34 object properties (rdfs:isDefinedBy the module).",
+    "  (3 of them, hg:Group, hg:Death and hg:Activity, deprecated in 1.1.0) and 33 object properties (rdfs:isDefinedBy the module).",
     "",
     "How to apply the alignment",
     "  1) Append heritagegraph-lux-alignment.ttl to HeritageGraph.ttl (or owl:imports).",

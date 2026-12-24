@@ -1,0 +1,42 @@
+# Media files of heritage entities (2.0.0). The files, people and addresses are made up;
+# they only show the pattern.
+@prefix ex: <https://w3id.org/heritagegraph/example/media/> .
+@prefix hg: <https://w3id.org/heritagegraph/> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# A monument and a photo of it.
+ex:Kasthamandap a hg:Sattal ;
+    rdfs:label "Kasthamandap"@en ;
+    hg:hasDigitalRepresentation ex:photo1 .
+
+ex:photo1 a crmdig:D1_Digital_Object ;
+    dcterms:type dcmitype:StillImage ;
+    schema:contentUrl "https://example.org/media/kasthamandap.jpg"^^xsd:anyURI ;
+    dc:format "image/jpeg" ;
+    dcterms:rights <https://creativecommons.org/licenses/by/4.0/> ;
+    schema:dateCreated "2024-05-01"^^xsd:date ;
+    hg:sourceCreator ex:photographer1 .
+
+ex:photographer1 a crm:E21_Person ;
+    rdfs:label "Example photographer"@en .
+
+# A deity and a sound recording. The recording is also used as a source, so it has the second
+# type hg:InformationObject and the deity cites it. Its maker is not known and is left out.
+ex:Bhairava a hg:Deity ;
+    rdfs:label "Bhairava"@en ;
+    hg:hasDigitalRepresentation ex:recording1 ;
+    hg:mentionedInSource ex:recording1 .
+
+ex:recording1 a crmdig:D1_Digital_Object , hg:InformationObject ;
+    rdfs:label "Recording of a hymn to Bhairava"@en ;
+    dcterms:type dcmitype:Sound ;
+    schema:contentUrl "https://example.org/media/bhairava-hymn.mp3"^^xsd:anyURI ;
+    dc:format "audio/mpeg" ;
+    schema:dateCreated "1974"^^xsd:gYear .

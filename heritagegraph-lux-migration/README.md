@@ -6,7 +6,7 @@ Ontology alignment and migration pipeline that lifts Yale's [LUX](https://lux.co
 |---|---|
 | Source dataset | LUX — more than 41 million Linked Art records across objects, persons, places, concepts, events, sets, works ([Sanderson 2024](https://doi.org/10.16995/olh.15407)) |
 | Target dataset | HeritageGraph — Nepal-focused cultural heritage ontology |
-| Alignment | 772 OWL triples (59 module classes, 3 of them deprecated, and 34 object properties; 0 `owl:equivalentClass`, 167 `rdfs:subClassOf`, 1 `owl:equivalentProperty`, 44 `rdfs:subPropertyOf`, 14 SKOS mappings) |
+| Alignment | 769 OWL triples (59 module classes, 3 of them deprecated, and 33 object properties; 0 `owl:equivalentClass`, 168 `rdfs:subClassOf`, 1 `owl:equivalentProperty`, 43 `rdfs:subPropertyOf`, 15 SKOS mappings) |
 | Version | 2.0.0 (versionIRI `https://w3id.org/heritagegraph/alignment/lux/2.0.0`), follows HeritageGraph 2.0.0; terms the module mints are marked `rdfs:isDefinedBy` it, and the module passes the `lux-conservativity` gate |
 | Migration tooling | Python (`rdflib`, `pyoxigraph`) + SPARQL CONSTRUCTs + Docker Compose |
 | Target triplestore | [Oxigraph](https://github.com/oxigraph/oxigraph) — embedded or HTTP |
