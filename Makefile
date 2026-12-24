@@ -86,9 +86,9 @@ reproduce: $(ROBOT_JAR)  ## (first run fetches CIDOC-CRM, CRMinf, CRMsci, PROV-O
 coverage:            ## CQ traceability matrix and mutation analysis (report, ~2 min)
 	python3 evaluation/cq_coverage.py
 
-BASE ?= https://cair-nepal.org/heritagegraph/
+BASE ?= https://w3id.org/heritagegraph/
 conneg:              ## check content negotiation of the deployed IRIs (BASE=<url> for staging)
-	python3 deploy/nginx/check_conneg.py $(BASE)
+	python3 deploy/w3id/check_conneg.py $(BASE)
 
 clean:               ## remove build artefacts
 	rm -f ontology/HeritageGraph.merged.ttl ontology/HeritageGraph.build.ttl

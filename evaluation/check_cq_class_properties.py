@@ -91,7 +91,7 @@ def main() -> int:
         return {c} | {s for s in onto.transitive_objects(c, RDFS.subClassOf) if isinstance(s, URIRef)}
 
     # negative control: a declared property on a class that does not carry it
-    control = ("CONTROL", "PREFIX hg: <https://cair-nepal.org/heritagegraph/>\n"
+    control = ("CONTROL", "PREFIX hg: <https://w3id.org/heritagegraph/>\n"
                "SELECT ?t WHERE { ?t a hg:Temple ; hg:embodiedDeity ?d . }")
     failures, checked, skipped = [], 0, set()
     untyped = {}  # CQ -> patterns whose subject variable has no rdf:type in the query

@@ -12,7 +12,7 @@
 # IQ1: Which groups performed which rituals, as a CIDOC-CRM-only client sees them (crm:P14i)?
 # (hg:performsRitual rdfs:subPropertyOf crm:P14i_performed; hg:performedByGroup rdfs:subPropertyOf
 #  crm:P14_carried_out_by, the inverse of P14i in CIDOC-CRM; Guthi and CasteGroup rdfs:subClassOf crm:E74_Group)
-PREFIX hg: <https://cair-nepal.org/heritagegraph/>
+PREFIX hg: <https://w3id.org/heritagegraph/>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 SELECT ?group ?ritual WHERE {
   ?group a crm:E74_Group ; crm:P14i_performed ?ritual .
@@ -30,7 +30,7 @@ SELECT ?activity WHERE {
 
 # IQ3: Which assertions are recorded about each heritage subject, seen from the subject?
 # (hg:hasAssertion owl:inverseOf hg:assertsAbout)
-PREFIX hg: <https://cair-nepal.org/heritagegraph/>
+PREFIX hg: <https://w3id.org/heritagegraph/>
 SELECT ?subject ?assertion WHERE {
   ?subject hg:hasAssertion ?assertion .
 }
@@ -38,7 +38,7 @@ SELECT ?subject ?assertion WHERE {
 # IQ4: Which physical heritage things are located where?
 # (hg:PhysicalHeritageThing owl:equivalentClass the union of ArchitecturalStructure, IconographicObject,
 #  ArchitecturalElement; class hierarchy)
-PREFIX hg: <https://cair-nepal.org/heritagegraph/>
+PREFIX hg: <https://w3id.org/heritagegraph/>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 SELECT ?thing ?place WHERE {
   ?thing a hg:PhysicalHeritageThing ; crm:P55_has_current_location ?place .

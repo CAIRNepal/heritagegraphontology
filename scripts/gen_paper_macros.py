@@ -24,7 +24,7 @@ from rdflib import Graph, Namespace, OWL, RDF, RDFS, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "evaluation" / "results"
-HG = "https://cair-nepal.org/heritagegraph/"
+HG = "https://w3id.org/heritagegraph/"
 SH = Namespace("http://www.w3.org/ns/shacl#")
 
 

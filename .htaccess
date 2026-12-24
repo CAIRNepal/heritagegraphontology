@@ -10,7 +10,9 @@ AddType application/n-triples .n3
 AddType application/ld+json .jsonld
 # Rewrite engine setup
 RewriteEngine On
-# Served at the vocabulary namespace root (https://cair-nepal.org/heritagegraph/).
+# For self-hosting the site on Apache at the namespace root. GitHub Pages ignores this
+# file: https://w3id.org/heritagegraph/ is redirected to the Pages site by the rules
+# in deploy/w3id/.htaccess (registered in perma-id/w3id.org as ids/heritagegraph/).
 # If you deploy under a sub-path, change this to match (e.g. /heritagegraph).
 RewriteBase /
 

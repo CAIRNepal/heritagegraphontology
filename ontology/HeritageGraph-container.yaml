@@ -1,4 +1,4 @@
-id: https://cair-nepal.org/heritagegraph/container-schema
+id: https://w3id.org/heritagegraph/container-schema
 name: HeritageGraphContainer
 title: HeritageGraph data container
 description: "Serialization wrapper for HeritageGraph JSON/YAML data files. It imports the
@@ -9,7 +9,7 @@ description: "Serialization wrapper for HeritageGraph JSON/YAML data files. It i
   Validate data against HeritageGraph.schema.json, which also accepts a single string where a
   field became multivalued in 1.1.0 (note); linkml-validate on this file does not. JSON values
   are plain strings: language-tagged text is written in RDF and checked by the SHACL shapes."
-version: 1.1.0
+version: 2.0.0
 license: CC-BY-4.0
 
 imports:
@@ -22,7 +22,7 @@ prefixes:
   # literal IRIs. Same bindings as HeritageGraph.yaml (checked by
   # evaluation/artifact_lockstep.py).
   linkml: "https://w3id.org/linkml/"
-  heritageGraph: "https://cair-nepal.org/heritagegraph/"
+  heritageGraph: "https://w3id.org/heritagegraph/"
   rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   rdfs: "http://www.w3.org/2000/01/rdf-schema#"
   owl: "http://www.w3.org/2002/07/owl#"

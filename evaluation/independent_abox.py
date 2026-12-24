@@ -12,7 +12,7 @@ from pathlib import Path
 from rdflib import Graph, RDF, OWL, URIRef
 from pyshacl import validate
 ROOT = str(Path(__file__).resolve().parents[1]) + "/"
-PFX = """PREFIX hg:<https://cair-nepal.org/heritagegraph/>
+PFX = """PREFIX hg:<https://w3id.org/heritagegraph/>
 PREFIX crm:<http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX crminf:<http://www.cidoc-crm.org/extensions/crminf/>
 PREFIX prov:<http://www.w3.org/ns/prov#>
@@ -52,7 +52,7 @@ for name, q in CQ.items():
     rows = list(g.query(q))
     print(f"[{len(rows)} rows] {name}")
     for r in rows[:2]:
-        print("     -> " + " | ".join(str(x).replace('https://cair-nepal.org/heritagegraph/example/', '').replace('https://cair-nepal.org/heritagegraph/', 'hg:').replace('http://vocab.getty.edu/aat/', 'aat:') for x in r))
+        print("     -> " + " | ".join(str(x).replace('https://w3id.org/heritagegraph/example/', '').replace('https://w3id.org/heritagegraph/', 'hg:').replace('http://vocab.getty.edu/aat/', 'aat:') for x in r))
 
 # SHACL validation setup: shapes + ontology graph (pipeline-gate configuration).
 shapes = Graph(); shapes.parse(ROOT + "ontology/HeritageGraph.shacl.ttl", format="turtle")
@@ -69,11 +69,11 @@ if not conforms:
     print(txt[:1500])
 
 # Conformance 2: minimal valid instance quartet.
-MINIMAL = """@prefix hg: <https://cair-nepal.org/heritagegraph/> .
+MINIMAL = """@prefix hg: <https://w3id.org/heritagegraph/> .
 @prefix aat: <http://vocab.getty.edu/aat/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix ex: <https://cair-nepal.org/heritagegraph/example/> .
-ex:T a hg:Temple ; rdfs:label "T" ; hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> .
+@prefix ex: <https://w3id.org/heritagegraph/example/> .
+ex:T a hg:Temple ; rdfs:label "T" ; hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> .
 ex:G a hg:Guthi ; rdfs:label "G" .
 ex:R a hg:RitualEvent ; rdfs:label "R" .
 ex:D a hg:DataSource ; rdfs:label "D" .
@@ -103,14 +103,14 @@ if not conforms_ml:
 # counts as caught only if the report contains a violation of the component
 # it targets.
 print("\n== SHACL negative tests (each should be caught) ==")
-NEG_PFX = """@prefix hg: <https://cair-nepal.org/heritagegraph/> .
+NEG_PFX = """@prefix hg: <https://w3id.org/heritagegraph/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crminf: <http://www.cidoc-crm.org/extensions/crminf/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix aat: <http://vocab.getty.edu/aat/> .
-@prefix ex: <https://cair-nepal.org/heritagegraph/example/> .
+@prefix ex: <https://w3id.org/heritagegraph/example/> .
 """
 TENURE_OK = ('''ex:BadTenure a hg:KumariTenure ; rdfs:label "x" ; hg:residenceStructure ex:H ; hg:tenureHolder ex:P ;
     crm:P4_has_time-span ex:TS .
@@ -124,9 +124,9 @@ tests = {
   ('ex:BadCustody a hg:CustodyPeriod ; rdfs:label "x" ; hg:custodyObject ex:T ; crm:P4_has_time-span ex:TS .\n'
    'ex:T a hg:Temple ; rdfs:label "t" . ex:TS a crm:E52_Time-Span .', "MinCount"),
  "Metadata: Temple dcterms:identifier not an xsd:anyURI (datatype)":
-  ('ex:BadTemple a hg:Temple ; rdfs:label "x" ; hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> ; dcterms:identifier "plain string" .', "Datatype"),
+  ('ex:BadTemple a hg:Temple ; rdfs:label "x" ; hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> ; dcterms:identifier "plain string" .', "Datatype"),
  "Institutional: Guthi guthiType outside controlled vocabulary (sh:in)":
-  ('ex:BadGuthi a hg:Guthi ; rdfs:label "x" ; hg:guthiType <https://cair-nepal.org/heritagegraph/RitualType#Jatra> .', "In"),
+  ('ex:BadGuthi a hg:Guthi ; rdfs:label "x" ; hg:guthiType <https://w3id.org/heritagegraph/RitualType#Jatra> .', "In"),
  "Ritual: RitualEvent time-span not an E52_Time-Span (sh:class)":
   ('ex:BadRitual a hg:RitualEvent ; rdfs:label "x" ; crm:P4_has_time-span ex:NotATimeSpan . ex:NotATimeSpan a hg:DataSource .', "Class"),
  "Syncretic: SyncreticRelationship missing assigned deity (minCount)":
@@ -141,7 +141,7 @@ ex:D1 a hg:Deity ; rdfs:label "d" . ex:H a hg:KumariHouse ; rdfs:label "h" . ex:
  "Living Goddess: KumariTenure with two embodied deities (maxCount)":
   (TENURE_OK + ' ex:BadTenure hg:embodiedDeity ex:D1 , ex:D2 . ex:D2 a hg:Deity ; rdfs:label "d2" .', "MaxCount"),
  "Ritual: ritual site given as an unidentified blank node (nodeKind IRI)":
-  ('ex:BadRitual a hg:RitualEvent ; rdfs:label "x" ; crm:P8_took_place_on_or_within [ a hg:Temple ; rdfs:label "t" ; hg:hasArchitecturalStyle <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> ] .', "NodeKind"),
+  ('ex:BadRitual a hg:RitualEvent ; rdfs:label "x" ; crm:P8_took_place_on_or_within [ a hg:Temple ; rdfs:label "t" ; hg:hasArchitecturalStyle <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> ] .', "NodeKind"),
  "Institutional: ritual performed by a person, not a Guthi or caste group (sh:or)":
   ('ex:BadRitual a hg:RitualEvent ; rdfs:label "x" ; hg:performedByGroup ex:P . ex:P a crm:E21_Person ; rdfs:label "p" .', "Or"),
  "Provenance: reconciliationStatus outside confirmed|conflicting|unverified (sh:pattern)":
@@ -166,7 +166,7 @@ ex:D1 a hg:Deity ; rdfs:label "d" . ex:H a hg:KumariHouse ; rdfs:label "h" . ex:
  "Destruction: a destruction that names nothing destroyed (minCount)":
   ('ex:BadDestr a crm:E6_Destruction ; rdfs:label "x" .', "MinCount"),
  "Existence: a reconstructed temple with no current location (node-level sh:or)":
-  ('ex:BadTemple a hg:Temple ; rdfs:label "t" ; hg:existenceStatus <https://cair-nepal.org/heritagegraph/ExistenceStatus#Reconstructed> .', "Or"),
+  ('ex:BadTemple a hg:Temple ; rdfs:label "t" ; hg:existenceStatus <https://w3id.org/heritagegraph/ExistenceStatus#Reconstructed> .', "Or"),
  "Tenure: a 1.0.x-style Kumari tenure giving its holder only with hadParticipant (minCount)":
   (TENURE_OK.replace("hg:tenureHolder ex:P", "hg:hadParticipant ex:P") + ' ex:BadTenure hg:embodiedDeity ex:D1 . ex:D1 a hg:Deity ; rdfs:label "d" .', "MinCount"),
  "Typing: a structure type given as a deity, not a StructureType term (sh:class)":
@@ -185,7 +185,7 @@ ex:D1 a hg:Deity ; rdfs:label "d" . ex:H a hg:KumariHouse ; rdfs:label "h" . ex:
 # The property each test must violate: a test counts as caught only when a
 # result has the expected constraint component ON THE EXPECTED PATH (a
 # different, unintended violation of the same component does not count).
-HG_ = "https://cair-nepal.org/heritagegraph/"
+HG_ = "https://w3id.org/heritagegraph/"
 CRM_ = "http://www.cidoc-crm.org/cidoc-crm/"
 EXPECTED_PATH = {
  "Event-mediated: CustodyPeriod missing custodyHolder (minCount)": HG_ + "custodyHolder",

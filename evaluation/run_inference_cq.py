@@ -35,8 +35,8 @@ EXPECTED = Path(__file__).resolve().parent / "cq_inference_expected.json"
 RESULTS = Path(__file__).resolve().parent / "results"
 IMPORTS = ROOT / "ontology" / "imports"
 VOCABS = [("CIDOC_CRM_v7.1.3.rdf", "xml"), ("CRMinf_v1.0.rdf", "xml"), ("prov-o.ttl", "turtle")]
-PREFIXES = ["https://cair-nepal.org/heritagegraph/example/",
-            "https://cair-nepal.org/heritagegraph/"]
+PREFIXES = ["https://w3id.org/heritagegraph/example/",
+            "https://w3id.org/heritagegraph/"]
 
 
 def short(t) -> str:

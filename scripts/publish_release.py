@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Write the immutable per-release copy of the ontology served at its version IRI.
 
-The version IRI (e.g. https://cair-nepal.org/heritagegraph/ontology/1.0.0) must
+The version IRI (e.g. https://w3id.org/heritagegraph/ontology/2.0.0) must
 return that exact release's files, independent of later releases. This script
 reads ontology/HeritageGraph.ttl, takes the version from its owl:versionIRI,
 and writes <docs>/releases/<version>/ontology.{ttl,owl,nt,jsonld} plus a small
-index.html linking them (deploy/nginx/heritagegraph.conf routes the version
-IRI there). Once the release is published (tagged in git, or given its own
+index.html linking them (the w3id.org rules, deploy/w3id/.htaccess, route
+the version IRI there). Once the release is published (tagged in git, or given its own
 CHANGELOG section), its copy is never overwritten with different content (unless --force),
 so a published release cannot change silently (dcterms:modified, which the
 pipeline stamps on every run, is ignored). Before the tag, the copy tracks the

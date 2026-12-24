@@ -53,7 +53,37 @@ print(str(p).rstrip("/").rsplit("/", 1)[-1] if p else "")
 PY
 )"
 if [ -n "$PRIOR" ] && [ -f "$ROOT/docs/releases/$PRIOR/ontology.ttl" ]; then
-  ARGS+=(--previous "$ROOT/docs/releases/$PRIOR/ontology.ttl")
+  # a prior release in another namespace (1.1.0 and earlier: cair-nepal.org) is
+  # compared in the current one, so the changelog lists changed terms rather
+  # than every term removed and added; CHANGELOG.md records the namespace move.
+  # Its owl:versionIRI and owl:priorVersion keep the IRIs it was published with.
+  "$PY" - "$ROOT/ontology/HeritageGraph.ttl" "$ROOT/docs/releases/$PRIOR/ontology.ttl" "$WORK/previous.ttl" <<'PY'
+import sys
+from rdflib import Graph, Literal, OWL, RDF, URIRef
+from rdflib.namespace import VANN
+def load(path):
+    g = Graph(); g.parse(path, format="turtle")
+    v = g.value(next(g.subjects(RDF.type, OWL.Ontology)), VANN.preferredNamespaceUri)
+    return g, (str(v) if v is not None else None)
+_, new = load(sys.argv[1])
+g, old = load(sys.argv[2])
+if new and old and old != new:
+    def move(x):
+        if isinstance(x, URIRef) and str(x).startswith(old):
+            return URIRef(new + str(x)[len(old):])
+        if isinstance(x, Literal) and str(x) == old:   # vann:preferredNamespaceUri
+            return Literal(new, lang=x.language, datatype=x.datatype)
+        return x
+    keep = {OWL.versionIRI, OWL.priorVersion}
+    h = Graph()
+    for prefix, uri in g.namespaces():
+        h.bind(prefix, move(URIRef(uri)), replace=True)
+    for s, p, o in g:
+        h.add((move(s), p, o if p in keep else move(o)))
+    g = h
+g.serialize(sys.argv[3], format="turtle")
+PY
+  ARGS+=(--previous "$WORK/previous.ttl")
 fi
 
 # python.org builds of Python on macOS ship without CA certificates; OntoReview's
@@ -68,8 +98,9 @@ echo "▶ 1/2  ontoreview build (previous release: ${PRIOR:-none})"
 "$ONTOREVIEW" build "$ROOT/ontology/HeritageGraph.ttl" "${ARGS[@]}"
 
 # OntoReview also writes self-hosting scaffolding (Docker, nginx, its own Pages
-# workflow); the site is deployed by this repository's CI and served by
-# deploy/nginx, so those files are left out of the published folder
+# workflow); the site is deployed to GitHub Pages by this repository's CI and its
+# IRIs are redirected by w3id.org (deploy/w3id/), so those files are left out of
+# the published folder
 SITE="$WORK/site"
 rm -rf "$SITE/.github" "$SITE/deploy" "$SITE/Dockerfile" "$SITE/docker-compose.yml" \
        "$SITE/.dockerignore" "$SITE/DEPLOY.md" "$SITE/nginx.conf.example" "$SITE/w3id.htaccess" \
@@ -85,6 +116,10 @@ else
 fi
 "$PY" "$ROOT/scripts/publish_release.py" "$OUT"
 "$PY" "$ROOT/scripts/gen_enum_pages.py" "$OUT"
+# w3id sends a term IRI to index.html#<Term>; forward it to the term's entry
+"$PY" "$ROOT/scripts/gen_term_redirects.py" "$OUT"
+# the optional CRM-PROV bridge module, served at <namespace>crm-prov-bridge
+cp -f "$ROOT/ontology/HeritageGraph-crm-prov-bridge.ttl" "$OUT/crm-prov-bridge.ttl"
 
 # Linked-Art-style JSON-LD term context for compact HeritageGraph JSON-LD.
 echo "   generating JSON-LD @context → $OUT/context.jsonld"

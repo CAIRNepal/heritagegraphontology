@@ -23,7 +23,8 @@ robot_profile = "config/robot_report_profile.tsv"
 oops = "auto"
 reasoner = "hermit"
 ontocheck = "on"
-# off: the IRI check needs the ontology IRI to resolve (server redirect still to set up);
+# off: the IRI check needs the ontology IRI to resolve; turn it on once the w3id.org
+# registration (perma-id/w3id.org#7610, rules in deploy/w3id/) is live;
 # the interoperability scores compare against biomedical registries (OLS/BioPortal)
 iri_checks = "off"
 cdi = "off"

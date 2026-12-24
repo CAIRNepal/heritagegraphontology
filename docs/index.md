@@ -1,8 +1,8 @@
 # HeritageGraph Ontology
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ontology`
+**IRI:** `https://w3id.org/heritagegraph/ontology`
 
-**Version:** 1.1.0
+**Version:** 2.0.0
 
 **Authors:** Niraj Karki, Nabin Oli, Anu Sapkota, Tek Raj Chhetri, Semih Yumusak
 

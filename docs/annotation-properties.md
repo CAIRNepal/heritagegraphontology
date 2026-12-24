@@ -90,31 +90,31 @@
 
 ### obsolete crminf pattern ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/crminf_pattern` · `hg:crminf_pattern`
+**IRI:** `https://w3id.org/heritagegraph/crminf_pattern` · `hg:crminf_pattern`
 
 Editorial note naming the CRMinf pattern that a class instantiates.
 
 ### obsolete design note ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/design_note` · `hg:design_note`
+**IRI:** `https://w3id.org/heritagegraph/design_note` · `hg:design_note`
 
 Editorial note recording a modelling decision about a term.
 
 ### obsolete prov alignment ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/prov_alignment` · `hg:prov_alignment`
+**IRI:** `https://w3id.org/heritagegraph/prov_alignment` · `hg:prov_alignment`
 
 Editorial note naming the PROV-O term that a slot is aligned with.
 
 ### obsolete prov alignment note ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/prov_alignment_note` · `hg:prov_alignment_note`
+**IRI:** `https://w3id.org/heritagegraph/prov_alignment_note` · `hg:prov_alignment_note`
 
 Editorial note explaining the status of a class's PROV-O alignment.
 
 ### obsolete provenance scope ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/provenance_scope` · `hg:provenance_scope`
+**IRI:** `https://w3id.org/heritagegraph/provenance_scope` · `hg:provenance_scope`
 
 States whether a class's provenance slots describe the data record or the real-world referent.
 
