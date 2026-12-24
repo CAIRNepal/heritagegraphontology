@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+# Harvested payloads and generated RDF are large and reproducible; the manifests (URLs, dates,
+# SHA-256 of every file) are small and are what pins a harvest, so they are kept.
+data/raw/**
+!data/raw/*/
+!data/raw/*/*/
+!data/raw/*/*/manifest.json
+data/rdf/
