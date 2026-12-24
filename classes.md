@@ -2,7 +2,7 @@
 
 ### Access Protocol
 
-**IRI:** `https://cair-nepal.org/heritagegraph/AccessProtocol` · `hg:AccessProtocol`
+**IRI:** `https://w3id.org/heritagegraph/AccessProtocol` · `hg:AccessProtocol`
 
 Cultural access protocol for heritage knowledge or a record of it, to be set with the community concerned.
 
@@ -95,7 +95,7 @@ In First Order Logic:
 
 ### Age Criterion
 
-**IRI:** `https://cair-nepal.org/heritagegraph/AgeCriterion` · `hg:AgeCriterion`
+**IRI:** `https://w3id.org/heritagegraph/AgeCriterion` · `hg:AgeCriterion`
 
 Candidate must be within the prescribed pre-pubescent age range.
 
@@ -111,7 +111,7 @@ An agent is something that bears some form of responsibility for an activity tak
 
 ### Architectural Element
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ArchitecturalElement` · `hg:ArchitecturalElement`
+**IRI:** `https://w3id.org/heritagegraph/ArchitecturalElement` · `hg:ArchitecturalElement`
 
 Carved or constructed component of an architectural structure (e.g., Gajur, Torana, Tundal).
 
@@ -123,32 +123,32 @@ Carved or constructed component of an architectural structure (e.g., Gajur, Tora
 
 ### Architectural Structure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ArchitecturalStructure` · `hg:ArchitecturalStructure`
+**IRI:** `https://w3id.org/heritagegraph/ArchitecturalStructure` · `hg:ArchitecturalStructure`
 
 Physical structures built for religious, social, or civic purposes. Links to events of production, use, custody, and documentation.
 
 | | |
 |---|---|
 | Superclasses | [Human-Made Object](classes.md#e22_human-made_object) |
-| Restrictions | [Hypothesized location](object-properties.md#hypothesizedlocation) *only* [Place](classes.md#e53_place); [Managed by guthi](object-properties.md#managedbyguthi) *only* [Guthi](classes.md#guthi); [has destruction event](object-properties.md#destructionevent) *max* `1`; [has existence status](object-properties.md#existencestatus) *only* [Existence Status](classes.md#existencestatus); [Last known existence date](datatype-properties.md#lastknownexistencedate) *only* [xsd:dateTime](http://www.w3.org/2001/XMLSchema#dateTime); [has destruction event](object-properties.md#destructionevent) *only* [Destruction](classes.md#e6_destruction); [Documented in source](object-properties.md#mentionedinsource) *only* [Data Source](classes.md#datasource); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [was produced by](object-properties.md#p108i_was_produced_by) *max* `1`; [Has religious tradition](object-properties.md#hasreligioustradition) *only* [Religious Tradition](classes.md#religioustradition); [has structure type](object-properties.md#structuretype) *only* [Structure Type](classes.md#structuretype); [Has architectural style](object-properties.md#hasarchitecturalstyle) *only* [Architectural Style](classes.md#architecturalstyle-2); [Last known existence date](datatype-properties.md#lastknownexistencedate) *max* `1`; [Has architectural style](object-properties.md#hasarchitecturalstyle) *max* `1`; [has existence status](object-properties.md#existencestatus) *max* `1` |
+| Restrictions | [Has architectural style](object-properties.md#hasarchitecturalstyle) *only* [Architectural Style](classes.md#architecturalstyle-2); [was produced by](object-properties.md#p108i_was_produced_by) *max* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Has architectural style](object-properties.md#hasarchitecturalstyle) *max* `1`; [has existence status](object-properties.md#existencestatus) *only* [Existence Status](classes.md#existencestatus-2); [Documented in source](object-properties.md#mentionedinsource) *only* [Data Source](classes.md#datasource); [Has religious tradition](object-properties.md#hasreligioustradition) *only* [Religious Tradition](classes.md#religioustradition); [Hypothesized location](object-properties.md#hypothesizedlocation) *only* [Place](classes.md#e53_place); [Managed by guthi](object-properties.md#managedbyguthi) *only* [Guthi](classes.md#guthi); [Last known existence date](datatype-properties.md#lastknownexistencedate) *only* [xsd:dateTime](http://www.w3.org/2001/XMLSchema#dateTime); [has destruction event](object-properties.md#destructionevent) *max* `1`; [has destruction event](object-properties.md#destructionevent) *only* [Destruction](classes.md#e6_destruction); [has structure type](object-properties.md#structuretype) *only* [Structure Type](classes.md#structuretype); [Last known existence date](datatype-properties.md#lastknownexistencedate) *max* `1`; [has existence status](object-properties.md#existencestatus) *max* `1` |
 | Subclasses | [Religious Structure](classes.md#religiousstructure), [Rest House](classes.md#resthouse), [Water Structure](classes.md#waterstructure) |
 | Used in | in domain of [Documented in source](object-properties.md#mentionedinsource); in domain of [Has architectural style](object-properties.md#hasarchitecturalstyle); in domain of [has destruction event](object-properties.md#destructionevent); in domain of [has existence status](object-properties.md#existencestatus); in domain of [Has religious tradition](object-properties.md#hasreligioustradition); in domain of [has structure type](object-properties.md#structuretype); in domain of [Hypothesized location](object-properties.md#hypothesizedlocation); in domain of [Last known existence date](datatype-properties.md#lastknownexistencedate); in domain of [Managed by guthi](object-properties.md#managedbyguthi); in range of [Architectural structures](object-properties.md#architecturalstructures); in range of [Residence structure](object-properties.md#residencestructure); in range of [sustains](object-properties.md#sustains); used in axioms of [Endowment](classes.md#endowment); used in axioms of [Historical Event](classes.md#historicalevent); used in axioms of [Kumari Tenure](classes.md#kumaritenure); used in axioms of [Physical Heritage Thing](classes.md#physicalheritagething) |
 
 ### Architectural Style
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ArchitecturalStyle` · `hg:ArchitecturalStyle`
+**IRI:** `https://w3id.org/heritagegraph/ArchitecturalStyle` · `hg:ArchitecturalStyle`
 
 A vocabulary of architectural styles for South Asian heritage, mapped to CIDOC E55 Type.
 
 | | |
 |---|---|
 | Superclasses | [Type](classes.md#e55_type) |
-| Instances | [Dome style](concepts.md#dome), [obsolete Chaitya style](concepts.md#chaitya), [obsolete Stupa style](concepts.md#stupa-2), [Pagoda style](concepts.md#pagoda), [Shikhara style](concepts.md#shikhara) |
+| Instances | [Dome style](concepts.md#dome), [obsolete Chaitya style](concepts.md#chaitya-2), [obsolete Stupa style](concepts.md#stupa-2), [Pagoda style](concepts.md#pagoda), [Shikhara style](concepts.md#shikhara) |
 | Used in | in range of [Has architectural style](object-properties.md#hasarchitecturalstyle); used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Temple](classes.md#temple) |
 
 ### Archival Record
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ArchivalRecord` · `hg:ArchivalRecord`
+**IRI:** `https://w3id.org/heritagegraph/ArchivalRecord` · `hg:ArchivalRecord`
 
 Government or institutional administrative record.
 
@@ -158,7 +158,7 @@ Government or institutional administrative record.
 
 ### Assertion Subject
 
-**IRI:** `https://cair-nepal.org/heritagegraph/AssertionSubject` · `hg:AssertionSubject`
+**IRI:** `https://w3id.org/heritagegraph/AssertionSubject` · `hg:AssertionSubject`
 
 Any HeritageGraph entity or event that may be the subject of an assertion.
 
@@ -199,20 +199,20 @@ This class comprises the notion that the associated I4 Proposition Set is held t
 
 ### Calendar System
 
-**IRI:** `https://cair-nepal.org/heritagegraph/CalendarSystem` · `hg:CalendarSystem`
+**IRI:** `https://w3id.org/heritagegraph/CalendarSystem` · `hg:CalendarSystem`
 
 Calendar reckoning system with conversion rules for multi-calendar temporal reasoning.
 
 | | |
 |---|---|
 | Superclasses | [Entity](classes.md#entity) |
-| Restrictions | [Epoch date gregorian](datatype-properties.md#epochdategregorian) *max* `1`; [Is primary for tradition](object-properties.md#isprimaryfortradition) *only* [Religious Tradition](classes.md#religioustradition); [Year offset from gregorian](datatype-properties.md#yearoffsetfromgregorian) *only* [xsd:integer](http://www.w3.org/2001/XMLSchema#integer); [Year offset from gregorian](datatype-properties.md#yearoffsetfromgregorian) *max* `1`; [Epoch date gregorian](datatype-properties.md#epochdategregorian) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string) |
+| Restrictions | [Is primary for tradition](object-properties.md#isprimaryfortradition) *only* [Religious Tradition](classes.md#religioustradition); [Epoch date gregorian](datatype-properties.md#epochdategregorian) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string); [Year offset from gregorian](datatype-properties.md#yearoffsetfromgregorian) *max* `1`; [Year offset from gregorian](datatype-properties.md#yearoffsetfromgregorian) *only* [xsd:integer](http://www.w3.org/2001/XMLSchema#integer); [Epoch date gregorian](datatype-properties.md#epochdategregorian) *max* `1` |
 | Disjoint with | [Deity](classes.md#deity), [Office](classes.md#office), [Proposition](classes.md#proposition), [Religious Tradition](classes.md#religioustradition), [Selection Criterion](classes.md#selectioncriterion), [Structure Type](classes.md#structuretype) |
 | Used in | in domain of [Epoch date gregorian](datatype-properties.md#epochdategregorian); in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [Is primary for tradition](object-properties.md#isprimaryfortradition); in domain of [Year offset from gregorian](datatype-properties.md#yearoffsetfromgregorian); in range of [has calendar system](object-properties.md#calendarsystem) |
 
 ### Caste Group
 
-**IRI:** `https://cair-nepal.org/heritagegraph/CasteGroup` · `hg:CasteGroup`
+**IRI:** `https://w3id.org/heritagegraph/CasteGroup` · `hg:CasteGroup`
 
 Hereditary social group (Jati) with specific ritual roles and occupational duties.
 
@@ -224,7 +224,7 @@ Hereditary social group (Jati) with specific ritual roles and occupational dutie
 
 ### Chaitya
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Chaitya` · `hg:Chaitya`
+**IRI:** `https://w3id.org/heritagegraph/Chaitya` · `hg:Chaitya`
 
 Buddhist votive shrine (chaitya); votive stupa form found across the Kathmandu Valley. In Newar usage chaitya (Newar chibhah) also names great stupas (Swayambhu Mahachaitya), so a monument may be both a Stupa and a Chaitya.
 
@@ -234,7 +234,7 @@ Buddhist votive shrine (chaitya); votive stupa form found across the Kathmandu V
 
 ### Chariot Festival
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ChariotFestival` · `hg:ChariotFestival`
+**IRI:** `https://w3id.org/heritagegraph/ChariotFestival` · `hg:ChariotFestival`
 
 Festival involving ceremonial chariot procession (e.g., Rato Machhindranath Jatra).
 
@@ -248,7 +248,7 @@ Festival involving ceremonial chariot procession (e.g., Rato Machhindranath Jatr
 
 | | |
 |---|---|
-| Instances | [Abhisheka](concepts.md#abhisheka), [Alienation of an endowment](concepts.md#alienation), [Appropriation](concepts.md#appropriation), [Augmentation of an endowment](concepts.md#augmentation), [Bhajan](concepts.md#bhajan), [Century](concepts.md#century), [Chariot Procession](concepts.md#chariotprocession), [Circa](concepts.md#circa), [Circumambulation](concepts.md#circumambulation), [Community Use Only](concepts.md#communityuseonly), [Damaged](concepts.md#damaged), [Decade](concepts.md#decade), [Deinstallation Ritual](concepts.md#deinstallationritual), [Deity guthi](concepts.md#templeguthi), [Destroyed](concepts.md#destroyed), [Dome style](concepts.md#dome), [Equivalence](concepts.md#equivalence), [Exact](concepts.md#exact), [Extant](concepts.md#extant), [Founding of an endowment](concepts.md#founding), [Fusion](concepts.md#fusion), [Good](concepts.md#good), [Historical](concepts.md#historical), [Homa](concepts.md#homa), [Hypothetical](concepts.md#hypothetical), [Initiates Only](concepts.md#initiatesonly), [Installation Ritual](concepts.md#installationritual), [Jatra](concepts.md#jatra), [Jatra Guthi](concepts.md#jatraguthi), [Kamya Puja](concepts.md#kamyapuja), [Lost](concepts.md#lost), [Masked Performance](concepts.md#maskedperformance), [Month](concepts.md#month), [Naimittika Puja](concepts.md#naimittikapuja), [Nasha Guthi](concepts.md#nashaguthi), [Nationalisation of an endowment](concepts.md#nationalisation), [Nitya Puja](concepts.md#nityapuja), [obsolete Chaitya style](concepts.md#chaitya), [obsolete San Guthi](concepts.md#sanguthi), [obsolete Stupa style](concepts.md#stupa-2), [Open](concepts.md#open), [Pagoda style](concepts.md#pagoda), [Partially Extant](concepts.md#partiallyextant), [Procession Ritual](concepts.md#processionritual), [Processional Movement](concepts.md#processionalmovement), [Puja Guthi](concepts.md#pujaguthi), [Raj Guthi](concepts.md#rajguthi), [Reconstructed](concepts.md#reconstructed), [Relic Tour](concepts.md#relictour), [Restored](concepts.md#restored), [Returning Ritual](concepts.md#returningritual), [Ritual Consecration](concepts.md#ritualconsecration), [Ruined](concepts.md#ruined), [Sana Guthi](concepts.md#sanaguthi), [Seasonal](concepts.md#seasonal), [Secret Sacred](concepts.md#secretsacred), [Shikhara style](concepts.md#shikhara), [Si Guthi](concepts.md#siguthi), [Unknown](concepts.md#unknown), [Vrata](concepts.md#vrata), [Yagna](concepts.md#yagna), [Year](concepts.md#year) |
+| Instances | [Abhisheka](concepts.md#abhisheka), [Alienation of an endowment](concepts.md#alienation), [Appropriation](concepts.md#appropriation), [Augmentation of an endowment](concepts.md#augmentation), [Bhajan](concepts.md#bhajan), [Century](concepts.md#century), [Chariot Procession](concepts.md#chariotprocession), [Circa](concepts.md#circa), [Circumambulation](concepts.md#circumambulation), [Community Use Only](concepts.md#communityuseonly), [Damaged](concepts.md#damaged), [Decade](concepts.md#decade), [Deinstallation Ritual](concepts.md#deinstallationritual), [Deity guthi](concepts.md#templeguthi), [Destroyed](concepts.md#destroyed), [Dome style](concepts.md#dome), [Equivalence](concepts.md#equivalence), [Exact](concepts.md#exact), [Extant](concepts.md#extant), [Founding of an endowment](concepts.md#founding), [Fusion](concepts.md#fusion), [Good](concepts.md#good), [Historical](concepts.md#historical), [Homa](concepts.md#homa), [Hypothetical](concepts.md#hypothetical), [Initiates Only](concepts.md#initiatesonly), [Installation Ritual](concepts.md#installationritual), [Jatra](concepts.md#jatra), [Jatra Guthi](concepts.md#jatraguthi), [Kamya Puja](concepts.md#kamyapuja), [Lost](concepts.md#lost), [Masked Performance](concepts.md#maskedperformance), [Month](concepts.md#month), [Naimittika Puja](concepts.md#naimittikapuja), [Nasha Guthi](concepts.md#nashaguthi), [Nationalisation of an endowment](concepts.md#nationalisation), [Nitya Puja](concepts.md#nityapuja), [obsolete Chaitya style](concepts.md#chaitya-2), [obsolete San Guthi](concepts.md#sanguthi), [obsolete Stupa style](concepts.md#stupa-2), [Open](concepts.md#open), [Pagoda style](concepts.md#pagoda), [Partially Extant](concepts.md#partiallyextant), [Procession Ritual](concepts.md#processionritual), [Processional Movement](concepts.md#processionalmovement), [Puja Guthi](concepts.md#pujaguthi), [Raj Guthi](concepts.md#rajguthi), [Reconstructed](concepts.md#reconstructed), [Relic Tour](concepts.md#relictour), [Restored](concepts.md#restored), [Returning Ritual](concepts.md#returningritual), [Ritual Consecration](concepts.md#ritualconsecration), [Ruined](concepts.md#ruined), [Sana Guthi](concepts.md#sanaguthi), [Seasonal](concepts.md#seasonal), [Secret Sacred](concepts.md#secretsacred), [Shikhara style](concepts.md#shikhara), [Si Guthi](concepts.md#siguthi), [Unknown](concepts.md#unknown), [Vrata](concepts.md#vrata), [Yagna](concepts.md#yagna), [Year](concepts.md#year) |
 
 ### ConceptScheme
 
@@ -256,7 +256,7 @@ Festival involving ceremonial chariot procession (e.g., Rato Machhindranath Jatr
 
 | | |
 |---|---|
-| Instances | [Access Protocol (concept scheme)](concept-schemes.md#accessprotocol-2), [Architectural Style (concept scheme)](concept-schemes.md#architecturalstyle), [Condition Type (concept scheme)](concept-schemes.md#conditiontype), [Date Precision (concept scheme)](concept-schemes.md#dateprecision), [Endowment Event Type (concept scheme)](concept-schemes.md#endowmenteventtype), [Existence Status (concept scheme)](concept-schemes.md#existencestatus-2), [Guthi Type (concept scheme)](concept-schemes.md#guthitype), [HeritageGraph LinkML schema](concept-schemes.md#schema), [Ritual Type (concept scheme)](concept-schemes.md#ritualtype), [Syncretic Type (concept scheme)](concept-schemes.md#syncretictype-2) |
+| Instances | [Access Protocol (concept scheme)](concept-schemes.md#accessprotocol), [Architectural Style (concept scheme)](concept-schemes.md#architecturalstyle), [Condition Type (concept scheme)](concept-schemes.md#conditiontype), [Date Precision (concept scheme)](concept-schemes.md#dateprecision), [Endowment Event Type (concept scheme)](concept-schemes.md#endowmenteventtype-2), [Existence Status (concept scheme)](concept-schemes.md#existencestatus), [Guthi Type (concept scheme)](concept-schemes.md#guthitype), [HeritageGraph LinkML schema](concept-schemes.md#schema), [Ritual Type (concept scheme)](concept-schemes.md#ritualtype), [Syncretic Type (concept scheme)](concept-schemes.md#syncretictype-2) |
 
 ### Condition Assessment
 
@@ -302,7 +302,7 @@ In First Order Logic:
 
 ### Condition Type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ConditionType` · `hg:ConditionType`
+**IRI:** `https://w3id.org/heritagegraph/ConditionType` · `hg:ConditionType`
 
 Controlled vocabulary for the physical condition of heritage objects and structures.
 
@@ -314,31 +314,31 @@ Controlled vocabulary for the physical condition of heritage objects and structu
 
 ### Consecration
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Consecration` · `hg:Consecration`
+**IRI:** `https://w3id.org/heritagegraph/Consecration` · `hg:Consecration`
 
 Ritual event that transforms an object into a sacred vessel (e.g., Prana Pratistha for Murti).
 
 | | |
 |---|---|
 | Superclasses | [Activity](classes.md#activity), [Activity](classes.md#e7_activity), [Ritual Event](classes.md#ritualevent) |
-| Restrictions | [Makes deity present](object-properties.md#makesdeitypresent) *only* [Deity](classes.md#deity); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Makes deity present](object-properties.md#makesdeitypresent) *max* `1` |
+| Restrictions | [Makes deity present](object-properties.md#makesdeitypresent) *only* [Deity](classes.md#deity); [Makes deity present](object-properties.md#makesdeitypresent) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1` |
 | Used in | in domain of [Makes deity present](object-properties.md#makesdeitypresent); in range of [Consecrated by event](object-properties.md#consecratedbyevent); used in axioms of [Murti](classes.md#murti) |
 
 ### Custody Period
 
-**IRI:** `https://cair-nepal.org/heritagegraph/CustodyPeriod` · `hg:CustodyPeriod`
+**IRI:** `https://w3id.org/heritagegraph/CustodyPeriod` · `hg:CustodyPeriod`
 
 Dated period during which an actor (typically a Guthi) holds custody of a heritage structure or object, opened and closed by transfer-of-custody events. Unlike the untimed crm:P50i_is_current_keeper_of, it answers who held custody at a given date.
 
 | | |
 |---|---|
 | Superclasses | [Tenure](classes.md#tenure) |
-| Restrictions | [Custody object](object-properties.md#custodyobject) *max* `1`; [Custody opened by](object-properties.md#custodyopenedby) *only* [Transfer of Custody](classes.md#e10_transfer_of_custody); [Custody closed by](object-properties.md#custodyclosedby) *only* [Transfer of Custody](classes.md#e10_transfer_of_custody); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Custody object](object-properties.md#custodyobject) *min* `1`; [Custody holder](object-properties.md#custodyholder) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *min* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Custody holder](object-properties.md#custodyholder) *only* [Actor](classes.md#e39_actor); [Custody holder](object-properties.md#custodyholder) *min* `1`; [Custody closed by](object-properties.md#custodyclosedby) *max* `1`; [Custody opened by](object-properties.md#custodyopenedby) *max* `1`; [Custody object](object-properties.md#custodyobject) *only* (([Physical Heritage Thing](classes.md#physicalheritagething) *or* [Human-Made Object](classes.md#e22_human-made_object)) *and* [Assertion Subject](classes.md#assertionsubject)) |
+| Restrictions | [Custody holder](object-properties.md#custodyholder) *only* [Actor](classes.md#e39_actor); [Custody closed by](object-properties.md#custodyclosedby) *only* [Transfer of Custody](classes.md#e10_transfer_of_custody); [Custody object](object-properties.md#custodyobject) *only* (([Physical Heritage Thing](classes.md#physicalheritagething) *or* [Human-Made Object](classes.md#e22_human-made_object)) *and* [Assertion Subject](classes.md#assertionsubject)); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Custody object](object-properties.md#custodyobject) *min* `1`; [Custody opened by](object-properties.md#custodyopenedby) *only* [Transfer of Custody](classes.md#e10_transfer_of_custody); [Custody opened by](object-properties.md#custodyopenedby) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *min* `1`; [Custody closed by](object-properties.md#custodyclosedby) *max* `1`; [Custody holder](object-properties.md#custodyholder) *max* `1`; [Custody object](object-properties.md#custodyobject) *max* `1`; [Custody holder](object-properties.md#custodyholder) *min* `1` |
 | Used in | in domain of [Custody closed by](object-properties.md#custodyclosedby); in domain of [Custody holder](object-properties.md#custodyholder); in domain of [Custody object](object-properties.md#custodyobject); in domain of [Custody opened by](object-properties.md#custodyopenedby) |
 
 ### Data Custodian
 
-**IRI:** `https://cair-nepal.org/heritagegraph/DataCustodian` · `hg:DataCustodian`
+**IRI:** `https://w3id.org/heritagegraph/DataCustodian` · `hg:DataCustodian`
 
 Institution or person currently responsible for stewarding heritage data.
 
@@ -350,21 +350,21 @@ Institution or person currently responsible for stewarding heritage data.
 
 ### Data Source
 
-**IRI:** `https://cair-nepal.org/heritagegraph/DataSource` · `hg:DataSource`
+**IRI:** `https://w3id.org/heritagegraph/DataSource` · `hg:DataSource`
 
 Original source from which heritage information was derived.
 
 | | |
 |---|---|
 | Superclasses | [Entity](classes.md#entity), [Information Object](classes.md#e73_information_object) |
-| Restrictions | [Source url](datatype-properties.md#sourceurl) *max* `1`; [Publication timespan](object-properties.md#publicationtimespan) *max* `1`; [Datacite identifier type](datatype-properties.md#identifierscheme) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string); [Datacite resource type](datatype-properties.md#resourcetype) *max* `1`; [Source citation](datatype-properties.md#sourcecitation) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Source url](datatype-properties.md#sourceurl) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string); [Datacite identifier](datatype-properties.md#persistentidentifier) *max* `1`; [Datacite resource type](datatype-properties.md#resourcetype) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string); [Publication timespan](object-properties.md#publicationtimespan) *only* [Time-Span](classes.md#e52_time-span); [Datacite publisher](object-properties.md#sourcepublisher) *only* [Actor](classes.md#e39_actor); [Datacite publisher](object-properties.md#sourcepublisher) *max* `1`; [Datacite identifier type](datatype-properties.md#identifierscheme) *max* `1`; [Datacite identifier](datatype-properties.md#persistentidentifier) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string); [source creator](object-properties.md#sourcecreator) *only* [Actor](classes.md#e39_actor) |
+| Restrictions | [Source url](datatype-properties.md#sourceurl) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string); [Datacite publisher](object-properties.md#sourcepublisher) *max* `1`; [Datacite identifier](datatype-properties.md#persistentidentifier) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string); [Datacite identifier type](datatype-properties.md#identifierscheme) *max* `1`; [Datacite publisher](object-properties.md#sourcepublisher) *only* [Actor](classes.md#e39_actor); [Source url](datatype-properties.md#sourceurl) *max* `1`; [Datacite identifier](datatype-properties.md#persistentidentifier) *max* `1`; [Datacite resource type](datatype-properties.md#resourcetype) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string); [Datacite resource type](datatype-properties.md#resourcetype) *max* `1`; [Source citation](datatype-properties.md#sourcecitation) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Publication timespan](object-properties.md#publicationtimespan) *max* `1`; [source creator](object-properties.md#sourcecreator) *only* [Actor](classes.md#e39_actor); [Datacite identifier type](datatype-properties.md#identifierscheme) *only* [xsd:string](http://www.w3.org/2001/XMLSchema#string); [Publication timespan](object-properties.md#publicationtimespan) *only* [Time-Span](classes.md#e52_time-span) |
 | Subclasses | [Archival Record](classes.md#archivalrecord), [Field Survey Dataset](classes.md#fieldsurveydataset), [Heritage information object](classes.md#informationobject), [Oral History Recording](classes.md#oralhistoryrecording) |
 | Disjoint with | [Tenure](classes.md#tenure) |
 | Used in | in domain of [Datacite identifier](datatype-properties.md#persistentidentifier); in domain of [Datacite identifier type](datatype-properties.md#identifierscheme); in domain of [Datacite publisher](object-properties.md#sourcepublisher); in domain of [Datacite resource type](datatype-properties.md#resourcetype); in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [Publication timespan](object-properties.md#publicationtimespan); in domain of [Source citation](datatype-properties.md#sourcecitation); in domain of [source creator](object-properties.md#sourcecreator); in domain of [Source url](datatype-properties.md#sourceurl); in range of [Documented in source](object-properties.md#mentionedinsource); used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Syncretic Relationship](classes.md#syncreticrelationship) |
 
 ### Date Precision
 
-**IRI:** `https://cair-nepal.org/heritagegraph/DatePrecision` · `hg:DatePrecision`
+**IRI:** `https://w3id.org/heritagegraph/DatePrecision` · `hg:DatePrecision`
 
 Controlled vocabulary for the temporal precision of recorded heritage dates.
 
@@ -391,14 +391,14 @@ In First Order Logic:
 
 ### Deity
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Deity` · `hg:Deity`
+**IRI:** `https://w3id.org/heritagegraph/Deity` · `hg:Deity`
 
 Divine conceptual entity in Hindu, Buddhist, or syncretic traditions. Distinct from physical representations (Murti) and ritual presences.
 
 | | |
 |---|---|
 | Superclasses | [Entity](classes.md#entity) |
-| Restrictions | [Is enshrined through event](object-properties.md#isenshrinedthroughevent) *only* [Enshrinement](classes.md#enshrinement); [Is invoked in ritual](object-properties.md#isinvokedinritual) *only* [Ritual Event](classes.md#ritualevent); [Has religious tradition](object-properties.md#hasreligioustradition) *only* [Religious Tradition](classes.md#religioustradition) |
+| Restrictions | [Is invoked in ritual](object-properties.md#isinvokedinritual) *only* [Ritual Event](classes.md#ritualevent); [Is enshrined through event](object-properties.md#isenshrinedthroughevent) *only* [Enshrinement](classes.md#enshrinement); [Has religious tradition](object-properties.md#hasreligioustradition) *only* [Religious Tradition](classes.md#religioustradition) |
 | Disjoint with | [Calendar System](classes.md#calendarsystem), [Office](classes.md#office), [Proposition](classes.md#proposition), [Religious Tradition](classes.md#religioustradition), [Selection Criterion](classes.md#selectioncriterion), [Structure Type](classes.md#structuretype) |
 | Used in | in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [Has religious tradition](object-properties.md#hasreligioustradition); in domain of [Is enshrined through event](object-properties.md#isenshrinedthroughevent); in domain of [Is invoked in ritual](object-properties.md#isinvokedinritual); in range of [Embodied deity](object-properties.md#embodieddeity); in range of [Enshrined deity](object-properties.md#enshrineddeity); in range of [Invokes deity](object-properties.md#invokesdeity); in range of [Is about deity](object-properties.md#isaboutdeity); in range of [Makes deity present](object-properties.md#makesdeitypresent); in range of [Role deity](object-properties.md#roledeity); used in axioms of [Consecration](classes.md#consecration); used in axioms of [Enshrinement](classes.md#enshrinement); used in axioms of [Kumari Role](classes.md#kumarirole); used in axioms of [Kumari Tenure](classes.md#kumaritenure); used in axioms of [Murti](classes.md#murti); used in axioms of [Ritual Event](classes.md#ritualevent) |
 
@@ -455,7 +455,7 @@ In First Order Logic:
 
 ### Dharmashala
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Dharmashala` · `hg:Dharmashala`
+**IRI:** `https://w3id.org/heritagegraph/Dharmashala` · `hg:Dharmashala`
 
 Pilgrim lodge operated by a Guthi organization.
 
@@ -465,7 +465,7 @@ Pilgrim lodge operated by a Guthi organization.
 
 ### Dhunge Dhara
 
-**IRI:** `https://cair-nepal.org/heritagegraph/DhungeDhara` · `hg:DhungeDhara`
+**IRI:** `https://w3id.org/heritagegraph/DhungeDhara` · `hg:DhungeDhara`
 
 Stone spout (hiti) with carved imagery, used for ritual bathing and daily water supply.
 
@@ -475,44 +475,44 @@ Stone spout (hiti) with carved imagery, used for ritual bathing and daily water 
 
 ### Documentation Activity
 
-**IRI:** `https://cair-nepal.org/heritagegraph/DocumentationActivity` · `hg:DocumentationActivity`
+**IRI:** `https://w3id.org/heritagegraph/DocumentationActivity` · `hg:DocumentationActivity`
 
 Activity that records information about a heritage entity or event and may generate information objects or assertions. It aligns CIDOC CRM documentation practices with prov:Activity.
 
 | | |
 |---|---|
-| Superclasses | [Activity](classes.md#e7_activity), [Activity](classes.md#activity) |
-| Restrictions | [Used method](datatype-properties.md#usedmethod) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Used equipment](datatype-properties.md#usedequipment) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [records](object-properties.md#documents) *only* [Assertion Subject](classes.md#assertionsubject) |
+| Superclasses | [Activity](classes.md#activity), [Activity](classes.md#e7_activity) |
+| Restrictions | [Used method](datatype-properties.md#usedmethod) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [records](object-properties.md#documents) *only* [Assertion Subject](classes.md#assertionsubject); [Used equipment](datatype-properties.md#usedequipment) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [has time-span](object-properties.md#p4_has_time-span) *max* `1` |
 | Subclasses | [Field Survey Activity](classes.md#fieldsurveyactivity), [Oral History Interview](classes.md#oralhistoryinterview), [Verification](classes.md#verification) |
 | Used in | in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [records](object-properties.md#documents); in domain of [Used equipment](datatype-properties.md#usedequipment); in domain of [Used method](datatype-properties.md#usedmethod); in range of [Was documented by](object-properties.md#documentedby); used in axioms of [Heritage information object](classes.md#informationobject); used in axioms of [Kumari Enthronement Event](classes.md#kumarienthronementevent); used in axioms of [Kumari Retirement Event](classes.md#kumariretirementevent); used in axioms of [Kumari Selection Event](classes.md#kumariselectionevent); used in axioms of [Kumari Tenure](classes.md#kumaritenure); used in axioms of [Ritual Assessment](classes.md#ritualassessment); used in axioms of [Ritual Event](classes.md#ritualevent); used in axioms of [Syncretic Relationship](classes.md#syncreticrelationship) |
 
 ### Endowment
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Endowment` · `hg:Endowment`
+**IRI:** `https://w3id.org/heritagegraph/Endowment` · `hg:Endowment`
 
 Land, income or other property permanently dedicated to sustain a structure, a ritual or festival, or a sacred office, and held by a Guthi. The endowment, not the membership, is what makes a Guthi a trust.
 
 | | |
 |---|---|
 | Superclasses | [Entity](classes.md#entity), [Legal Object](classes.md#e72_legal_object) |
-| Restrictions | [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Endowed land](object-properties.md#endowedland) *only* [Place](classes.md#e53_place); [sustains](object-properties.md#sustains) *min* `1`; [sustains](object-properties.md#sustains) *only* (([Architectural Structure](classes.md#architecturalstructure) *or* [Ritual Event](classes.md#ritualevent) *or* [Office](classes.md#office)) *and* [Assertion Subject](classes.md#assertionsubject)); [right held by](object-properties.md#p105_right_held_by) *min* `1` |
+| Restrictions | [sustains](object-properties.md#sustains) *only* (([Architectural Structure](classes.md#architecturalstructure) *or* [Ritual Event](classes.md#ritualevent) *or* [Office](classes.md#office)) *and* [Assertion Subject](classes.md#assertionsubject)); [Endowed land](object-properties.md#endowedland) *only* [Place](classes.md#e53_place); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [right held by](object-properties.md#p105_right_held_by) *min* `1`; [sustains](object-properties.md#sustains) *min* `1` |
 | Used in | in domain of [Endowed land](object-properties.md#endowedland); in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [sustains](object-properties.md#sustains); in range of [Concerns endowment](object-properties.md#concernsendowment); used in axioms of [Endowment Event](classes.md#endowmentevent) |
 
 ### Endowment Event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/EndowmentEvent` · `hg:EndowmentEvent`
+**IRI:** `https://w3id.org/heritagegraph/EndowmentEvent` · `hg:EndowmentEvent`
 
 Event that founds, augments, nationalises or alienates a Guthi endowment, with its donor or recipient and its date.
 
 | | |
 |---|---|
 | Superclasses | [Acquisition](classes.md#e8_acquisition), [Activity](classes.md#activity) |
-| Restrictions | [Endowment recipient](object-properties.md#endowmentrecipient) *only* [Actor](classes.md#e39_actor); [has time-span](object-properties.md#p4_has_time-span) *min* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Concerns endowment](object-properties.md#concernsendowment) *min* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Endowment recipient](object-properties.md#endowmentrecipient) *max* `1`; [has endowment event type](object-properties.md#endowmenteventtype) *min* `1`; [Concerns endowment](object-properties.md#concernsendowment) *only* [Endowment](classes.md#endowment); [Endowment donor](object-properties.md#endowmentdonor) *only* [Actor](classes.md#e39_actor); [has endowment event type](object-properties.md#endowmenteventtype) *only* [Endowment Event Type](classes.md#endowmenteventtype-2); [Concerns endowment](object-properties.md#concernsendowment) *max* `1`; [has endowment event type](object-properties.md#endowmenteventtype) *max* `1` |
+| Restrictions | [Concerns endowment](object-properties.md#concernsendowment) *min* `1`; [has endowment event type](object-properties.md#endowmenteventtype) *min* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [has endowment event type](object-properties.md#endowmenteventtype) *only* [Endowment Event Type](classes.md#endowmenteventtype); [Endowment donor](object-properties.md#endowmentdonor) *only* [Actor](classes.md#e39_actor); [has time-span](object-properties.md#p4_has_time-span) *min* `1`; [Concerns endowment](object-properties.md#concernsendowment) *max* `1`; [Endowment recipient](object-properties.md#endowmentrecipient) *max* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [has endowment event type](object-properties.md#endowmenteventtype) *max* `1`; [Endowment recipient](object-properties.md#endowmentrecipient) *only* [Actor](classes.md#e39_actor); [Concerns endowment](object-properties.md#concernsendowment) *only* [Endowment](classes.md#endowment) |
 | Used in | in domain of [Concerns endowment](object-properties.md#concernsendowment); in domain of [Endowment donor](object-properties.md#endowmentdonor); in domain of [Endowment recipient](object-properties.md#endowmentrecipient); in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [has endowment event type](object-properties.md#endowmenteventtype) |
 
 ### Endowment Event Type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/EndowmentEventType` · `hg:EndowmentEventType`
+**IRI:** `https://w3id.org/heritagegraph/EndowmentEventType` · `hg:EndowmentEventType`
 
 Controlled vocabulary for events in the life of a Guthi endowment.
 
@@ -524,14 +524,14 @@ Controlled vocabulary for events in the life of a Guthi endowment.
 
 ### Enshrinement
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Enshrinement` · `hg:Enshrinement`
+**IRI:** `https://w3id.org/heritagegraph/Enshrinement` · `hg:Enshrinement`
 
 Event of installing a deity's murti or symbol within a temple sanctum.
 
 | | |
 |---|---|
 | Superclasses | [Activity](classes.md#activity), [Activity](classes.md#e7_activity), [Ritual Event](classes.md#ritualevent) |
-| Restrictions | [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Enshrined in structure](object-properties.md#enshrinedinstructure) *max* `1`; [Enshrined deity](object-properties.md#enshrineddeity) *only* [Deity](classes.md#deity); [Enshrined deity](object-properties.md#enshrineddeity) *max* `1`; [Enshrined in structure](object-properties.md#enshrinedinstructure) *only* [Temple](classes.md#temple) |
+| Restrictions | [Enshrined deity](object-properties.md#enshrineddeity) *max* `1`; [Enshrined deity](object-properties.md#enshrineddeity) *only* [Deity](classes.md#deity); [Enshrined in structure](object-properties.md#enshrinedinstructure) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Enshrined in structure](object-properties.md#enshrinedinstructure) *only* [Temple](classes.md#temple) |
 | Used in | in domain of [Enshrined deity](object-properties.md#enshrineddeity); in domain of [Enshrined in structure](object-properties.md#enshrinedinstructure); in range of [Enshrines deity through event](object-properties.md#enshrinesdeitythroughevent); in range of [Is enshrined through event](object-properties.md#isenshrinedthroughevent); used in axioms of [Deity](classes.md#deity); used in axioms of [Temple](classes.md#temple) |
 
 ### Entity
@@ -574,7 +574,7 @@ In First Order Logic:
 
 ### Existence Status
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ExistenceStatus` · `hg:ExistenceStatus`
+**IRI:** `https://w3id.org/heritagegraph/ExistenceStatus` · `hg:ExistenceStatus`
 
 Controlled vocabulary for whether a heritage structure still exists physically.
 
@@ -586,7 +586,7 @@ Controlled vocabulary for whether a heritage structure still exists physically.
 
 ### Fearlessness Assessment
 
-**IRI:** `https://cair-nepal.org/heritagegraph/FearlessnessAssessment` · `hg:FearlessnessAssessment`
+**IRI:** `https://w3id.org/heritagegraph/FearlessnessAssessment` · `hg:FearlessnessAssessment`
 
 The 'fearlessness test' popularly described (animal heads, masked dancers in darkness). Its historical and contemporary practice is DISPUTED -- some former Kumaris contest how it is described. Represented as an assessment whose accounts are source-attributed via hg:hasAssertion, NOT as a mandatory criterion.
 
@@ -596,7 +596,7 @@ The 'fearlessness test' popularly described (animal heads, masked dancers in dar
 
 ### Festival
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Festival` · `hg:Festival`
+**IRI:** `https://w3id.org/heritagegraph/Festival` · `hg:Festival`
 
 Large-scale community ritual event (Jatra) involving processions, music, and collective participation.
 
@@ -607,7 +607,7 @@ Large-scale community ritual event (Jatra) involving processions, music, and col
 
 ### Field Survey Activity
 
-**IRI:** `https://cair-nepal.org/heritagegraph/FieldSurveyActivity` · `hg:FieldSurveyActivity`
+**IRI:** `https://w3id.org/heritagegraph/FieldSurveyActivity` · `hg:FieldSurveyActivity`
 
 The activity of measuring, photographing, or assessing a site in person.
 
@@ -617,7 +617,7 @@ The activity of measuring, photographing, or assessing a site in person.
 
 ### Field Survey Dataset
 
-**IRI:** `https://cair-nepal.org/heritagegraph/FieldSurveyDataset` · `hg:FieldSurveyDataset`
+**IRI:** `https://w3id.org/heritagegraph/FieldSurveyDataset` · `hg:FieldSurveyDataset`
 
 The structured data or report resulting from a field survey.
 
@@ -659,19 +659,19 @@ In First Order Logic:
 
 ### Guthi
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Guthi` · `hg:Guthi`
+**IRI:** `https://w3id.org/heritagegraph/Guthi` · `hg:Guthi`
 
 Endowed trust organization unique to Nepal, managing temples, rituals, and land through hereditary or voluntary membership.
 
 | | |
 |---|---|
 | Superclasses | [Group](classes.md#e74_group) |
-| Restrictions | [has guthi type](object-properties.md#guthitype) *only* [Guthi Type](classes.md#guthitype-2); [has guthi type](object-properties.md#guthitype) *max* `1`; [Performs ritual](object-properties.md#performsritual) *only* [Ritual Event](classes.md#ritualevent) |
+| Restrictions | [has guthi type](object-properties.md#guthitype) *only* [Guthi Type](classes.md#guthitype-2); [Performs ritual](object-properties.md#performsritual) *only* [Ritual Event](classes.md#ritualevent); [has guthi type](object-properties.md#guthitype) *max* `1` |
 | Used in | in domain of [has guthi type](object-properties.md#guthitype); in domain of [Performs ritual](object-properties.md#performsritual); in range of [Managed by guthi](object-properties.md#managedbyguthi); in range of [Performed by group](object-properties.md#performedbygroup); in range of [Transferred to guthi](object-properties.md#transferredtoguthi); used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Kumari Retirement Event](classes.md#kumariretirementevent); used in axioms of [Kumari Selection Event](classes.md#kumariselectionevent); used in axioms of [Ritual Event](classes.md#ritualevent) |
 
 ### Guthi Type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/GuthiType` · `hg:GuthiType`
+**IRI:** `https://w3id.org/heritagegraph/GuthiType` · `hg:GuthiType`
 
 Controlled vocabulary of Guthi functional types (CRM E55_Type).
 
@@ -683,19 +683,19 @@ Controlled vocabulary of Guthi functional types (CRM E55_Type).
 
 ### Hereditary Role Tenure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/HereditaryRoleTenure` · `hg:HereditaryRoleTenure`
+**IRI:** `https://w3id.org/heritagegraph/HereditaryRoleTenure` · `hg:HereditaryRoleTenure`
 
 Time-bounded holding of a hereditary ritual duty by a person or caste group, under the mandate of a Guthi, with the rule by which the duty passes on. The same period pattern as KumariTenure, applied to hereditary offices (priests, chariot builders, musicians).
 
 | | |
 |---|---|
 | Superclasses | [Tenure](classes.md#tenure) |
-| Restrictions | [succeeds](object-properties.md#succeeds) *only* [Hereditary Role Tenure](classes.md#hereditaryroletenure); [Role duty](datatype-properties.md#roleduty) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [succeeds](object-properties.md#succeeds) *max* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Tenure closed by](object-properties.md#tenureclosedby) *only* [Tenure Event](classes.md#tenureevent); [Mandated by](object-properties.md#mandatedby) *max* `1`; [Role duty](datatype-properties.md#roleduty) *min* `1`; [Duty for](object-properties.md#dutyfor) *only* [Ritual Event](classes.md#ritualevent); [Succession rule](datatype-properties.md#successionrule) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Role holder](object-properties.md#roleholder) *min* `1`; [Tenure opened by](object-properties.md#tenureopenedby) *only* [Tenure Event](classes.md#tenureevent); [Role holder](object-properties.md#roleholder) *max* `1`; [Tenure office](object-properties.md#tenureoffice) *only* [Ritual Office](classes.md#ritualoffice); [Mandated by](object-properties.md#mandatedby) *only* [Group](classes.md#e74_group); [Role holder](object-properties.md#roleholder) *only* (([Person](classes.md#e21_person) *or* [Caste Group](classes.md#castegroup)) *and* [Actor](classes.md#e39_actor)); [Tenure office](object-properties.md#tenureoffice) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1` |
+| Restrictions | [Succession rule](datatype-properties.md#successionrule) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Role holder](object-properties.md#roleholder) *max* `1`; [Role holder](object-properties.md#roleholder) *min* `1`; [Tenure closed by](object-properties.md#tenureclosedby) *only* [Tenure Event](classes.md#tenureevent); [Role duty](datatype-properties.md#roleduty) *min* `1`; [succeeds](object-properties.md#succeeds) *max* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [succeeds](object-properties.md#succeeds) *only* [Hereditary Role Tenure](classes.md#hereditaryroletenure); [Role holder](object-properties.md#roleholder) *only* (([Person](classes.md#e21_person) *or* [Caste Group](classes.md#castegroup)) *and* [Actor](classes.md#e39_actor)); [Mandated by](object-properties.md#mandatedby) *only* [Group](classes.md#e74_group); [Role duty](datatype-properties.md#roleduty) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Duty for](object-properties.md#dutyfor) *only* [Ritual Event](classes.md#ritualevent); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Tenure opened by](object-properties.md#tenureopenedby) *only* [Tenure Event](classes.md#tenureevent); [Tenure office](object-properties.md#tenureoffice) *only* [Ritual Office](classes.md#ritualoffice); [Tenure office](object-properties.md#tenureoffice) *max* `1`; [Mandated by](object-properties.md#mandatedby) *max* `1` |
 | Used in | in domain of [Duty for](object-properties.md#dutyfor); in domain of [Mandated by](object-properties.md#mandatedby); in domain of [Role duty](datatype-properties.md#roleduty); in domain of [Role holder](object-properties.md#roleholder); in domain of [succeeds](object-properties.md#succeeds); in domain of [Succession rule](datatype-properties.md#successionrule); in range of [succeeds](object-properties.md#succeeds) |
 
 ### Heritage information object
 
-**IRI:** `https://cair-nepal.org/heritagegraph/InformationObject` · `hg:InformationObject`
+**IRI:** `https://w3id.org/heritagegraph/InformationObject` · `hg:InformationObject`
 
 A recorded piece of information about heritage.
 
@@ -706,19 +706,19 @@ A recorded piece of information about heritage.
 
 ### Historical Event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/HistoricalEvent` · `hg:HistoricalEvent`
+**IRI:** `https://w3id.org/heritagegraph/HistoricalEvent` · `hg:HistoricalEvent`
 
 Major event affecting heritage structures or ritual life (earthquake, epidemic, political transition, fire, flood).
 
 | | |
 |---|---|
 | Superclasses | [Activity](classes.md#activity), [Event](classes.md#e5_event) |
-| Restrictions | [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Architectural structures](object-properties.md#architecturalstructures) *only* [Architectural Structure](classes.md#architecturalstructure) |
+| Restrictions | [Architectural structures](object-properties.md#architecturalstructures) *only* [Architectural Structure](classes.md#architecturalstructure); [has time-span](object-properties.md#p4_has_time-span) *max* `1` |
 | Used in | in domain of [Architectural structures](object-properties.md#architecturalstructures); in domain of [has access protocol](object-properties.md#accessprotocol) |
 
 ### Horoscope Compatibility Criterion
 
-**IRI:** `https://cair-nepal.org/heritagegraph/HoroscopeCompatibilityCriterion` · `hg:HoroscopeCompatibilityCriterion`
+**IRI:** `https://w3id.org/heritagegraph/HoroscopeCompatibilityCriterion` · `hg:HoroscopeCompatibilityCriterion`
 
 Candidate's horoscope must be compatible with the city and ruling authority.
 
@@ -750,14 +750,14 @@ In First Order Logic:
 
 ### Iconographic Object
 
-**IRI:** `https://cair-nepal.org/heritagegraph/IconographicObject` · `hg:IconographicObject`
+**IRI:** `https://w3id.org/heritagegraph/IconographicObject` · `hg:IconographicObject`
 
 Sacred visual art objects that depict or embody deities through iconographic conventions.
 
 | | |
 |---|---|
 | Superclasses | [Human-Made Object](classes.md#e22_human-made_object) |
-| Restrictions | [Used by](object-properties.md#usedby) *only* [Actor](classes.md#e39_actor); [Participates in ritual](object-properties.md#participatesinritual) *only* [Ritual Event](classes.md#ritualevent); [was produced by](object-properties.md#p108i_was_produced_by) *max* `1` |
+| Restrictions | [Participates in ritual](object-properties.md#participatesinritual) *only* [Ritual Event](classes.md#ritualevent); [Used by](object-properties.md#usedby) *only* [Actor](classes.md#e39_actor); [was produced by](object-properties.md#p108i_was_produced_by) *max* `1` |
 | Subclasses | [Murti](classes.md#murti), [Paubha](classes.md#paubha) |
 | Used in | in domain of [Used by](object-properties.md#usedby); used in axioms of [Physical Heritage Thing](classes.md#physicalheritagething) |
 
@@ -787,19 +787,19 @@ In First Order Logic:
 
 ### Kumari Enthronement Event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/KumariEnthronementEvent` · `hg:KumariEnthronementEvent`
+**IRI:** `https://w3id.org/heritagegraph/KumariEnthronementEvent` · `hg:KumariEnthronementEvent`
 
 Ritual installing a selected girl into the Kumari role and residence, activating the tenure (distinct from selection, which chooses her, and retirement, which ends it).
 
 | | |
 |---|---|
 | Superclasses | [Kumari Lifecycle Event](classes.md#kumarilifecycleevent) |
-| Restrictions | [Confers role](object-properties.md#confersrole) *max* `1`; [Enthroned person](object-properties.md#enthronedperson) *min* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Bounds tenure](object-properties.md#boundstenure) *max* `1`; [Enthroned person](object-properties.md#enthronedperson) *only* [Person](classes.md#e21_person); [Bounds tenure](object-properties.md#boundstenure) *only* [Kumari Tenure](classes.md#kumaritenure); [Enthroned person](object-properties.md#enthronedperson) *max* `1`; [Bounds tenure](object-properties.md#boundstenure) *min* `1`; [Confers role](object-properties.md#confersrole) *min* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Confers role](object-properties.md#confersrole) *only* [Kumari Role](classes.md#kumarirole) |
+| Restrictions | [Confers role](object-properties.md#confersrole) *only* [Kumari Role](classes.md#kumarirole); [Confers role](object-properties.md#confersrole) *max* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Confers role](object-properties.md#confersrole) *min* `1`; [Enthroned person](object-properties.md#enthronedperson) *max* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Bounds tenure](object-properties.md#boundstenure) *only* [Kumari Tenure](classes.md#kumaritenure); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Bounds tenure](object-properties.md#boundstenure) *min* `1`; [Enthroned person](object-properties.md#enthronedperson) *only* [Person](classes.md#e21_person); [Bounds tenure](object-properties.md#boundstenure) *max* `1`; [Enthroned person](object-properties.md#enthronedperson) *min* `1` |
 | Used in | in domain of [Confers role](object-properties.md#confersrole); in domain of [Enthroned person](object-properties.md#enthronedperson); in range of [Enthroned through](object-properties.md#enthronedthrough); used in axioms of [Kumari Tenure](classes.md#kumaritenure) |
 
 ### Kumari House
 
-**IRI:** `https://cair-nepal.org/heritagegraph/KumariHouse` · `hg:KumariHouse`
+**IRI:** `https://w3id.org/heritagegraph/KumariHouse` · `hg:KumariHouse`
 
 God-house residence of a Kumari during tenure (e.g., Kumari Ghar, Kathmandu). Specialised ReligiousStructure.
 
@@ -809,32 +809,32 @@ God-house residence of a Kumari during tenure (e.g., Kumari Ghar, Kathmandu). Sp
 
 ### Kumari Lifecycle Event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/KumariLifecycleEvent` · `hg:KumariLifecycleEvent`
+**IRI:** `https://w3id.org/heritagegraph/KumariLifecycleEvent` · `hg:KumariLifecycleEvent`
 
 Abstract event that bounds a KumariTenure (selection, enthronement, or retirement). Each concrete subclass requires exactly one tenure edge via slot_usage: hg:initiatedTenure (selection), hg:endedTenureOf (retirement), or hg:boundsTenure itself (enthronement).
 
 | | |
 |---|---|
 | Superclasses | [Ritual Event](classes.md#ritualevent) |
-| Restrictions | [Bounds tenure](object-properties.md#boundstenure) *max* `1`; [Bounds tenure](object-properties.md#boundstenure) *only* [Kumari Tenure](classes.md#kumaritenure) |
+| Restrictions | [Bounds tenure](object-properties.md#boundstenure) *only* [Kumari Tenure](classes.md#kumaritenure); [Bounds tenure](object-properties.md#boundstenure) *max* `1` |
 | Subclasses | [Kumari Enthronement Event](classes.md#kumarienthronementevent), [Kumari Retirement Event](classes.md#kumariretirementevent), [Kumari Selection Event](classes.md#kumariselectionevent) |
 | Used in | in domain of [Bounds tenure](object-properties.md#boundstenure) |
 
 ### Kumari Retirement Event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/KumariRetirementEvent` · `hg:KumariRetirementEvent`
+**IRI:** `https://w3id.org/heritagegraph/KumariRetirementEvent` · `hg:KumariRetirementEvent`
 
 Ritual or administrative event that formally ends a Living Goddess tenure according to tradition, returning the person to secular life. Record the event and its date, not the reason: the traditional grounds concern the bodily state of a child, and HeritageGraph does not record health or bodily data about persons.
 
 | | |
 |---|---|
 | Superclasses | [Kumari Lifecycle Event](classes.md#kumarilifecycleevent) |
-| Restrictions | [Ended tenure of](object-properties.md#endedtenureof) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Performed by group](object-properties.md#performedbygroup) *only* (([Guthi](classes.md#guthi) *or* [Caste Group](classes.md#castegroup)) *and* [Actor](classes.md#e39_actor)); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Ended tenure of](object-properties.md#endedtenureof) *min* `1`; [Ended tenure of](object-properties.md#endedtenureof) *only* [Kumari Tenure](classes.md#kumaritenure); [has time-span](object-properties.md#p4_has_time-span) *min* `1` |
+| Restrictions | [Performed by group](object-properties.md#performedbygroup) *only* (([Guthi](classes.md#guthi) *or* [Caste Group](classes.md#castegroup)) *and* [Actor](classes.md#e39_actor)); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Ended tenure of](object-properties.md#endedtenureof) *min* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [has time-span](object-properties.md#p4_has_time-span) *min* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Ended tenure of](object-properties.md#endedtenureof) *only* [Kumari Tenure](classes.md#kumaritenure); [Ended tenure of](object-properties.md#endedtenureof) *max* `1` |
 | Used in | in domain of [Ended tenure of](object-properties.md#endedtenureof); in range of [Retired through](object-properties.md#retiredthrough); used in axioms of [Kumari Tenure](classes.md#kumaritenure) |
 
 ### Kumari Role
 
-**IRI:** `https://cair-nepal.org/heritagegraph/KumariRole` · `hg:KumariRole`
+**IRI:** `https://w3id.org/heritagegraph/KumariRole` · `hg:KumariRole`
 
 The role/office of Kumari (living-goddess embodiment) that a person assumes for the duration of a KumariTenure. The role is the type; the tenure is the time-bounded holding of it; the person is the holder.
 
@@ -846,26 +846,26 @@ The role/office of Kumari (living-goddess embodiment) that a person assumes for 
 
 ### Kumari Selection Event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/KumariSelectionEvent` · `hg:KumariSelectionEvent`
+**IRI:** `https://w3id.org/heritagegraph/KumariSelectionEvent` · `hg:KumariSelectionEvent`
 
 Tantric ritual process of selecting a new Living Goddess from eligible candidates. Involves examination of 32 auspicious physical marks (lakshana) and horoscope matching with the city and ruling authority, carried out, in published accounts, by the priests of Taleju and the Buddhist Vajracharya priests with an astrologer. Accounts of a fearlessness test are disputed and are recorded as such with FearlessnessAssessment, not stated here.
 
 | | |
 |---|---|
 | Superclasses | [Kumari Lifecycle Event](classes.md#kumarilifecycleevent) |
-| Restrictions | [Initiated tenure](object-properties.md#initiatedtenure) *max* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Confers role](object-properties.md#confersrole) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Performed by group](object-properties.md#performedbygroup) *only* (([Guthi](classes.md#guthi) *or* [Caste Group](classes.md#castegroup)) *and* [Actor](classes.md#e39_actor)); [Selected person](object-properties.md#selectedperson) *only* [Person](classes.md#e21_person); [Is critical for festival](datatype-properties.md#iscriticalforfestival) *only* [xsd:boolean](http://www.w3.org/2001/XMLSchema#boolean); [Has criterion](object-properties.md#hascriterion) *only* [Selection Criterion](classes.md#selectioncriterion); [Initiated tenure](object-properties.md#initiatedtenure) *min* `1`; [Initiated tenure](object-properties.md#initiatedtenure) *only* [Kumari Tenure](classes.md#kumaritenure); [Selected person](object-properties.md#selectedperson) *max* `1`; [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Is critical for festival](datatype-properties.md#iscriticalforfestival) *max* `1`; [Confers role](object-properties.md#confersrole) *only* [Kumari Role](classes.md#kumarirole); [Selected person](object-properties.md#selectedperson) *min* `1` |
+| Restrictions | [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Initiated tenure](object-properties.md#initiatedtenure) *max* `1`; [Initiated tenure](object-properties.md#initiatedtenure) *min* `1`; [Selected person](object-properties.md#selectedperson) *max* `1`; [Selected person](object-properties.md#selectedperson) *min* `1`; [Selected person](object-properties.md#selectedperson) *only* [Person](classes.md#e21_person); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Has criterion](object-properties.md#hascriterion) *only* [Selection Criterion](classes.md#selectioncriterion); [Confers role](object-properties.md#confersrole) *only* [Kumari Role](classes.md#kumarirole); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Is critical for festival](datatype-properties.md#iscriticalforfestival) *only* [xsd:boolean](http://www.w3.org/2001/XMLSchema#boolean); [Is critical for festival](datatype-properties.md#iscriticalforfestival) *max* `1`; [Confers role](object-properties.md#confersrole) *max* `1`; [Performed by group](object-properties.md#performedbygroup) *only* (([Guthi](classes.md#guthi) *or* [Caste Group](classes.md#castegroup)) *and* [Actor](classes.md#e39_actor)); [Initiated tenure](object-properties.md#initiatedtenure) *only* [Kumari Tenure](classes.md#kumaritenure) |
 | Used in | in domain of [Confers role](object-properties.md#confersrole); in domain of [Has criterion](object-properties.md#hascriterion); in domain of [Initiated tenure](object-properties.md#initiatedtenure); in domain of [Is critical for festival](datatype-properties.md#iscriticalforfestival); in domain of [Selected person](object-properties.md#selectedperson); in range of [Part of selection](object-properties.md#partofselection); in range of [Selected through](object-properties.md#selectedthrough); used in axioms of [Kumari Tenure](classes.md#kumaritenure); used in axioms of [Ritual Assessment](classes.md#ritualassessment) |
 
 ### Kumari Tenure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/KumariTenure` · `hg:KumariTenure`
+**IRI:** `https://w3id.org/heritagegraph/KumariTenure` · `hg:KumariTenure`
 
 Time-bounded role where a person embodies a deity as Living Goddess (Kumari), residing at a specific god-house and supported by religious institutions. This class captures the unique Nepali tradition of living deity embodiment in young girls selected from Buddhist Shakya/Vajracharya families.
 
 | | |
 |---|---|
 | Superclasses | [Tenure](classes.md#tenure) |
-| Restrictions | [Residence structure](object-properties.md#residencestructure) *min* `1`; [Embodied deity](object-properties.md#embodieddeity) *only* [Deity](classes.md#deity); [Selected through](object-properties.md#selectedthrough) *max* `1`; [Assumes role](object-properties.md#assumesrole) *only* [Kumari Role](classes.md#kumarirole); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Tenure holder](object-properties.md#tenureholder) *only* [Person](classes.md#e21_person); [Selected through](object-properties.md#selectedthrough) *only* [Kumari Selection Event](classes.md#kumariselectionevent); [Embodied deity](object-properties.md#embodieddeity) *min* `1`; [Enthroned through](object-properties.md#enthronedthrough) *max* `1`; [Had participant](object-properties.md#hadparticipant) *only* [Actor](classes.md#e39_actor); [Supported by institution](object-properties.md#supportedbyinstitution) *only* [Group](classes.md#e74_group); [Embodied deity](object-properties.md#embodieddeity) *max* `1`; [Tenure holder](object-properties.md#tenureholder) *min* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Residence structure](object-properties.md#residencestructure) *max* `1`; [Residence structure](object-properties.md#residencestructure) *only* [Architectural Structure](classes.md#architecturalstructure); [Retired through](object-properties.md#retiredthrough) *max* `1`; [Tenure holder](object-properties.md#tenureholder) *max* `1`; [Enthroned through](object-properties.md#enthronedthrough) *only* [Kumari Enthronement Event](classes.md#kumarienthronementevent); [Retired through](object-properties.md#retiredthrough) *only* [Kumari Retirement Event](classes.md#kumariretirementevent); [has time-span](object-properties.md#p4_has_time-span) *min* `1`; [Assumes role](object-properties.md#assumesrole) *max* `1` |
+| Restrictions | [Tenure holder](object-properties.md#tenureholder) *max* `1`; [Embodied deity](object-properties.md#embodieddeity) *only* [Deity](classes.md#deity); [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [has time-span](object-properties.md#p4_has_time-span) *min* `1`; [Tenure holder](object-properties.md#tenureholder) *only* [Person](classes.md#e21_person); [Supported by institution](object-properties.md#supportedbyinstitution) *only* [Group](classes.md#e74_group); [Selected through](object-properties.md#selectedthrough) *only* [Kumari Selection Event](classes.md#kumariselectionevent); [Residence structure](object-properties.md#residencestructure) *max* `1`; [Retired through](object-properties.md#retiredthrough) *only* [Kumari Retirement Event](classes.md#kumariretirementevent); [Embodied deity](object-properties.md#embodieddeity) *min* `1`; [Had participant](object-properties.md#hadparticipant) *only* [Actor](classes.md#e39_actor); [Enthroned through](object-properties.md#enthronedthrough) *max* `1`; [Enthroned through](object-properties.md#enthronedthrough) *only* [Kumari Enthronement Event](classes.md#kumarienthronementevent); [Residence structure](object-properties.md#residencestructure) *only* [Architectural Structure](classes.md#architecturalstructure); [Selected through](object-properties.md#selectedthrough) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Tenure holder](object-properties.md#tenureholder) *min* `1`; [Retired through](object-properties.md#retiredthrough) *max* `1`; [Assumes role](object-properties.md#assumesrole) *only* [Kumari Role](classes.md#kumarirole); [Assumes role](object-properties.md#assumesrole) *max* `1`; [Embodied deity](object-properties.md#embodieddeity) *max* `1`; [Residence structure](object-properties.md#residencestructure) *min* `1` |
 | Used in | in domain of [Assumes role](object-properties.md#assumesrole); in domain of [Embodied deity](object-properties.md#embodieddeity); in domain of [Enthroned through](object-properties.md#enthronedthrough); in domain of [Had participant](object-properties.md#hadparticipant); in domain of [Residence structure](object-properties.md#residencestructure); in domain of [Retired through](object-properties.md#retiredthrough); in domain of [Selected through](object-properties.md#selectedthrough); in domain of [Supported by institution](object-properties.md#supportedbyinstitution); in range of [Bounds tenure](object-properties.md#boundstenure); in range of [Ended tenure of](object-properties.md#endedtenureof); in range of [Initiated tenure](object-properties.md#initiatedtenure); used in axioms of [Kumari Enthronement Event](classes.md#kumarienthronementevent); used in axioms of [Kumari Lifecycle Event](classes.md#kumarilifecycleevent); used in axioms of [Kumari Retirement Event](classes.md#kumariretirementevent); used in axioms of [Kumari Selection Event](classes.md#kumariselectionevent) |
 
 ### Legal Object
@@ -889,7 +889,7 @@ In First Order Logic:
 
 ### Lineage Criterion
 
-**IRI:** `https://cair-nepal.org/heritagegraph/LineageCriterion` · `hg:LineageCriterion`
+**IRI:** `https://w3id.org/heritagegraph/LineageCriterion` · `hg:LineageCriterion`
 
 Candidate must belong to an eligible lineage (Shakya / Vajracharya Newar Buddhist family).
 
@@ -899,7 +899,7 @@ Candidate must belong to an eligible lineage (Shakya / Vajracharya Newar Buddhis
 
 ### Masked Dance
 
-**IRI:** `https://cair-nepal.org/heritagegraph/MaskedDance` · `hg:MaskedDance`
+**IRI:** `https://w3id.org/heritagegraph/MaskedDance` · `hg:MaskedDance`
 
 Performance in which masked dancers embody deities (e.g. Kartik Naach); usually part of a festival (crm:P9 forms part of), not itself a festival.
 
@@ -933,31 +933,31 @@ In First Order Logic:
 
 ### Murti
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Murti` · `hg:Murti`
+**IRI:** `https://w3id.org/heritagegraph/Murti` · `hg:Murti`
 
 Consecrated image or seat of a deity, figural or aniconic (e.g. a stone, a linga, a pitha), ritually activated to serve as divine presence (not merely depiction).
 
 | | |
 |---|---|
 | Superclasses | [Iconographic Object](classes.md#iconographicobject) |
-| Restrictions | [Is about deity](object-properties.md#isaboutdeity) *max* `1`; [Consecrated by event](object-properties.md#consecratedbyevent) *max* `1`; [Is about deity](object-properties.md#isaboutdeity) *only* [Deity](classes.md#deity); [Consecrated by event](object-properties.md#consecratedbyevent) *only* [Consecration](classes.md#consecration) |
+| Restrictions | [Consecrated by event](object-properties.md#consecratedbyevent) *max* `1`; [Is about deity](object-properties.md#isaboutdeity) *max* `1`; [Is about deity](object-properties.md#isaboutdeity) *only* [Deity](classes.md#deity); [Consecrated by event](object-properties.md#consecratedbyevent) *only* [Consecration](classes.md#consecration) |
 | Used in | in domain of [Consecrated by event](object-properties.md#consecratedbyevent); in domain of [Is about deity](object-properties.md#isaboutdeity) |
 
 ### obsolete Container ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Container` · `hg:Container`
+**IRI:** `https://w3id.org/heritagegraph/Container` · `hg:Container`
 
 Root container for cultural heritage data instances. PLACEMENT RULE: put each instance in the most specific collection available (e.g. a Festival in festivals, not ritual_events; a Person in persons, not actors); broader collections exist for instances of the general classes only.
 
 ### obsolete Metadata ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Metadata` · `hg:Metadata`
+**IRI:** `https://w3id.org/heritagegraph/Metadata` · `hg:Metadata`
 
 Dataset metadata information.
 
 ### Office
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Office` · `hg:Office`
+**IRI:** `https://w3id.org/heritagegraph/Office` · `hg:Office`
 
 An office, role or duty that persons or groups hold for a period (a CIDOC-CRM E55 Type): the office is the type, a Tenure is the dated holding of it, the holder is the actor.
 
@@ -970,7 +970,7 @@ An office, role or duty that persons or groups hold for a period (a CIDOC-CRM E5
 
 ### Oral History Interview
 
-**IRI:** `https://cair-nepal.org/heritagegraph/OralHistoryInterview` · `hg:OralHistoryInterview`
+**IRI:** `https://w3id.org/heritagegraph/OralHistoryInterview` · `hg:OralHistoryInterview`
 
 The interaction event between a researcher and a knowledge holder.
 
@@ -980,7 +980,7 @@ The interaction event between a researcher and a knowledge holder.
 
 ### Oral History Recording
 
-**IRI:** `https://cair-nepal.org/heritagegraph/OralHistoryRecording` · `hg:OralHistoryRecording`
+**IRI:** `https://w3id.org/heritagegraph/OralHistoryRecording` · `hg:OralHistoryRecording`
 
 The recording or transcript of an oral history interview.
 
@@ -990,7 +990,7 @@ The recording or transcript of an oral history interview.
 
 ### Pati
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Pati` · `hg:Pati`
+**IRI:** `https://w3id.org/heritagegraph/Pati` · `hg:Pati`
 
 Open-air pavilion for resting travelers.
 
@@ -1000,7 +1000,7 @@ Open-air pavilion for resting travelers.
 
 ### Paubha
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Paubha` · `hg:Paubha`
+**IRI:** `https://w3id.org/heritagegraph/Paubha` · `hg:Paubha`
 
 Traditional Newar religious scroll painting, Hindu or Buddhist, with mandala and deity iconography; related to, but not the same as, the Tibetan thangka.
 
@@ -1067,7 +1067,7 @@ In First Order Logic:
 
 ### Physical Heritage Thing
 
-**IRI:** `https://cair-nepal.org/heritagegraph/PhysicalHeritageThing` · `hg:PhysicalHeritageThing`
+**IRI:** `https://w3id.org/heritagegraph/PhysicalHeritageThing` · `hg:PhysicalHeritageThing`
 
 Union of the tangible heritage classes: architectural structures, iconographic objects, and standalone architectural elements. Used as the range of slots that apply to any physical heritage thing (production, custody, condition assessment).
 
@@ -1107,7 +1107,7 @@ In First Order Logic:
 
 ### Physical Integrity Criterion
 
-**IRI:** `https://cair-nepal.org/heritagegraph/PhysicalIntegrityCriterion` · `hg:PhysicalIntegrityCriterion`
+**IRI:** `https://w3id.org/heritagegraph/PhysicalIntegrityCriterion` · `hg:PhysicalIntegrityCriterion`
 
 The traditional requirement of physical integrity in a candidate. HeritageGraph records that the criterion belongs to the selection, not any assessment of a candidate's body or health.
 
@@ -1140,7 +1140,7 @@ In First Order Logic:
 
 ### Pokhari
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Pokhari` · `hg:Pokhari`
+**IRI:** `https://w3id.org/heritagegraph/Pokhari` · `hg:Pokhari`
 
 Pond or tank for water storage, ritual bathing, and ecological management.
 
@@ -1173,14 +1173,14 @@ In First Order Logic:
 
 ### Proposition
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Proposition` · `hg:Proposition`
+**IRI:** `https://w3id.org/heritagegraph/Proposition` · `hg:Proposition`
 
 A single machine-readable proposition (subject - predicate - object) held true by an Assertion. Modelled as a singleton proposition set (CRMinf I4); the predicate is a URI/CURIE, the object either a heritage entity or a literal.
 
 | | |
 |---|---|
 | Superclasses | [Entity](classes.md#entity), [Proposition Set](classes.md#i4_proposition_set) |
-| Restrictions | [Proposition predicate](datatype-properties.md#propositionpredicate) *max* `1`; [Proposition subject](object-properties.md#propositionsubject) *max* `1`; [Proposition object entity](object-properties.md#propositionobjectentity) *max* `1`; [Proposition object literal](datatype-properties.md#propositionliteralvalue) *only* [rdfs:Literal](http://www.w3.org/2000/01/rdf-schema#Literal); [Proposition object entity](object-properties.md#propositionobjectentity) *only* [Assertion Subject](classes.md#assertionsubject); [Proposition object literal](datatype-properties.md#propositionliteralvalue) *max* `1`; [Proposition subject](object-properties.md#propositionsubject) *only* [Assertion Subject](classes.md#assertionsubject); [Proposition predicate](datatype-properties.md#propositionpredicate) *min* `1`; [Proposition predicate](datatype-properties.md#propositionpredicate) *only* [xsd:anyURI](http://www.w3.org/2001/XMLSchema#anyURI); [Proposition subject](object-properties.md#propositionsubject) *min* `1` |
+| Restrictions | [Proposition predicate](datatype-properties.md#propositionpredicate) *only* [xsd:anyURI](http://www.w3.org/2001/XMLSchema#anyURI); [Proposition subject](object-properties.md#propositionsubject) *max* `1`; [Proposition predicate](datatype-properties.md#propositionpredicate) *max* `1`; [Proposition subject](object-properties.md#propositionsubject) *min* `1`; [Proposition object literal](datatype-properties.md#propositionliteralvalue) *only* [rdfs:Literal](http://www.w3.org/2000/01/rdf-schema#Literal); [Proposition object entity](object-properties.md#propositionobjectentity) *only* [Assertion Subject](classes.md#assertionsubject); [Proposition predicate](datatype-properties.md#propositionpredicate) *min* `1`; [Proposition subject](object-properties.md#propositionsubject) *only* [Assertion Subject](classes.md#assertionsubject); [Proposition object entity](object-properties.md#propositionobjectentity) *max* `1`; [Proposition object literal](datatype-properties.md#propositionliteralvalue) *max* `1` |
 | Disjoint with | [Calendar System](classes.md#calendarsystem), [Deity](classes.md#deity), [Office](classes.md#office), [Religious Tradition](classes.md#religioustradition), [Selection Criterion](classes.md#selectioncriterion), [Structure Type](classes.md#structuretype) |
 | Used in | in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [Proposition object entity](object-properties.md#propositionobjectentity); in domain of [Proposition object literal](datatype-properties.md#propositionliteralvalue); in domain of [Proposition predicate](datatype-properties.md#propositionpredicate); in domain of [Proposition subject](object-properties.md#propositionsubject) |
 
@@ -1196,18 +1196,18 @@ This class comprises the sets of formal, binary propositions that an I2 Belief i
 
 ### Religious Structure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ReligiousStructure` · `hg:ReligiousStructure`
+**IRI:** `https://w3id.org/heritagegraph/ReligiousStructure` · `hg:ReligiousStructure`
 
 Architectural structure whose defining purpose is religious: enshrines a deity and/or is a locus of ritual activation. Abstract grouping for sacred structures across traditions (temple, stupa, chaitya).
 
 | | |
 |---|---|
 | Superclasses | [Architectural Structure](classes.md#architecturalstructure) |
-| Subclasses | [Chaitya](classes.md#chaitya-2), [Kumari House](classes.md#kumarihouse), [Stupa](classes.md#stupa), [Temple](classes.md#temple) |
+| Subclasses | [Chaitya](classes.md#chaitya), [Kumari House](classes.md#kumarihouse), [Stupa](classes.md#stupa), [Temple](classes.md#temple) |
 
 ### Religious Tradition
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ReligiousTradition` · `hg:ReligiousTradition`
+**IRI:** `https://w3id.org/heritagegraph/ReligiousTradition` · `hg:ReligiousTradition`
 
 Religious or philosophical tradition (e.g., Hindu, Buddhist, Syncretic).
 
@@ -1219,7 +1219,7 @@ Religious or philosophical tradition (e.g., Hindu, Buddhist, Syncretic).
 
 ### Rest House
 
-**IRI:** `https://cair-nepal.org/heritagegraph/RestHouse` · `hg:RestHouse`
+**IRI:** `https://w3id.org/heritagegraph/RestHouse` · `hg:RestHouse`
 
 Community structures for travelers and pilgrims, maintained by Guthi organizations.
 
@@ -1230,33 +1230,33 @@ Community structures for travelers and pilgrims, maintained by Guthi organizatio
 
 ### Ritual Assessment
 
-**IRI:** `https://cair-nepal.org/heritagegraph/RitualAssessment` · `hg:RitualAssessment`
+**IRI:** `https://w3id.org/heritagegraph/RitualAssessment` · `hg:RitualAssessment`
 
 A performed assessment carried out during Kumari selection. Modelled as an event (not a hard criterion) so that source-specific, possibly conflicting accounts of whether/how it was conducted attach as provenanced Assertions rather than being asserted as fact.
 
 | | |
 |---|---|
 | Superclasses | [Ritual Event](classes.md#ritualevent) |
-| Restrictions | [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Part of selection](object-properties.md#partofselection) *only* [Kumari Selection Event](classes.md#kumariselectionevent); [Assesses candidate](object-properties.md#assessescandidate) *max* `1`; [Assesses candidate](object-properties.md#assessescandidate) *only* [Person](classes.md#e21_person); [Part of selection](object-properties.md#partofselection) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1` |
+| Restrictions | [Part of selection](object-properties.md#partofselection) *only* [Kumari Selection Event](classes.md#kumariselectionevent); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Assesses candidate](object-properties.md#assessescandidate) *only* [Person](classes.md#e21_person); [Assesses candidate](object-properties.md#assessescandidate) *max* `1`; [Part of selection](object-properties.md#partofselection) *max* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief) |
 | Subclasses | [Fearlessness Assessment](classes.md#fearlessnessassessment) |
 | Used in | in domain of [Assesses candidate](object-properties.md#assessescandidate); in domain of [Part of selection](object-properties.md#partofselection) |
 
 ### Ritual Event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/RitualEvent` · `hg:RitualEvent`
+**IRI:** `https://w3id.org/heritagegraph/RitualEvent` · `hg:RitualEvent`
 
 Intentional ritual activity that activates sacred space, invokes deities, and binds social groups. An instance is one dated occurrence (one CIDOC-CRM E7 with at most one time-span), e.g. the Indra Jatra of 2025; the recurring practice it belongs to (annual, by lunar date) is described by hg:recurrencePattern and hg:lunarDateTithi, not by the instance's time-span.
 
 | | |
 |---|---|
-| Superclasses | [Activity](classes.md#e7_activity), [Activity](classes.md#activity) |
-| Restrictions | [End place](object-properties.md#endplace) *max* `1`; [Recurrence pattern](datatype-properties.md#recurrencepattern) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Invokes deity](object-properties.md#invokesdeity) *only* [Deity](classes.md#deity); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Managed by guthi](object-properties.md#managedbyguthi) *only* [Guthi](classes.md#guthi); [Lunar date tithi](datatype-properties.md#lunardatetithi) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [has ritual type](object-properties.md#ritualtype) *max* `1`; [has ritual type](object-properties.md#ritualtype) *only* [Ritual Type](classes.md#ritualtype-2); [Route places](object-properties.md#routeplaces) *only* [Place](classes.md#e53_place); [Start place](object-properties.md#startplace) *only* [Place](classes.md#e53_place); [End place](object-properties.md#endplace) *only* [Place](classes.md#e53_place); [Had participant](object-properties.md#hadparticipant) *only* [Actor](classes.md#e39_actor); [Performed by group](object-properties.md#performedbygroup) *only* (([Guthi](classes.md#guthi) *or* [Caste Group](classes.md#castegroup)) *and* [Actor](classes.md#e39_actor)); [Route description](datatype-properties.md#routedescription) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Start place](object-properties.md#startplace) *max* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity) |
+| Superclasses | [Activity](classes.md#activity), [Activity](classes.md#e7_activity) |
+| Restrictions | [has ritual type](object-properties.md#ritualtype) *only* [Ritual Type](classes.md#ritualtype-2); [Start place](object-properties.md#startplace) *max* `1`; [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Route description](datatype-properties.md#routedescription) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [End place](object-properties.md#endplace) *max* `1`; [Start place](object-properties.md#startplace) *only* [Place](classes.md#e53_place); [End place](object-properties.md#endplace) *only* [Place](classes.md#e53_place); [Managed by guthi](object-properties.md#managedbyguthi) *only* [Guthi](classes.md#guthi); [Invokes deity](object-properties.md#invokesdeity) *only* [Deity](classes.md#deity); [Had participant](object-properties.md#hadparticipant) *only* [Actor](classes.md#e39_actor); [Recurrence pattern](datatype-properties.md#recurrencepattern) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Performed by group](object-properties.md#performedbygroup) *only* (([Guthi](classes.md#guthi) *or* [Caste Group](classes.md#castegroup)) *and* [Actor](classes.md#e39_actor)); [Route places](object-properties.md#routeplaces) *only* [Place](classes.md#e53_place); [Lunar date tithi](datatype-properties.md#lunardatetithi) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [has ritual type](object-properties.md#ritualtype) *max* `1` |
 | Subclasses | [Consecration](classes.md#consecration), [Enshrinement](classes.md#enshrinement), [Festival](classes.md#festival), [Kumari Lifecycle Event](classes.md#kumarilifecycleevent), [Masked Dance](classes.md#maskeddance), [Ritual Assessment](classes.md#ritualassessment) |
 | Used in | in domain of [End place](object-properties.md#endplace); in domain of [Had participant](object-properties.md#hadparticipant); in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [has ritual type](object-properties.md#ritualtype); in domain of [Invokes deity](object-properties.md#invokesdeity); in domain of [Lunar date tithi](datatype-properties.md#lunardatetithi); in domain of [Managed by guthi](object-properties.md#managedbyguthi); in domain of [Performed by group](object-properties.md#performedbygroup); in domain of [Recurrence pattern](datatype-properties.md#recurrencepattern); in domain of [Route description](datatype-properties.md#routedescription); in domain of [Route places](object-properties.md#routeplaces); in domain of [Start place](object-properties.md#startplace); in range of [Duty for](object-properties.md#dutyfor); in range of [Is invoked in ritual](object-properties.md#isinvokedinritual); in range of [Participates in ritual](object-properties.md#participatesinritual); in range of [Performs ritual](object-properties.md#performsritual); in range of [sustains](object-properties.md#sustains); used in axioms of [Deity](classes.md#deity); used in axioms of [Endowment](classes.md#endowment); used in axioms of [Guthi](classes.md#guthi); used in axioms of [Hereditary Role Tenure](classes.md#hereditaryroletenure); used in axioms of [Iconographic Object](classes.md#iconographicobject) |
 
 ### Ritual Office
 
-**IRI:** `https://cair-nepal.org/heritagegraph/RitualOffice` · `hg:RitualOffice`
+**IRI:** `https://w3id.org/heritagegraph/RitualOffice` · `hg:RitualOffice`
 
 A ritual office or specialist role (e.g. Vajracharya or Rajopadhyaya priest, Karmacharya, chariot builder, festival musician, the Kumari), held by a person or a caste group, often hereditarily.
 
@@ -1268,7 +1268,7 @@ A ritual office or specialist role (e.g. Vajracharya or Rajopadhyaya priest, Kar
 
 ### Ritual Type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/RitualType` · `hg:RitualType`
+**IRI:** `https://w3id.org/heritagegraph/RitualType` · `hg:RitualType`
 
 Controlled vocabulary of ritual and festival activity types in Kathmandu Valley living heritage.
 
@@ -1280,7 +1280,7 @@ Controlled vocabulary of ritual and festival activity types in Kathmandu Valley 
 
 ### Sattal
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Sattal` · `hg:Sattal`
+**IRI:** `https://w3id.org/heritagegraph/Sattal` · `hg:Sattal`
 
 Multi-storey public rest house (e.g. the three-storey Kasthamandap) with ritual and social functions.
 
@@ -1290,7 +1290,7 @@ Multi-storey public rest house (e.g. the three-storey Kasthamandap) with ritual 
 
 ### Selection Criterion
 
-**IRI:** `https://cair-nepal.org/heritagegraph/SelectionCriterion` · `hg:SelectionCriterion`
+**IRI:** `https://w3id.org/heritagegraph/SelectionCriterion` · `hg:SelectionCriterion`
 
 An eligibility criterion a candidate must satisfy to assume the Kumari role. Modelled as explicit subclasses so 'what are the eligibility criteria?' is a subclass query, not free text. Ethics: candidates are children. Criteria describe the tradition; data about how a named or identifiable child met them (bodily marks, health, horoscope) must not be recorded.
 
@@ -1303,7 +1303,7 @@ An eligibility criterion a candidate must satisfy to assume the Kumari role. Mod
 
 ### State Heritage Authority
 
-**IRI:** `https://cair-nepal.org/heritagegraph/StateHeritageAuthority` · `hg:StateHeritageAuthority`
+**IRI:** `https://w3id.org/heritagegraph/StateHeritageAuthority` · `hg:StateHeritageAuthority`
 
 A state body with responsibility for heritage (a CIDOC-CRM E74 Group), e.g. the Guthi Sansthan (Guthi Corporation, a public corporation that administers nationalised guthi land) or the Department of Archaeology.
 
@@ -1313,7 +1313,7 @@ A state body with responsibility for heritage (a CIDOC-CRM E74 Group), e.g. the 
 
 ### Structure Type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/StructureType` · `hg:StructureType`
+**IRI:** `https://w3id.org/heritagegraph/StructureType` · `hg:StructureType`
 
 A type of heritage structure from a controlled vocabulary or a community's own term list (a CIDOC-CRM E55 Type), e.g. the Newar bahah or bahi (Buddhist monastic courtyard), dyochhen (god-house), agam chhen (esoteric shrine house) or pitha (seat of a goddess). Link each term to AAT or Wikidata with SKOS mappings where an equivalent exists; local types need no new ontology class.
 
@@ -1325,7 +1325,7 @@ A type of heritage structure from a controlled vocabulary or a community's own t
 
 ### Stupa
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Stupa` · `hg:Stupa`
+**IRI:** `https://w3id.org/heritagegraph/Stupa` · `hg:Stupa`
 
 Buddhist dome-shaped reliquary shrine with circumambulation and ritual activation (e.g., Boudhanath, Swayambhunath).
 
@@ -1335,19 +1335,19 @@ Buddhist dome-shaped reliquary shrine with circumambulation and ritual activatio
 
 ### Syncretic Relationship
 
-**IRI:** `https://cair-nepal.org/heritagegraph/SyncreticRelationship` · `hg:SyncreticRelationship`
+**IRI:** `https://w3id.org/heritagegraph/SyncreticRelationship` · `hg:SyncreticRelationship`
 
 The act of identifying one deity with another across theological frameworks (a CIDOC-CRM E13 Attribute Assignment: P140 the deity identified, P141 the deity it is identified with), recorded with the source that reports it (hg:mentionedInSource).
 
 | | |
 |---|---|
 | Superclasses | [Activity](classes.md#activity), [Attribute Assignment](classes.md#e13_attribute_assignment) |
-| Restrictions | [has syncretic type](object-properties.md#syncretictype) *only* [Syncretic Type](classes.md#syncretictype); [assigned attribute to](object-properties.md#p140_assigned_attribute_to) *min* `1`; [assigned](object-properties.md#p141_assigned) *min* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [Documented in source](object-properties.md#mentionedinsource) *only* [Data Source](classes.md#datasource); [has syncretic type](object-properties.md#syncretictype) *max* `1` |
+| Restrictions | [has syncretic type](object-properties.md#syncretictype) *max* `1`; [Was documented by](object-properties.md#documentedby) *only* [Documentation Activity](classes.md#documentationactivity); [assigned attribute to](object-properties.md#p140_assigned_attribute_to) *min* `1`; [assigned](object-properties.md#p141_assigned) *min* `1`; [has syncretic type](object-properties.md#syncretictype) *only* [Syncretic Type](classes.md#syncretictype); [Documented in source](object-properties.md#mentionedinsource) *only* [Data Source](classes.md#datasource) |
 | Used in | in domain of [Documented in source](object-properties.md#mentionedinsource); in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [has syncretic type](object-properties.md#syncretictype) |
 
 ### Syncretic Type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/SyncreticType` · `hg:SyncreticType`
+**IRI:** `https://w3id.org/heritagegraph/SyncreticType` · `hg:SyncreticType`
 
 Controlled vocabulary for kinds of syncretic theological relationships between deities.
 
@@ -1359,33 +1359,33 @@ Controlled vocabulary for kinds of syncretic theological relationships between d
 
 ### Temple
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Temple` · `hg:Temple`
+**IRI:** `https://w3id.org/heritagegraph/Temple` · `hg:Temple`
 
 Religious structure characterized by deity enshrinement and ritual activation. Legal designation (e.g. 'Ancient Monument' under Nepal law) is recorded per-instance via a governance assertion, not as a class criterion.
 
 | | |
 |---|---|
 | Superclasses | [Religious Structure](classes.md#religiousstructure) |
-| Restrictions | [Has architectural style](object-properties.md#hasarchitecturalstyle) *max* `1`; [Enshrines deity through event](object-properties.md#enshrinesdeitythroughevent) *only* [Enshrinement](classes.md#enshrinement); [Has architectural style](object-properties.md#hasarchitecturalstyle) *only* [Architectural Style](classes.md#architecturalstyle-2) |
+| Restrictions | [Enshrines deity through event](object-properties.md#enshrinesdeitythroughevent) *only* [Enshrinement](classes.md#enshrinement); [Has architectural style](object-properties.md#hasarchitecturalstyle) *max* `1`; [Has architectural style](object-properties.md#hasarchitecturalstyle) *only* [Architectural Style](classes.md#architecturalstyle-2) |
 | Used in | in domain of [Enshrines deity through event](object-properties.md#enshrinesdeitythroughevent); in range of [Enshrined in structure](object-properties.md#enshrinedinstructure); used in axioms of [Enshrinement](classes.md#enshrinement) |
 
 ### Tenure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Tenure` · `hg:Tenure`
+**IRI:** `https://w3id.org/heritagegraph/Tenure` · `hg:Tenure`
 
 A dated period during which an actor holds an office, a duty or custody of something (a CIDOC-CRM E4 Period), with the events that open and close it. KumariTenure, HereditaryRoleTenure and CustodyPeriod are specialisations; the pattern applies to offices and custody beyond Nepal.
 
 | | |
 |---|---|
 | Superclasses | [Entity](classes.md#entity), [Period](classes.md#e4_period) |
-| Restrictions | [Tenure office](object-properties.md#tenureoffice) *only* [Office](classes.md#office); [Tenure opened by](object-properties.md#tenureopenedby) *only* [Tenure Event](classes.md#tenureevent); [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Tenure holder](object-properties.md#tenureholder) *max* `1`; [Tenure closed by](object-properties.md#tenureclosedby) *only* [Tenure Event](classes.md#tenureevent); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Tenure office](object-properties.md#tenureoffice) *max* `1`; [Tenure holder](object-properties.md#tenureholder) *only* [Actor](classes.md#e39_actor) |
+| Restrictions | [has time-span](object-properties.md#p4_has_time-span) *max* `1`; [Tenure office](object-properties.md#tenureoffice) *only* [Office](classes.md#office); [Tenure opened by](object-properties.md#tenureopenedby) *only* [Tenure Event](classes.md#tenureevent); [Has assertion](object-properties.md#hasassertion) *only* [Belief](classes.md#i2_belief); [Tenure closed by](object-properties.md#tenureclosedby) *only* [Tenure Event](classes.md#tenureevent); [Tenure holder](object-properties.md#tenureholder) *max* `1`; [Tenure office](object-properties.md#tenureoffice) *max* `1`; [Tenure holder](object-properties.md#tenureholder) *only* [Actor](classes.md#e39_actor) |
 | Subclasses | [Custody Period](classes.md#custodyperiod), [Hereditary Role Tenure](classes.md#hereditaryroletenure), [Kumari Tenure](classes.md#kumaritenure) |
 | Disjoint with | [Data Source](classes.md#datasource) |
 | Used in | in domain of [has access protocol](object-properties.md#accessprotocol); in domain of [Tenure closed by](object-properties.md#tenureclosedby); in domain of [Tenure holder](object-properties.md#tenureholder); in domain of [Tenure office](object-properties.md#tenureoffice); in domain of [Tenure opened by](object-properties.md#tenureopenedby) |
 
 ### Tenure Event
 
-**IRI:** `https://cair-nepal.org/heritagegraph/TenureEvent` · `hg:TenureEvent`
+**IRI:** `https://w3id.org/heritagegraph/TenureEvent` · `hg:TenureEvent`
 
 An event that opens or closes a Tenure: a ritual (an enthronement, a retirement), a transfer of custody, an endowment event, a documentation or historical event, any other activity, or a death.
 
@@ -1395,7 +1395,7 @@ An event that opens or closes a Tenure: a ritual (an enthronement, a retirement)
 
 ### Thirty Two Perfections Criterion
 
-**IRI:** `https://cair-nepal.org/heritagegraph/ThirtyTwoPerfectionsCriterion` · `hg:ThirtyTwoPerfectionsCriterion`
+**IRI:** `https://w3id.org/heritagegraph/ThirtyTwoPerfectionsCriterion` · `hg:ThirtyTwoPerfectionsCriterion`
 
 The battis lakshana, the traditional list of thirty-two auspicious marks a candidate is held to bear. HeritageGraph records that the criterion belongs to the selection, not any assessment of a candidate.
 
@@ -1482,23 +1482,23 @@ In First Order Logic:
 
 | | |
 |---|---|
-| Subclasses | [Access Protocol](classes.md#accessprotocol), [Architectural Style](classes.md#architecturalstyle-2), [Condition Type](classes.md#conditiontype-2), [Date Precision](classes.md#dateprecision-2), [Endowment Event Type](classes.md#endowmenteventtype-2), [Existence Status](classes.md#existencestatus), [Guthi Type](classes.md#guthitype-2), [Office](classes.md#office), [Religious Tradition](classes.md#religioustradition), [Ritual Type](classes.md#ritualtype-2), [Selection Criterion](classes.md#selectioncriterion), [Structure Type](classes.md#structuretype), [Syncretic Type](classes.md#syncretictype) |
+| Subclasses | [Access Protocol](classes.md#accessprotocol-2), [Architectural Style](classes.md#architecturalstyle-2), [Condition Type](classes.md#conditiontype-2), [Date Precision](classes.md#dateprecision-2), [Endowment Event Type](classes.md#endowmenteventtype), [Existence Status](classes.md#existencestatus-2), [Guthi Type](classes.md#guthitype-2), [Office](classes.md#office), [Religious Tradition](classes.md#religioustradition), [Ritual Type](classes.md#ritualtype-2), [Selection Criterion](classes.md#selectioncriterion), [Structure Type](classes.md#structuretype), [Syncretic Type](classes.md#syncretictype) |
 
 ### Verification
 
-**IRI:** `https://cair-nepal.org/heritagegraph/Verification` · `hg:Verification`
+**IRI:** `https://w3id.org/heritagegraph/Verification` · `hg:Verification`
 
 Process of cross-checking heritage claims against multiple sources.
 
 | | |
 |---|---|
 | Superclasses | [Documentation Activity](classes.md#documentationactivity) |
-| Restrictions | [Verified by expert](object-properties.md#verifiedbyexpert) *only* [Person](classes.md#e21_person); [Verification method](datatype-properties.md#verificationmethod) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Verified assertion](object-properties.md#verifiedassertion) *only* [Belief](classes.md#i2_belief) |
+| Restrictions | [Verification method](datatype-properties.md#verificationmethod) *only* [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral); [Verified by expert](object-properties.md#verifiedbyexpert) *only* [Person](classes.md#e21_person); [Verified assertion](object-properties.md#verifiedassertion) *only* [Belief](classes.md#i2_belief) |
 | Used in | in domain of [Verification method](datatype-properties.md#verificationmethod); in domain of [Verified assertion](object-properties.md#verifiedassertion); in domain of [Verified by expert](object-properties.md#verifiedbyexpert) |
 
 ### Water Structure
 
-**IRI:** `https://cair-nepal.org/heritagegraph/WaterStructure` · `hg:WaterStructure`
+**IRI:** `https://w3id.org/heritagegraph/WaterStructure` · `hg:WaterStructure`
 
 Engineered water supply systems with ritual and civic significance.
 

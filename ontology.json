@@ -1,8 +1,8 @@
 {
  "title": "HeritageGraph Ontology",
- "iri": "https://cair-nepal.org/heritagegraph/ontology",
- "version": "1.1.0",
- "namespace": "https://cair-nepal.org/heritagegraph/",
+ "iri": "https://w3id.org/heritagegraph/ontology",
+ "version": "2.0.0",
+ "namespace": "https://w3id.org/heritagegraph/",
  "prefix": "hg",
  "description": "HeritageGraph is an event-centric OWL ontology for describing Nepalese living heritage — its tangible objects, sacred places, deities, rituals, festivals, and the communities and institutions (notably the *Guthi*) that sustain them. Rather than attaching facts directly to objects, the model represents history as a web of events (production, ritual, custody transfer, documentation) so that spatial, temporal, and participatory relationships can be queried and reasoned over. Every assertion can carry its provenance and epistemic standing, allowing competing or multi-vocal sources to coexist. The ontology is generated from a LinkML schema, is an OWL 2 DL vocabulary that is logically consistent under the HermiT reasoner, and is aligned with CIDOC-CRM 7.1.3, CRMinf, CRMsci, and PROV-O, and through a companion module with Linked Art, to maximise interoperability with the wider cultural-heritage Linked Data cloud.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -22,7 +22,7 @@
   "dbo": "http://dbpedia.org/ontology/",
   "dcterms": "http://purl.org/dc/terms/",
   "geo": "http://www.opengis.net/ont/geosparql#",
-  "hg": "https://cair-nepal.org/heritagegraph/",
+  "hg": "https://w3id.org/heritagegraph/",
   "owl": "http://www.w3.org/2002/07/owl#",
   "pav": "http://purl.org/pav/",
   "prov": "http://www.w3.org/ns/prov#",
@@ -47,7 +47,7 @@
  },
  "terms": [
   {
-   "iri": "https://cair-nepal.org/heritagegraph/AccessProtocol",
+   "iri": "https://w3id.org/heritagegraph/AccessProtocol",
    "curie": "hg:AccessProtocol",
    "kind": "class",
    "label": "Access Protocol",
@@ -108,7 +108,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/AgeCriterion",
+   "iri": "https://w3id.org/heritagegraph/AgeCriterion",
    "curie": "hg:AgeCriterion",
    "kind": "class",
    "label": "Age Criterion",
@@ -125,7 +125,7 @@
    "definition": "An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ArchitecturalElement",
+   "iri": "https://w3id.org/heritagegraph/ArchitecturalElement",
    "curie": "hg:ArchitecturalElement",
    "kind": "class",
    "label": "Architectural Element",
@@ -139,7 +139,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ArchitecturalStructure",
+   "iri": "https://w3id.org/heritagegraph/ArchitecturalStructure",
    "curie": "hg:ArchitecturalStructure",
    "kind": "class",
    "label": "Architectural Structure",
@@ -153,25 +153,25 @@
     "hg:WaterStructure"
    ],
    "restrictions": [
+    "hg:hasArchitecturalStyle only hg:ArchitecturalStyle",
+    "crm:P108i_was_produced_by max 1",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:hasArchitecturalStyle max 1",
+    "hg:existenceStatus only hg:ExistenceStatus",
+    "hg:mentionedInSource only hg:DataSource",
+    "hg:hasReligiousTradition only hg:ReligiousTradition",
     "hg:hypothesizedLocation only crm:E53_Place",
     "hg:managedByGuthi only hg:Guthi",
-    "hg:destructionEvent max 1",
-    "hg:existenceStatus only hg:ExistenceStatus",
     "hg:lastKnownExistenceDate only xsd:dateTime",
+    "hg:destructionEvent max 1",
     "hg:destructionEvent only crm:E6_Destruction",
-    "hg:mentionedInSource only hg:DataSource",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "crm:P108i_was_produced_by max 1",
-    "hg:hasReligiousTradition only hg:ReligiousTradition",
     "hg:structureType only hg:StructureType",
-    "hg:hasArchitecturalStyle only hg:ArchitecturalStyle",
     "hg:lastKnownExistenceDate max 1",
-    "hg:hasArchitecturalStyle max 1",
     "hg:existenceStatus max 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ArchitecturalStyle",
+   "iri": "https://w3id.org/heritagegraph/ArchitecturalStyle",
    "curie": "hg:ArchitecturalStyle",
    "kind": "class",
    "label": "Architectural Style",
@@ -181,7 +181,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ArchivalRecord",
+   "iri": "https://w3id.org/heritagegraph/ArchivalRecord",
    "curie": "hg:ArchivalRecord",
    "kind": "class",
    "label": "Archival Record",
@@ -191,7 +191,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/AssertionSubject",
+   "iri": "https://w3id.org/heritagegraph/AssertionSubject",
    "curie": "hg:AssertionSubject",
    "kind": "class",
    "label": "Assertion Subject",
@@ -215,7 +215,7 @@
    "definition": "This class comprises the notion that the associated I4 Proposition Set is held to have a particular I6 Belief Value by a particular E39 Actor. This can be understood as the period of time that an individual group holds a particular set of propositions to be true, false, or somewhere in between."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/CalendarSystem",
+   "iri": "https://w3id.org/heritagegraph/CalendarSystem",
    "curie": "hg:CalendarSystem",
    "kind": "class",
    "label": "Calendar System",
@@ -224,11 +224,11 @@
     "prov:Entity"
    ],
    "restrictions": [
-    "hg:epochDateGregorian max 1",
     "hg:isPrimaryForTradition only hg:ReligiousTradition",
-    "hg:yearOffsetFromGregorian only xsd:integer",
+    "hg:epochDateGregorian only xsd:string",
     "hg:yearOffsetFromGregorian max 1",
-    "hg:epochDateGregorian only xsd:string"
+    "hg:yearOffsetFromGregorian only xsd:integer",
+    "hg:epochDateGregorian max 1"
    ],
    "disjoint_with": [
     "hg:Deity",
@@ -240,7 +240,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/CasteGroup",
+   "iri": "https://w3id.org/heritagegraph/CasteGroup",
    "curie": "hg:CasteGroup",
    "kind": "class",
    "label": "Caste Group",
@@ -253,7 +253,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Chaitya",
+   "iri": "https://w3id.org/heritagegraph/Chaitya",
    "curie": "hg:Chaitya",
    "kind": "class",
    "label": "Chaitya",
@@ -263,7 +263,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ChariotFestival",
+   "iri": "https://w3id.org/heritagegraph/ChariotFestival",
    "curie": "hg:ChariotFestival",
    "kind": "class",
    "label": "Chariot Festival",
@@ -299,7 +299,7 @@
    "definition": "Scope note:\nThis class comprises the states of objects characterised by a certain condition over a time-span. \nAn instance of this class describes the prevailing physical condition of any material object or feature during a specific instance of E52 Time-Span. In general, the time-span for which a certain condition can be asserted may be shorter than the real time-span, for which this condition held.\nThe nature of that condition can be described using P2 has type. For example, the instance of E3 Condition State “condition of the SS Great Britain between 22(nd) September 1846 and 27(th) August 1847” can be characterized as an instance “wrecked” of E55 Type.\n\nExamples:\n- the \"reconstructed\" state of the “Amber Room” in Tsarskoje Selo from summer 2003 until now (Owen, 2009)\n- the \"ruined\" state of Peterhof Palace near Saint Petersburg from 1944 to 1946 (Maddox, 2015)\n- the state of my turkey in the oven at 14:30 on 25(th) December 2002 [P2 has type: E55 Type “still not cooked”] (fictitious)\n- the topography of the leaves of Sinai Printed Book 3234.2361 on the 10(th) July 2007 [described as: of type \"cockled\"] (fictitious)\n\nIn First Order Logic:\n- E3(x) ⇒ E2(x)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ConditionType",
+   "iri": "https://w3id.org/heritagegraph/ConditionType",
    "curie": "hg:ConditionType",
    "kind": "class",
    "label": "Condition Type",
@@ -309,7 +309,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Consecration",
+   "iri": "https://w3id.org/heritagegraph/Consecration",
    "curie": "hg:Consecration",
    "kind": "class",
    "label": "Consecration",
@@ -321,12 +321,12 @@
    ],
    "restrictions": [
     "hg:makesDeityPresent only hg:Deity",
-    "crm:P4_has_time-span max 1",
-    "hg:makesDeityPresent max 1"
+    "hg:makesDeityPresent max 1",
+    "crm:P4_has_time-span max 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/CustodyPeriod",
+   "iri": "https://w3id.org/heritagegraph/CustodyPeriod",
    "curie": "hg:CustodyPeriod",
    "kind": "class",
    "label": "Custody Period",
@@ -335,23 +335,23 @@
     "hg:Tenure"
    ],
    "restrictions": [
-    "hg:custodyObject max 1",
-    "hg:custodyOpenedBy only crm:E10_Transfer_of_Custody",
+    "hg:custodyHolder only crm:E39_Actor",
     "hg:custodyClosedBy only crm:E10_Transfer_of_Custody",
+    "hg:custodyObject only ((hg:PhysicalHeritageThing or crm:E22_Human-Made_Object) and hg:AssertionSubject)",
+    "crm:P4_has_time-span max 1",
     "hg:hasAssertion only crminf:I2_Belief",
     "hg:custodyObject min 1",
-    "hg:custodyHolder max 1",
-    "crm:P4_has_time-span min 1",
-    "crm:P4_has_time-span max 1",
-    "hg:custodyHolder only crm:E39_Actor",
-    "hg:custodyHolder min 1",
-    "hg:custodyClosedBy max 1",
+    "hg:custodyOpenedBy only crm:E10_Transfer_of_Custody",
     "hg:custodyOpenedBy max 1",
-    "hg:custodyObject only ((hg:PhysicalHeritageThing or crm:E22_Human-Made_Object) and hg:AssertionSubject)"
+    "crm:P4_has_time-span min 1",
+    "hg:custodyClosedBy max 1",
+    "hg:custodyHolder max 1",
+    "hg:custodyObject max 1",
+    "hg:custodyHolder min 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DataCustodian",
+   "iri": "https://w3id.org/heritagegraph/DataCustodian",
    "curie": "hg:DataCustodian",
    "kind": "class",
    "label": "Data Custodian",
@@ -364,7 +364,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DataSource",
+   "iri": "https://w3id.org/heritagegraph/DataSource",
    "curie": "hg:DataSource",
    "kind": "class",
    "label": "Data Source",
@@ -380,27 +380,27 @@
     "hg:OralHistoryRecording"
    ],
    "restrictions": [
-    "hg:sourceUrl max 1",
-    "hg:publicationTimespan max 1",
-    "hg:identifierScheme only xsd:string",
-    "hg:resourceType max 1",
-    "hg:sourceCitation only rdf:PlainLiteral",
     "hg:sourceUrl only xsd:string",
+    "hg:sourcePublisher max 1",
+    "hg:persistentIdentifier only xsd:string",
+    "hg:identifierScheme max 1",
+    "hg:sourcePublisher only crm:E39_Actor",
+    "hg:sourceUrl max 1",
     "hg:persistentIdentifier max 1",
     "hg:resourceType only xsd:string",
-    "hg:publicationTimespan only crm:E52_Time-Span",
-    "hg:sourcePublisher only crm:E39_Actor",
-    "hg:sourcePublisher max 1",
-    "hg:identifierScheme max 1",
-    "hg:persistentIdentifier only xsd:string",
-    "hg:sourceCreator only crm:E39_Actor"
+    "hg:resourceType max 1",
+    "hg:sourceCitation only rdf:PlainLiteral",
+    "hg:publicationTimespan max 1",
+    "hg:sourceCreator only crm:E39_Actor",
+    "hg:identifierScheme only xsd:string",
+    "hg:publicationTimespan only crm:E52_Time-Span"
    ],
    "disjoint_with": [
     "hg:Tenure"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DatePrecision",
+   "iri": "https://w3id.org/heritagegraph/DatePrecision",
    "curie": "hg:DatePrecision",
    "kind": "class",
    "label": "Date Precision",
@@ -417,7 +417,7 @@
    "definition": "Scope note:\nThis class comprises the deaths of human beings. \nIf a person is killed, their death should be instantiated as E69 Death and as E7 Activity. The death or perishing of other living beings should be documented as instances of E64 End of Existence.\n\nExamples:\n- the murder of Julius Caesar (E69, E7) (Irwin, 1935)\n- the death of Senator Paul Wellstone (Monast and Tao, 2002)\n\nIn First Order Logic:\n- E69(x) ⇒ E64(x)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Deity",
+   "iri": "https://w3id.org/heritagegraph/Deity",
    "curie": "hg:Deity",
    "kind": "class",
    "label": "Deity",
@@ -426,8 +426,8 @@
     "prov:Entity"
    ],
    "restrictions": [
-    "hg:isEnshrinedThroughEvent only hg:Enshrinement",
     "hg:isInvokedInRitual only hg:RitualEvent",
+    "hg:isEnshrinedThroughEvent only hg:Enshrinement",
     "hg:hasReligiousTradition only hg:ReligiousTradition"
    ],
    "disjoint_with": [
@@ -454,7 +454,7 @@
    "definition": "Scope note:\nThis class comprises events that destroy one or more instances of E18 Physical Thing, such that they lose their identity as the subjects of documentation.\nSome destruction events are intentional, while others are independent of human activity. Intentional destruction can be documented by classifying the event as both an instance of E6 Destruction and of E7 Activity. \nThe decision to document an object as destroyed, transformed, or modified is context-sensitive: \n1. If the matter remaining from the destruction is not documented, the event is modelled solely as an instance of E6 Destruction. \n2. An event should also be documented using E81 Transformation if it results in the destruction of one or more objects and the simultaneous production of others using parts or material from the original. In this case, the new items have separate identities. Matter is preserved, but identity is not.\n3. When the initial identity of the changed instance of E18 Physical Thing is preserved, the event should be documented as an instance of E11 Modification.\n\nExamples:\n- the destruction of Herculaneum by volcanic eruption in 79 AD (Camardo, 2013)\n- the destruction of Nineveh (E6, E7) (River, 2016) \n- the breaking of a champagne glass yesterday by my dog (fictitious)\n\nIn First Order Logic:\n- E6(x) ⇒ E64(x)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Dharmashala",
+   "iri": "https://w3id.org/heritagegraph/Dharmashala",
    "curie": "hg:Dharmashala",
    "kind": "class",
    "label": "Dharmashala",
@@ -464,7 +464,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DhungeDhara",
+   "iri": "https://w3id.org/heritagegraph/DhungeDhara",
    "curie": "hg:DhungeDhara",
    "kind": "class",
    "label": "Dhunge Dhara",
@@ -477,14 +477,14 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DocumentationActivity",
+   "iri": "https://w3id.org/heritagegraph/DocumentationActivity",
    "curie": "hg:DocumentationActivity",
    "kind": "class",
    "label": "Documentation Activity",
    "definition": "Activity that records information about a heritage entity or event and may generate information objects or assertions. It aligns CIDOC CRM documentation practices with prov:Activity.",
    "superclasses": [
-    "crm:E7_Activity",
-    "prov:Activity"
+    "prov:Activity",
+    "crm:E7_Activity"
    ],
    "subclasses": [
     "hg:FieldSurveyActivity",
@@ -493,13 +493,13 @@
    ],
    "restrictions": [
     "hg:usedMethod only rdf:PlainLiteral",
+    "hg:documents only hg:AssertionSubject",
     "hg:usedEquipment only rdf:PlainLiteral",
-    "crm:P4_has_time-span max 1",
-    "hg:documents only hg:AssertionSubject"
+    "crm:P4_has_time-span max 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Endowment",
+   "iri": "https://w3id.org/heritagegraph/Endowment",
    "curie": "hg:Endowment",
    "kind": "class",
    "label": "Endowment",
@@ -509,15 +509,15 @@
     "crm:E72_Legal_Object"
    ],
    "restrictions": [
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:endowedLand only crm:E53_Place",
-    "hg:sustains min 1",
     "hg:sustains only ((hg:ArchitecturalStructure or hg:RitualEvent or hg:Office) and hg:AssertionSubject)",
-    "crm:P105_right_held_by min 1"
+    "hg:endowedLand only crm:E53_Place",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "crm:P105_right_held_by min 1",
+    "hg:sustains min 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/EndowmentEvent",
+   "iri": "https://w3id.org/heritagegraph/EndowmentEvent",
    "curie": "hg:EndowmentEvent",
    "kind": "class",
    "label": "Endowment Event",
@@ -527,22 +527,22 @@
     "prov:Activity"
    ],
    "restrictions": [
-    "hg:endowmentRecipient only crm:E39_Actor",
-    "crm:P4_has_time-span min 1",
-    "hg:hasAssertion only crminf:I2_Belief",
     "hg:concernsEndowment min 1",
-    "crm:P4_has_time-span max 1",
-    "hg:endowmentRecipient max 1",
     "hg:endowmentEventType min 1",
-    "hg:concernsEndowment only hg:Endowment",
-    "hg:endowmentDonor only crm:E39_Actor",
+    "crm:P4_has_time-span max 1",
     "hg:endowmentEventType only hg:EndowmentEventType",
+    "hg:endowmentDonor only crm:E39_Actor",
+    "crm:P4_has_time-span min 1",
     "hg:concernsEndowment max 1",
-    "hg:endowmentEventType max 1"
+    "hg:endowmentRecipient max 1",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:endowmentEventType max 1",
+    "hg:endowmentRecipient only crm:E39_Actor",
+    "hg:concernsEndowment only hg:Endowment"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/EndowmentEventType",
+   "iri": "https://w3id.org/heritagegraph/EndowmentEventType",
    "curie": "hg:EndowmentEventType",
    "kind": "class",
    "label": "Endowment Event Type",
@@ -552,7 +552,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Enshrinement",
+   "iri": "https://w3id.org/heritagegraph/Enshrinement",
    "curie": "hg:Enshrinement",
    "kind": "class",
    "label": "Enshrinement",
@@ -563,10 +563,10 @@
     "hg:RitualEvent"
    ],
    "restrictions": [
-    "crm:P4_has_time-span max 1",
-    "hg:enshrinedInStructure max 1",
-    "hg:enshrinedDeity only hg:Deity",
     "hg:enshrinedDeity max 1",
+    "hg:enshrinedDeity only hg:Deity",
+    "hg:enshrinedInStructure max 1",
+    "crm:P4_has_time-span max 1",
     "hg:enshrinedInStructure only hg:Temple"
    ]
   },
@@ -602,7 +602,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ExistenceStatus",
+   "iri": "https://w3id.org/heritagegraph/ExistenceStatus",
    "curie": "hg:ExistenceStatus",
    "kind": "class",
    "label": "Existence Status",
@@ -612,7 +612,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/FearlessnessAssessment",
+   "iri": "https://w3id.org/heritagegraph/FearlessnessAssessment",
    "curie": "hg:FearlessnessAssessment",
    "kind": "class",
    "label": "Fearlessness Assessment",
@@ -622,7 +622,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Festival",
+   "iri": "https://w3id.org/heritagegraph/Festival",
    "curie": "hg:Festival",
    "kind": "class",
    "label": "Festival",
@@ -638,7 +638,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/FieldSurveyActivity",
+   "iri": "https://w3id.org/heritagegraph/FieldSurveyActivity",
    "curie": "hg:FieldSurveyActivity",
    "kind": "class",
    "label": "Field Survey Activity",
@@ -648,7 +648,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/FieldSurveyDataset",
+   "iri": "https://w3id.org/heritagegraph/FieldSurveyDataset",
    "curie": "hg:FieldSurveyDataset",
    "kind": "class",
    "label": "Field Survey Dataset",
@@ -673,7 +673,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Guthi",
+   "iri": "https://w3id.org/heritagegraph/Guthi",
    "curie": "hg:Guthi",
    "kind": "class",
    "label": "Guthi",
@@ -683,12 +683,12 @@
    ],
    "restrictions": [
     "hg:guthiType only hg:GuthiType",
-    "hg:guthiType max 1",
-    "hg:performsRitual only hg:RitualEvent"
+    "hg:performsRitual only hg:RitualEvent",
+    "hg:guthiType max 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/GuthiType",
+   "iri": "https://w3id.org/heritagegraph/GuthiType",
    "curie": "hg:GuthiType",
    "kind": "class",
    "label": "Guthi Type",
@@ -698,7 +698,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/HereditaryRoleTenure",
+   "iri": "https://w3id.org/heritagegraph/HereditaryRoleTenure",
    "curie": "hg:HereditaryRoleTenure",
    "kind": "class",
    "label": "Hereditary Role Tenure",
@@ -710,27 +710,27 @@
     "hg:Tenure"
    ],
    "restrictions": [
-    "hg:succeeds only hg:HereditaryRoleTenure",
-    "hg:roleDuty only rdf:PlainLiteral",
+    "hg:successionRule only rdf:PlainLiteral",
+    "hg:roleHolder max 1",
+    "hg:roleHolder min 1",
+    "hg:tenureClosedBy only hg:TenureEvent",
+    "hg:roleDuty min 1",
     "hg:succeeds max 1",
     "hg:hasAssertion only crminf:I2_Belief",
-    "hg:tenureClosedBy only hg:TenureEvent",
-    "hg:mandatedBy max 1",
-    "hg:roleDuty min 1",
-    "hg:dutyFor only hg:RitualEvent",
-    "hg:successionRule only rdf:PlainLiteral",
-    "hg:roleHolder min 1",
-    "hg:tenureOpenedBy only hg:TenureEvent",
-    "hg:roleHolder max 1",
-    "hg:tenureOffice only hg:RitualOffice",
-    "hg:mandatedBy only crm:E74_Group",
+    "hg:succeeds only hg:HereditaryRoleTenure",
     "hg:roleHolder only ((crm:E21_Person or hg:CasteGroup) and crm:E39_Actor)",
+    "hg:mandatedBy only crm:E74_Group",
+    "hg:roleDuty only rdf:PlainLiteral",
+    "hg:dutyFor only hg:RitualEvent",
+    "crm:P4_has_time-span max 1",
+    "hg:tenureOpenedBy only hg:TenureEvent",
+    "hg:tenureOffice only hg:RitualOffice",
     "hg:tenureOffice max 1",
-    "crm:P4_has_time-span max 1"
+    "hg:mandatedBy max 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/InformationObject",
+   "iri": "https://w3id.org/heritagegraph/InformationObject",
    "curie": "hg:InformationObject",
    "kind": "class",
    "label": "Heritage information object",
@@ -743,7 +743,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/HistoricalEvent",
+   "iri": "https://w3id.org/heritagegraph/HistoricalEvent",
    "curie": "hg:HistoricalEvent",
    "kind": "class",
    "label": "Historical Event",
@@ -753,12 +753,12 @@
     "crm:E5_Event"
    ],
    "restrictions": [
-    "crm:P4_has_time-span max 1",
-    "hg:architecturalStructures only hg:ArchitecturalStructure"
+    "hg:architecturalStructures only hg:ArchitecturalStructure",
+    "crm:P4_has_time-span max 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/HoroscopeCompatibilityCriterion",
+   "iri": "https://w3id.org/heritagegraph/HoroscopeCompatibilityCriterion",
    "curie": "hg:HoroscopeCompatibilityCriterion",
    "kind": "class",
    "label": "Horoscope Compatibility Criterion",
@@ -779,7 +779,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/IconographicObject",
+   "iri": "https://w3id.org/heritagegraph/IconographicObject",
    "curie": "hg:IconographicObject",
    "kind": "class",
    "label": "Iconographic Object",
@@ -792,8 +792,8 @@
     "hg:Paubha"
    ],
    "restrictions": [
-    "hg:usedBy only crm:E39_Actor",
     "hg:participatesInRitual only hg:RitualEvent",
+    "hg:usedBy only crm:E39_Actor",
     "crm:P108i_was_produced_by max 1"
    ]
   },
@@ -808,7 +808,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/KumariEnthronementEvent",
+   "iri": "https://w3id.org/heritagegraph/KumariEnthronementEvent",
    "curie": "hg:KumariEnthronementEvent",
    "kind": "class",
    "label": "Kumari Enthronement Event",
@@ -817,22 +817,22 @@
     "hg:KumariLifecycleEvent"
    ],
    "restrictions": [
+    "hg:confersRole only hg:KumariRole",
     "hg:confersRole max 1",
-    "hg:enthronedPerson min 1",
-    "hg:documentedBy only hg:DocumentationActivity",
-    "hg:boundsTenure max 1",
-    "hg:enthronedPerson only crm:E21_Person",
-    "hg:boundsTenure only hg:KumariTenure",
-    "hg:enthronedPerson max 1",
-    "hg:boundsTenure min 1",
-    "hg:confersRole min 1",
-    "crm:P4_has_time-span max 1",
     "hg:hasAssertion only crminf:I2_Belief",
-    "hg:confersRole only hg:KumariRole"
+    "hg:confersRole min 1",
+    "hg:enthronedPerson max 1",
+    "hg:documentedBy only hg:DocumentationActivity",
+    "hg:boundsTenure only hg:KumariTenure",
+    "crm:P4_has_time-span max 1",
+    "hg:boundsTenure min 1",
+    "hg:enthronedPerson only crm:E21_Person",
+    "hg:boundsTenure max 1",
+    "hg:enthronedPerson min 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/KumariHouse",
+   "iri": "https://w3id.org/heritagegraph/KumariHouse",
    "curie": "hg:KumariHouse",
    "kind": "class",
    "label": "Kumari House",
@@ -845,7 +845,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/KumariLifecycleEvent",
+   "iri": "https://w3id.org/heritagegraph/KumariLifecycleEvent",
    "curie": "hg:KumariLifecycleEvent",
    "kind": "class",
    "label": "Kumari Lifecycle Event",
@@ -859,12 +859,12 @@
     "hg:KumariSelectionEvent"
    ],
    "restrictions": [
-    "hg:boundsTenure max 1",
-    "hg:boundsTenure only hg:KumariTenure"
+    "hg:boundsTenure only hg:KumariTenure",
+    "hg:boundsTenure max 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/KumariRetirementEvent",
+   "iri": "https://w3id.org/heritagegraph/KumariRetirementEvent",
    "curie": "hg:KumariRetirementEvent",
    "kind": "class",
    "label": "Kumari Retirement Event",
@@ -873,18 +873,18 @@
     "hg:KumariLifecycleEvent"
    ],
    "restrictions": [
-    "hg:endedTenureOf max 1",
-    "crm:P4_has_time-span max 1",
     "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:documentedBy only hg:DocumentationActivity",
+    "crm:P4_has_time-span max 1",
     "hg:endedTenureOf min 1",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "crm:P4_has_time-span min 1",
+    "hg:documentedBy only hg:DocumentationActivity",
     "hg:endedTenureOf only hg:KumariTenure",
-    "crm:P4_has_time-span min 1"
+    "hg:endedTenureOf max 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/KumariRole",
+   "iri": "https://w3id.org/heritagegraph/KumariRole",
    "curie": "hg:KumariRole",
    "kind": "class",
    "label": "Kumari Role",
@@ -902,7 +902,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/KumariSelectionEvent",
+   "iri": "https://w3id.org/heritagegraph/KumariSelectionEvent",
    "curie": "hg:KumariSelectionEvent",
    "kind": "class",
    "label": "Kumari Selection Event",
@@ -911,25 +911,25 @@
     "hg:KumariLifecycleEvent"
    ],
    "restrictions": [
-    "hg:initiatedTenure max 1",
     "hg:documentedBy only hg:DocumentationActivity",
-    "hg:confersRole max 1",
-    "crm:P4_has_time-span max 1",
-    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
-    "hg:selectedPerson only crm:E21_Person",
-    "hg:isCriticalForFestival only xsd:boolean",
-    "hg:hasCriterion only hg:SelectionCriterion",
+    "hg:initiatedTenure max 1",
     "hg:initiatedTenure min 1",
-    "hg:initiatedTenure only hg:KumariTenure",
     "hg:selectedPerson max 1",
+    "hg:selectedPerson min 1",
+    "hg:selectedPerson only crm:E21_Person",
     "hg:hasAssertion only crminf:I2_Belief",
-    "hg:isCriticalForFestival max 1",
+    "hg:hasCriterion only hg:SelectionCriterion",
     "hg:confersRole only hg:KumariRole",
-    "hg:selectedPerson min 1"
+    "crm:P4_has_time-span max 1",
+    "hg:isCriticalForFestival only xsd:boolean",
+    "hg:isCriticalForFestival max 1",
+    "hg:confersRole max 1",
+    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
+    "hg:initiatedTenure only hg:KumariTenure"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/KumariTenure",
+   "iri": "https://w3id.org/heritagegraph/KumariTenure",
    "curie": "hg:KumariTenure",
    "kind": "class",
    "label": "Kumari Tenure",
@@ -941,28 +941,28 @@
     "hg:Tenure"
    ],
    "restrictions": [
-    "hg:residenceStructure min 1",
-    "hg:embodiedDeity only hg:Deity",
-    "hg:selectedThrough max 1",
-    "hg:assumesRole only hg:KumariRole",
-    "crm:P4_has_time-span max 1",
-    "hg:tenureHolder only crm:E21_Person",
-    "hg:selectedThrough only hg:KumariSelectionEvent",
-    "hg:embodiedDeity min 1",
-    "hg:enthronedThrough max 1",
-    "hg:hadParticipant only crm:E39_Actor",
-    "hg:supportedByInstitution only crm:E74_Group",
-    "hg:embodiedDeity max 1",
-    "hg:tenureHolder min 1",
-    "hg:documentedBy only hg:DocumentationActivity",
-    "hg:residenceStructure max 1",
-    "hg:residenceStructure only hg:ArchitecturalStructure",
-    "hg:retiredThrough max 1",
     "hg:tenureHolder max 1",
-    "hg:enthronedThrough only hg:KumariEnthronementEvent",
-    "hg:retiredThrough only hg:KumariRetirementEvent",
+    "hg:embodiedDeity only hg:Deity",
+    "hg:documentedBy only hg:DocumentationActivity",
     "crm:P4_has_time-span min 1",
-    "hg:assumesRole max 1"
+    "hg:tenureHolder only crm:E21_Person",
+    "hg:supportedByInstitution only crm:E74_Group",
+    "hg:selectedThrough only hg:KumariSelectionEvent",
+    "hg:residenceStructure max 1",
+    "hg:retiredThrough only hg:KumariRetirementEvent",
+    "hg:embodiedDeity min 1",
+    "hg:hadParticipant only crm:E39_Actor",
+    "hg:enthronedThrough max 1",
+    "hg:enthronedThrough only hg:KumariEnthronementEvent",
+    "hg:residenceStructure only hg:ArchitecturalStructure",
+    "hg:selectedThrough max 1",
+    "crm:P4_has_time-span max 1",
+    "hg:tenureHolder min 1",
+    "hg:retiredThrough max 1",
+    "hg:assumesRole only hg:KumariRole",
+    "hg:assumesRole max 1",
+    "hg:embodiedDeity max 1",
+    "hg:residenceStructure min 1"
    ]
   },
   {
@@ -976,7 +976,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/LineageCriterion",
+   "iri": "https://w3id.org/heritagegraph/LineageCriterion",
    "curie": "hg:LineageCriterion",
    "kind": "class",
    "label": "Lineage Criterion",
@@ -986,7 +986,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/MaskedDance",
+   "iri": "https://w3id.org/heritagegraph/MaskedDance",
    "curie": "hg:MaskedDance",
    "kind": "class",
    "label": "Masked Dance",
@@ -1003,7 +1003,7 @@
    "definition": "Scope note:\nThis class is a specialization of E55 Type and comprises the concepts of materials. \nInstances of E57 Material may denote properties of matter before its use, during its use, and as incorporated in an object, such as ultramarine powder, tempera paste, reinforced concrete. Discrete pieces of raw-materials kept in museums, such as bricks, sheets of fabric, pieces of metal, should be modelled individually in the same way as other objects. Discrete used or processed pieces, such as the stones from Nefer Titi's temple, should be modelled as parts (cf. P46 is composed of (forms part of): E18 Physical Thing).\nThis type is used categorically in the model without reference to instances of it, i.e. the Model does not foresee the description of instances of instances of E57 Material, e.g. “instances of gold”.\nIt is recommended that internationally or nationally agreed codes and terminology should be used.\n\nExamples:\n- brick (Gurcke, 1987)\n- gold (Watson, 1990)\n- aluminium (Norman, 1986)\n- polycarbonate (Mhaske, 2011)\n- resin (Barton, 1992)\n\nIn First Order Logic:\n- E57(x) ⇒ E55(x)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Murti",
+   "iri": "https://w3id.org/heritagegraph/Murti",
    "curie": "hg:Murti",
    "kind": "class",
    "label": "Murti",
@@ -1012,14 +1012,14 @@
     "hg:IconographicObject"
    ],
    "restrictions": [
-    "hg:isAboutDeity max 1",
     "hg:consecratedByEvent max 1",
+    "hg:isAboutDeity max 1",
     "hg:isAboutDeity only hg:Deity",
     "hg:consecratedByEvent only hg:Consecration"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Container",
+   "iri": "https://w3id.org/heritagegraph/Container",
    "curie": "hg:Container",
    "kind": "class",
    "label": "obsolete Container",
@@ -1027,7 +1027,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Metadata",
+   "iri": "https://w3id.org/heritagegraph/Metadata",
    "curie": "hg:Metadata",
    "kind": "class",
    "label": "obsolete Metadata",
@@ -1035,7 +1035,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Office",
+   "iri": "https://w3id.org/heritagegraph/Office",
    "curie": "hg:Office",
    "kind": "class",
    "label": "Office",
@@ -1057,7 +1057,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/OralHistoryInterview",
+   "iri": "https://w3id.org/heritagegraph/OralHistoryInterview",
    "curie": "hg:OralHistoryInterview",
    "kind": "class",
    "label": "Oral History Interview",
@@ -1067,7 +1067,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/OralHistoryRecording",
+   "iri": "https://w3id.org/heritagegraph/OralHistoryRecording",
    "curie": "hg:OralHistoryRecording",
    "kind": "class",
    "label": "Oral History Recording",
@@ -1077,7 +1077,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Pati",
+   "iri": "https://w3id.org/heritagegraph/Pati",
    "curie": "hg:Pati",
    "kind": "class",
    "label": "Pati",
@@ -1090,7 +1090,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Paubha",
+   "iri": "https://w3id.org/heritagegraph/Paubha",
    "curie": "hg:Paubha",
    "kind": "class",
    "label": "Paubha",
@@ -1120,7 +1120,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/PhysicalHeritageThing",
+   "iri": "https://w3id.org/heritagegraph/PhysicalHeritageThing",
    "curie": "hg:PhysicalHeritageThing",
    "kind": "class",
    "label": "Physical Heritage Thing",
@@ -1143,7 +1143,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/PhysicalIntegrityCriterion",
+   "iri": "https://w3id.org/heritagegraph/PhysicalIntegrityCriterion",
    "curie": "hg:PhysicalIntegrityCriterion",
    "kind": "class",
    "label": "Physical Integrity Criterion",
@@ -1160,7 +1160,7 @@
    "definition": "Scope note:\nThis class comprises extents in the natural space where people live, in particular on the surface of the Earth, in the pure sense of physics: independent from temporal phenomena and matter. They may serve describing the physical location of things or phenomena or other areas of interest. Geometrically, instances of E53 Place constitute single contiguous areas or a finite aggregation of disjoint areas in space which are each individually contiguous. They may have fuzzy boundaries.\nThe instances of E53 Place are usually determined by reference to the position of “immobile” objects such as buildings, cities, mountains, rivers, or dedicated geodetic marks, but may also be determined by reference to mobile objects. A Place can be determined by combining a frame of reference and a location with respect to this frame.\nIt is sometimes argued that instances of E53 Place are best identified by global coordinates or absolute reference systems. However, relative references are often more relevant in the context of cultural documentation and tend to be more precise. In particular, people are often interested in position in relation to large, mobile objects, such as ships. For example, the Place at which Nelson died is known with reference to a large mobile object, i.e. H.M.S Victory. A resolution of this Place in terms of absolute coordinates would require knowledge of the movements of the vessel and the precise time of death, either of which may be revised, and the result would lack historical and cultural relevance.\nAny instance of E18 Physical Thing can serve as a frame of reference for an instance of E53 Place. This may be documented using the property P157 is at rest relative to (provides reference space for).\n\nExamples:\n- the extent of the UK in the year 2003\n- the position of the hallmark on the inside of my wedding ring (fictitious)\n- the place referred to in the phrase: “Fish collected at three miles north of the confluence of the Arve and the Rhone”\n- here -&gt; &lt;- [the place between these two arrows in one of the reader's paper copy of this document. Each copy constitutes a different place of this spot.]\n\nIn First Order Logic:\n- E53(x) ⇒ E1(x)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Pokhari",
+   "iri": "https://w3id.org/heritagegraph/Pokhari",
    "curie": "hg:Pokhari",
    "kind": "class",
    "label": "Pokhari",
@@ -1177,7 +1177,7 @@
    "definition": "Scope note:\nThis class comprises activities that are designed to, and succeed in, creating one or more new items. \nIt specializes the notion of modification into production. The decision as to whether or not an object is regarded as new is context sensitive. Normally, items are considered “new” if there is no obvious overall similarity between them and the consumed items and material used in their production. In other cases, an item is considered “new” because it becomes relevant to documentation by a modification. For example, the scribbling of a name on a potsherd may make it a voting token. The original potsherd may not be worth documenting, in contrast to the inscribed one. \nThis entity can be collective: the printing of a thousand books, for example, would normally be considered a single event. \nAn event should also be documented using an instance of E81 Transformation if it results in the destruction of one or more objects and the simultaneous production of others using parts or material from the originals. In this case, the new items have separate identities and matter is preserved, but identity is not.\n\nExamples:\n- the construction of the SS Great Britain (Gregor, 1971)\n- the first casting of the Little Mermaid from the harbour of Copenhagen (Dewey, 2003)\n- Rembrandt’s creating of the seventh state of his etching “Woman sitting half dressed beside a stove”, 1658, identified by Bartsch Number 197 (E12, E65, E81) (Hind, 1923)\n\nIn First Order Logic:\n- E12(x) ⇒ E11(x)\n- E12(x) ⇒ E63(x)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Proposition",
+   "iri": "https://w3id.org/heritagegraph/Proposition",
    "curie": "hg:Proposition",
    "kind": "class",
    "label": "Proposition",
@@ -1187,16 +1187,16 @@
     "crminf:I4_Proposition_Set"
    ],
    "restrictions": [
-    "hg:propositionPredicate max 1",
+    "hg:propositionPredicate only xsd:anyURI",
     "hg:propositionSubject max 1",
-    "hg:propositionObjectEntity max 1",
+    "hg:propositionPredicate max 1",
+    "hg:propositionSubject min 1",
     "hg:propositionLiteralValue only rdfs:Literal",
     "hg:propositionObjectEntity only hg:AssertionSubject",
-    "hg:propositionLiteralValue max 1",
-    "hg:propositionSubject only hg:AssertionSubject",
     "hg:propositionPredicate min 1",
-    "hg:propositionPredicate only xsd:anyURI",
-    "hg:propositionSubject min 1"
+    "hg:propositionSubject only hg:AssertionSubject",
+    "hg:propositionObjectEntity max 1",
+    "hg:propositionLiteralValue max 1"
    ],
    "disjoint_with": [
     "hg:CalendarSystem",
@@ -1218,7 +1218,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ReligiousStructure",
+   "iri": "https://w3id.org/heritagegraph/ReligiousStructure",
    "curie": "hg:ReligiousStructure",
    "kind": "class",
    "label": "Religious Structure",
@@ -1234,7 +1234,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ReligiousTradition",
+   "iri": "https://w3id.org/heritagegraph/ReligiousTradition",
    "curie": "hg:ReligiousTradition",
    "kind": "class",
    "label": "Religious Tradition",
@@ -1253,7 +1253,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RestHouse",
+   "iri": "https://w3id.org/heritagegraph/RestHouse",
    "curie": "hg:RestHouse",
    "kind": "class",
    "label": "Rest House",
@@ -1268,7 +1268,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualAssessment",
+   "iri": "https://w3id.org/heritagegraph/RitualAssessment",
    "curie": "hg:RitualAssessment",
    "kind": "class",
    "label": "Ritual Assessment",
@@ -1280,24 +1280,24 @@
     "hg:FearlessnessAssessment"
    ],
    "restrictions": [
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:documentedBy only hg:DocumentationActivity",
     "hg:partOfSelection only hg:KumariSelectionEvent",
-    "hg:assessesCandidate max 1",
+    "crm:P4_has_time-span max 1",
     "hg:assessesCandidate only crm:E21_Person",
+    "hg:assessesCandidate max 1",
     "hg:partOfSelection max 1",
-    "crm:P4_has_time-span max 1"
+    "hg:documentedBy only hg:DocumentationActivity",
+    "hg:hasAssertion only crminf:I2_Belief"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualEvent",
+   "iri": "https://w3id.org/heritagegraph/RitualEvent",
    "curie": "hg:RitualEvent",
    "kind": "class",
    "label": "Ritual Event",
    "definition": "Intentional ritual activity that activates sacred space, invokes deities, and binds social groups. An instance is one dated occurrence (one CIDOC-CRM E7 with at most one time-span), e.g. the Indra Jatra of 2025; the recurring practice it belongs to (annual, by lunar date) is described by hg:recurrencePattern and hg:lunarDateTithi, not by the instance's time-span.",
    "superclasses": [
-    "crm:E7_Activity",
-    "prov:Activity"
+    "prov:Activity",
+    "crm:E7_Activity"
    ],
    "subclasses": [
     "hg:Consecration",
@@ -1308,27 +1308,27 @@
     "hg:RitualAssessment"
    ],
    "restrictions": [
-    "hg:endPlace max 1",
-    "hg:recurrencePattern only rdf:PlainLiteral",
-    "hg:invokesDeity only hg:Deity",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:managedByGuthi only hg:Guthi",
-    "hg:lunarDateTithi only rdf:PlainLiteral",
-    "hg:ritualType max 1",
     "hg:ritualType only hg:RitualType",
-    "hg:routePlaces only crm:E53_Place",
+    "hg:startPlace max 1",
+    "crm:P4_has_time-span max 1",
+    "hg:documentedBy only hg:DocumentationActivity",
+    "hg:routeDescription only rdf:PlainLiteral",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:endPlace max 1",
     "hg:startPlace only crm:E53_Place",
     "hg:endPlace only crm:E53_Place",
+    "hg:managedByGuthi only hg:Guthi",
+    "hg:invokesDeity only hg:Deity",
     "hg:hadParticipant only crm:E39_Actor",
+    "hg:recurrencePattern only rdf:PlainLiteral",
     "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
-    "hg:routeDescription only rdf:PlainLiteral",
-    "crm:P4_has_time-span max 1",
-    "hg:startPlace max 1",
-    "hg:documentedBy only hg:DocumentationActivity"
+    "hg:routePlaces only crm:E53_Place",
+    "hg:lunarDateTithi only rdf:PlainLiteral",
+    "hg:ritualType max 1"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualOffice",
+   "iri": "https://w3id.org/heritagegraph/RitualOffice",
    "curie": "hg:RitualOffice",
    "kind": "class",
    "label": "Ritual Office",
@@ -1341,7 +1341,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType",
+   "iri": "https://w3id.org/heritagegraph/RitualType",
    "curie": "hg:RitualType",
    "kind": "class",
    "label": "Ritual Type",
@@ -1351,7 +1351,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Sattal",
+   "iri": "https://w3id.org/heritagegraph/Sattal",
    "curie": "hg:Sattal",
    "kind": "class",
    "label": "Sattal",
@@ -1361,7 +1361,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/SelectionCriterion",
+   "iri": "https://w3id.org/heritagegraph/SelectionCriterion",
    "curie": "hg:SelectionCriterion",
    "kind": "class",
    "label": "Selection Criterion",
@@ -1387,7 +1387,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/StateHeritageAuthority",
+   "iri": "https://w3id.org/heritagegraph/StateHeritageAuthority",
    "curie": "hg:StateHeritageAuthority",
    "kind": "class",
    "label": "State Heritage Authority",
@@ -1397,7 +1397,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/StructureType",
+   "iri": "https://w3id.org/heritagegraph/StructureType",
    "curie": "hg:StructureType",
    "kind": "class",
    "label": "Structure Type",
@@ -1416,7 +1416,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Stupa",
+   "iri": "https://w3id.org/heritagegraph/Stupa",
    "curie": "hg:Stupa",
    "kind": "class",
    "label": "Stupa",
@@ -1426,7 +1426,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/SyncreticRelationship",
+   "iri": "https://w3id.org/heritagegraph/SyncreticRelationship",
    "curie": "hg:SyncreticRelationship",
    "kind": "class",
    "label": "Syncretic Relationship",
@@ -1436,16 +1436,16 @@
     "crm:E13_Attribute_Assignment"
    ],
    "restrictions": [
-    "hg:syncreticType only hg:SyncreticType",
+    "hg:syncreticType max 1",
+    "hg:documentedBy only hg:DocumentationActivity",
     "crm:P140_assigned_attribute_to min 1",
     "crm:P141_assigned min 1",
-    "hg:documentedBy only hg:DocumentationActivity",
-    "hg:mentionedInSource only hg:DataSource",
-    "hg:syncreticType max 1"
+    "hg:syncreticType only hg:SyncreticType",
+    "hg:mentionedInSource only hg:DataSource"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/SyncreticType",
+   "iri": "https://w3id.org/heritagegraph/SyncreticType",
    "curie": "hg:SyncreticType",
    "kind": "class",
    "label": "Syncretic Type",
@@ -1455,7 +1455,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Temple",
+   "iri": "https://w3id.org/heritagegraph/Temple",
    "curie": "hg:Temple",
    "kind": "class",
    "label": "Temple",
@@ -1467,13 +1467,13 @@
     "hg:ReligiousStructure"
    ],
    "restrictions": [
-    "hg:hasArchitecturalStyle max 1",
     "hg:enshrinesDeityThroughEvent only hg:Enshrinement",
+    "hg:hasArchitecturalStyle max 1",
     "hg:hasArchitecturalStyle only hg:ArchitecturalStyle"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Tenure",
+   "iri": "https://w3id.org/heritagegraph/Tenure",
    "curie": "hg:Tenure",
    "kind": "class",
    "label": "Tenure",
@@ -1488,12 +1488,12 @@
     "hg:KumariTenure"
    ],
    "restrictions": [
+    "crm:P4_has_time-span max 1",
     "hg:tenureOffice only hg:Office",
     "hg:tenureOpenedBy only hg:TenureEvent",
-    "crm:P4_has_time-span max 1",
-    "hg:tenureHolder max 1",
-    "hg:tenureClosedBy only hg:TenureEvent",
     "hg:hasAssertion only crminf:I2_Belief",
+    "hg:tenureClosedBy only hg:TenureEvent",
+    "hg:tenureHolder max 1",
     "hg:tenureOffice max 1",
     "hg:tenureHolder only crm:E39_Actor"
    ],
@@ -1502,14 +1502,14 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/TenureEvent",
+   "iri": "https://w3id.org/heritagegraph/TenureEvent",
    "curie": "hg:TenureEvent",
    "kind": "class",
    "label": "Tenure Event",
    "definition": "An event that opens or closes a Tenure: a ritual (an enthronement, a retirement), a transfer of custody, an endowment event, a documentation or historical event, any other activity, or a death."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ThirtyTwoPerfectionsCriterion",
+   "iri": "https://w3id.org/heritagegraph/ThirtyTwoPerfectionsCriterion",
    "curie": "hg:ThirtyTwoPerfectionsCriterion",
    "kind": "class",
    "label": "Thirty Two Perfections Criterion",
@@ -1558,7 +1558,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/Verification",
+   "iri": "https://w3id.org/heritagegraph/Verification",
    "curie": "hg:Verification",
    "kind": "class",
    "label": "Verification",
@@ -1567,13 +1567,13 @@
     "hg:DocumentationActivity"
    ],
    "restrictions": [
-    "hg:verifiedByExpert only crm:E21_Person",
     "hg:verificationMethod only rdf:PlainLiteral",
+    "hg:verifiedByExpert only crm:E21_Person",
     "hg:verifiedAssertion only crminf:I2_Belief"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/WaterStructure",
+   "iri": "https://w3id.org/heritagegraph/WaterStructure",
    "curie": "hg:WaterStructure",
    "kind": "class",
    "label": "Water Structure",
@@ -1604,7 +1604,7 @@
    "definition": "An object property to express the accountability of an agent towards another agent. The subordinate agent acted on behalf of the responsible agent in an actual activity."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/architecturalStructures",
+   "iri": "https://w3id.org/heritagegraph/architecturalStructures",
    "curie": "hg:architecturalStructures",
    "kind": "object_property",
    "label": "Architectural structures",
@@ -1620,7 +1620,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/assertsAbout",
+   "iri": "https://w3id.org/heritagegraph/assertsAbout",
    "curie": "hg:assertsAbout",
    "kind": "object_property",
    "label": "Asserts about",
@@ -1636,7 +1636,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/assessesCandidate",
+   "iri": "https://w3id.org/heritagegraph/assessesCandidate",
    "curie": "hg:assessesCandidate",
    "kind": "object_property",
    "label": "Assesses candidate",
@@ -1663,7 +1663,7 @@
    "definition": "Quantification: many to many (0,n:0,n)\n\nScope note:\nThis property associates an instance of E13 Attribute Assignment with the instance of E1 CRM Entity about which it made an attribution. The instance of E1 CRM Entity plays the role of the domain of the attribution. \nThe kind of attribution made should be documented using P177 assigned property of type (is type of property assigned).\n\nExamples:\n- The Current Ownership Assessment of Martin Doerr’s silver cup February 1997 (E13) assigned attribute to Martin Doerr’s silver cup (E22). (fictitious)\n- The Identifier Assignment on 1(st) June 1997 of the silver cup donated by Martin Doerr (E15) assigned attribute to silver cup 232 (E22). (fictitious)\n- The examination of MS Sinai Greek 418 (E13) assigned attribute to MS Sinai Greek 418 (E22). (Honey and Pickwoad, 2010)\n\nIn First Order Logic:\n- P140(x,y) ⇒ E13(x)\n- P140(x,y) ⇒ E1(y)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/assumesRole",
+   "iri": "https://w3id.org/heritagegraph/assumesRole",
    "curie": "hg:assumesRole",
    "kind": "object_property",
    "label": "Assumes role",
@@ -1679,7 +1679,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/birthTimespan",
+   "iri": "https://w3id.org/heritagegraph/birthTimespan",
    "curie": "hg:birthTimespan",
    "kind": "object_property",
    "label": "Birth timespan",
@@ -1692,7 +1692,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/boundsTenure",
+   "iri": "https://w3id.org/heritagegraph/boundsTenure",
    "curie": "hg:boundsTenure",
    "kind": "object_property",
    "label": "Bounds tenure",
@@ -1723,7 +1723,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/commissionedBy",
+   "iri": "https://w3id.org/heritagegraph/commissionedBy",
    "curie": "hg:commissionedBy",
    "kind": "object_property",
    "label": "Commissioned by",
@@ -1746,7 +1746,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/concernsEndowment",
+   "iri": "https://w3id.org/heritagegraph/concernsEndowment",
    "curie": "hg:concernsEndowment",
    "kind": "object_property",
    "label": "Concerns endowment",
@@ -1759,7 +1759,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/confersRole",
+   "iri": "https://w3id.org/heritagegraph/confersRole",
    "curie": "hg:confersRole",
    "kind": "object_property",
    "label": "Confers role",
@@ -1773,7 +1773,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/confidenceMethod",
+   "iri": "https://w3id.org/heritagegraph/confidenceMethod",
    "curie": "hg:confidenceMethod",
    "kind": "object_property",
    "label": "Confidence method",
@@ -1786,7 +1786,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/consecratedByEvent",
+   "iri": "https://w3id.org/heritagegraph/consecratedByEvent",
    "curie": "hg:consecratedByEvent",
    "kind": "object_property",
    "label": "Consecrated by event",
@@ -1809,7 +1809,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/custodyClosedBy",
+   "iri": "https://w3id.org/heritagegraph/custodyClosedBy",
    "curie": "hg:custodyClosedBy",
    "kind": "object_property",
    "label": "Custody closed by",
@@ -1825,7 +1825,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/custodyHolder",
+   "iri": "https://w3id.org/heritagegraph/custodyHolder",
    "curie": "hg:custodyHolder",
    "kind": "object_property",
    "label": "Custody holder",
@@ -1841,7 +1841,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/custodyObject",
+   "iri": "https://w3id.org/heritagegraph/custodyObject",
    "curie": "hg:custodyObject",
    "kind": "object_property",
    "label": "Custody object",
@@ -1854,7 +1854,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/custodyOpenedBy",
+   "iri": "https://w3id.org/heritagegraph/custodyOpenedBy",
    "curie": "hg:custodyOpenedBy",
    "kind": "object_property",
    "label": "Custody opened by",
@@ -1897,7 +1897,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/sourcePublisher",
+   "iri": "https://w3id.org/heritagegraph/sourcePublisher",
    "curie": "hg:sourcePublisher",
    "kind": "object_property",
    "label": "Datacite publisher",
@@ -1910,7 +1910,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/deathTimespan",
+   "iri": "https://w3id.org/heritagegraph/deathTimespan",
    "curie": "hg:deathTimespan",
    "kind": "object_property",
    "label": "Death timespan",
@@ -1953,21 +1953,21 @@
    "definition": "Quantification of the inverse property: one to many, necessary (1,n:0,1)\n\nScope note of the inverse property:\nThis property links an instance of E69 Death to the instance of E21 Person that died.\nAn instance of E69 Death may involve multiple people, for example in the case of a battle or disaster.\nThis is not intended for use with general natural history material, only people.\n\nExamples of the inverse property:\n- Mozart’s death (E69) was death of Mozart (E21). (Sitwell, 2017)\n\nIn First Order Logic of the inverse property:\n- P100(x,y) ⇒ E69(x)\n- P100(x,y) ⇒ E21(y)\n- P100(x,y) ⇒ P93(x,y)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/mentionedInSource",
+   "iri": "https://w3id.org/heritagegraph/mentionedInSource",
    "curie": "hg:mentionedInSource",
    "kind": "object_property",
    "label": "Documented in source",
    "definition": "Source(s) that mention/document this entity: the normative way to cite a source for a description of a heritage thing, event, actor or relationship. Distinct from prov:wasDerivedFrom, which is used only on assertions (I2 Belief) with prov:wasAttributedTo for the claimant. A source's own bibliographic data uses hg:sourceCitation, hg:sourceCreator, hg:sourceUrl and hg:persistentIdentifier. Entity-mention is not logical derivation.",
    "domain": [
-    "hg:ArchitecturalStructure",
-    "hg:SyncreticRelationship"
+    "hg:SyncreticRelationship",
+    "hg:ArchitecturalStructure"
    ],
    "range": [
     "hg:DataSource"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/dutyFor",
+   "iri": "https://w3id.org/heritagegraph/dutyFor",
    "curie": "hg:dutyFor",
    "kind": "object_property",
    "label": "Duty for",
@@ -1980,7 +1980,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/embodiedDeity",
+   "iri": "https://w3id.org/heritagegraph/embodiedDeity",
    "curie": "hg:embodiedDeity",
    "kind": "object_property",
    "label": "Embodied deity",
@@ -1993,7 +1993,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/endPlace",
+   "iri": "https://w3id.org/heritagegraph/endPlace",
    "curie": "hg:endPlace",
    "kind": "object_property",
    "label": "End place",
@@ -2006,7 +2006,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/endedTenureOf",
+   "iri": "https://w3id.org/heritagegraph/endedTenureOf",
    "curie": "hg:endedTenureOf",
    "kind": "object_property",
    "label": "Ended tenure of",
@@ -2025,7 +2025,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/endowedLand",
+   "iri": "https://w3id.org/heritagegraph/endowedLand",
    "curie": "hg:endowedLand",
    "kind": "object_property",
    "label": "Endowed land",
@@ -2038,7 +2038,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/endowmentDonor",
+   "iri": "https://w3id.org/heritagegraph/endowmentDonor",
    "curie": "hg:endowmentDonor",
    "kind": "object_property",
    "label": "Endowment donor",
@@ -2054,7 +2054,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/endowmentRecipient",
+   "iri": "https://w3id.org/heritagegraph/endowmentRecipient",
    "curie": "hg:endowmentRecipient",
    "kind": "object_property",
    "label": "Endowment recipient",
@@ -2080,7 +2080,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/enshrinedDeity",
+   "iri": "https://w3id.org/heritagegraph/enshrinedDeity",
    "curie": "hg:enshrinedDeity",
    "kind": "object_property",
    "label": "Enshrined deity",
@@ -2099,7 +2099,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/enshrinedInStructure",
+   "iri": "https://w3id.org/heritagegraph/enshrinedInStructure",
    "curie": "hg:enshrinedInStructure",
    "kind": "object_property",
    "label": "Enshrined in structure",
@@ -2118,7 +2118,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/enshrinesDeityThroughEvent",
+   "iri": "https://w3id.org/heritagegraph/enshrinesDeityThroughEvent",
    "curie": "hg:enshrinesDeityThroughEvent",
    "kind": "object_property",
    "label": "Enshrines deity through event",
@@ -2134,7 +2134,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/enthronedPerson",
+   "iri": "https://w3id.org/heritagegraph/enthronedPerson",
    "curie": "hg:enthronedPerson",
    "kind": "object_property",
    "label": "Enthroned person",
@@ -2147,7 +2147,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/enthronedThrough",
+   "iri": "https://w3id.org/heritagegraph/enthronedThrough",
    "curie": "hg:enthronedThrough",
    "kind": "object_property",
    "label": "Enthroned through",
@@ -2199,7 +2199,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/hadParticipant",
+   "iri": "https://w3id.org/heritagegraph/hadParticipant",
    "curie": "hg:hadParticipant",
    "kind": "object_property",
    "label": "Had participant",
@@ -2213,7 +2213,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/accessProtocol",
+   "iri": "https://w3id.org/heritagegraph/accessProtocol",
    "curie": "hg:accessProtocol",
    "kind": "object_property",
    "label": "has access protocol",
@@ -2229,7 +2229,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/hasArchitecturalStyle",
+   "iri": "https://w3id.org/heritagegraph/hasArchitecturalStyle",
    "curie": "hg:hasArchitecturalStyle",
    "kind": "object_property",
    "label": "Has architectural style",
@@ -2245,7 +2245,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/hasAssertion",
+   "iri": "https://w3id.org/heritagegraph/hasAssertion",
    "curie": "hg:hasAssertion",
    "kind": "object_property",
    "label": "Has assertion",
@@ -2261,7 +2261,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/calendarSystem",
+   "iri": "https://w3id.org/heritagegraph/calendarSystem",
    "curie": "hg:calendarSystem",
    "kind": "object_property",
    "label": "has calendar system",
@@ -2274,7 +2274,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/hasConditionType",
+   "iri": "https://w3id.org/heritagegraph/hasConditionType",
    "curie": "hg:hasConditionType",
    "kind": "object_property",
    "label": "Has condition type",
@@ -2290,7 +2290,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/hasCriterion",
+   "iri": "https://w3id.org/heritagegraph/hasCriterion",
    "curie": "hg:hasCriterion",
    "kind": "object_property",
    "label": "Has criterion",
@@ -2320,7 +2320,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/datePrecision",
+   "iri": "https://w3id.org/heritagegraph/datePrecision",
    "curie": "hg:datePrecision",
    "kind": "object_property",
    "label": "has date precision",
@@ -2333,7 +2333,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/destructionEvent",
+   "iri": "https://w3id.org/heritagegraph/destructionEvent",
    "curie": "hg:destructionEvent",
    "kind": "object_property",
    "label": "has destruction event",
@@ -2349,7 +2349,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/endowmentEventType",
+   "iri": "https://w3id.org/heritagegraph/endowmentEventType",
    "curie": "hg:endowmentEventType",
    "kind": "object_property",
    "label": "has endowment event type",
@@ -2362,7 +2362,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/existenceStatus",
+   "iri": "https://w3id.org/heritagegraph/existenceStatus",
    "curie": "hg:existenceStatus",
    "kind": "object_property",
    "label": "has existence status",
@@ -2375,7 +2375,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/guthiType",
+   "iri": "https://w3id.org/heritagegraph/guthiType",
    "curie": "hg:guthiType",
    "kind": "object_property",
    "label": "has guthi type",
@@ -2408,7 +2408,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/hasReligiousTradition",
+   "iri": "https://w3id.org/heritagegraph/hasReligiousTradition",
    "curie": "hg:hasReligiousTradition",
    "kind": "object_property",
    "label": "Has religious tradition",
@@ -2425,7 +2425,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ritualType",
+   "iri": "https://w3id.org/heritagegraph/ritualType",
    "curie": "hg:ritualType",
    "kind": "object_property",
    "label": "has ritual type",
@@ -2441,7 +2441,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/structureType",
+   "iri": "https://w3id.org/heritagegraph/structureType",
    "curie": "hg:structureType",
    "kind": "object_property",
    "label": "has structure type",
@@ -2457,7 +2457,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/syncreticType",
+   "iri": "https://w3id.org/heritagegraph/syncreticType",
    "curie": "hg:syncreticType",
    "kind": "object_property",
    "label": "has syncretic type",
@@ -2496,7 +2496,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/hypothesizedLocation",
+   "iri": "https://w3id.org/heritagegraph/hypothesizedLocation",
    "curie": "hg:hypothesizedLocation",
    "kind": "object_property",
    "label": "Hypothesized location",
@@ -2509,7 +2509,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/initiatedTenure",
+   "iri": "https://w3id.org/heritagegraph/initiatedTenure",
    "curie": "hg:initiatedTenure",
    "kind": "object_property",
    "label": "Initiated tenure",
@@ -2528,7 +2528,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/invokesDeity",
+   "iri": "https://w3id.org/heritagegraph/invokesDeity",
    "curie": "hg:invokesDeity",
    "kind": "object_property",
    "label": "Invokes deity",
@@ -2554,7 +2554,7 @@
    "definition": "Quantification: many to many (0,n:0,n)\n\nScope note:\nThis property documents that an instance of E89 Propositional Object has as subject an instance of E1 CRM Entity. \nThis differs from P67 refers to (is referred to by), which refers to an instance of E1 CRM Entity, in that it describes the primary subject or subjects of an instance of E89 Propositional Object.\n\nExamples:\n- The text entitled ‘Reach for the sky’ (E33) is about Douglas Bader (E21). (Brickhill, 2001)\n\nIn First Order Logic:\n- P129(x,y) ⇒ E89(x)\n- P129(x,y) ⇒ E1(y) \n- P129(x,y) ⇒ P67(x,y)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/isAboutDeity",
+   "iri": "https://w3id.org/heritagegraph/isAboutDeity",
    "curie": "hg:isAboutDeity",
    "kind": "object_property",
    "label": "Is about deity",
@@ -2607,7 +2607,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/isEnshrinedThroughEvent",
+   "iri": "https://w3id.org/heritagegraph/isEnshrinedThroughEvent",
    "curie": "hg:isEnshrinedThroughEvent",
    "kind": "object_property",
    "label": "Is enshrined through event",
@@ -2630,7 +2630,7 @@
    "definition": "Quantification of the inverse property: many to many, necessary (1,n:0,n)\n\nScope note of the inverse property:\nThis property identifies an instance of E53 Place as the former or current location of an instance of E18 Physical Thing.\nIn the case of instances of E19 Physical Object, the property does not allow any indication of the Time-Span during which the instance of E19 Physical Object was located at this instance of E53 Place, nor if this is the current location.\nIn the case of immobile objects, the Place would normally correspond to the Place of creation.\nThis property is a shortcut. A more detailed representation can make use of the fully developed (i.e. indirect) path from E19 Physical Object, though, P25i moved by, E9 Move, P26 moved to or P27 moved from to E53 Place.\n\nExamples of the inverse property:\n- Silver cup 232 (E22) has former or current location Display Case 4, Room 23, Museum of Oxford (E53). (fictitious)\n\nIn First Order Logic of the inverse property:\n- P53(x,y) ⇒ E18(x)\n- P53(x,y) ⇒ E53(y)\n- P53(x,y) ⇐ (∃z) [E9(z) ˄ P25i(x,z) ˄ [P26(z,y) ˅ P27(z,y)]]"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/isInvokedInRitual",
+   "iri": "https://w3id.org/heritagegraph/isInvokedInRitual",
    "curie": "hg:isInvokedInRitual",
    "kind": "object_property",
    "label": "Is invoked in ritual",
@@ -2649,7 +2649,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/isPrimaryForTradition",
+   "iri": "https://w3id.org/heritagegraph/isPrimaryForTradition",
    "curie": "hg:isPrimaryForTradition",
    "kind": "object_property",
    "label": "Is primary for tradition",
@@ -2662,7 +2662,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/makesDeityPresent",
+   "iri": "https://w3id.org/heritagegraph/makesDeityPresent",
    "curie": "hg:makesDeityPresent",
    "kind": "object_property",
    "label": "Makes deity present",
@@ -2675,21 +2675,21 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/managedByGuthi",
+   "iri": "https://w3id.org/heritagegraph/managedByGuthi",
    "curie": "hg:managedByGuthi",
    "kind": "object_property",
    "label": "Managed by guthi",
    "definition": "Guthi organization managing this structure or ritual.",
    "domain": [
-    "hg:RitualEvent",
-    "hg:ArchitecturalStructure"
+    "hg:ArchitecturalStructure",
+    "hg:RitualEvent"
    ],
    "range": [
     "hg:Guthi"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/mandatedBy",
+   "iri": "https://w3id.org/heritagegraph/mandatedBy",
    "curie": "hg:mandatedBy",
    "kind": "object_property",
    "label": "Mandated by",
@@ -2702,7 +2702,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/actors",
+   "iri": "https://w3id.org/heritagegraph/actors",
    "curie": "hg:actors",
    "kind": "object_property",
    "label": "obsolete actors",
@@ -2710,7 +2710,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/architectural_elements",
+   "iri": "https://w3id.org/heritagegraph/architectural_elements",
    "curie": "hg:architectural_elements",
    "kind": "object_property",
    "label": "obsolete architectural elements",
@@ -2718,7 +2718,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/assertions",
+   "iri": "https://w3id.org/heritagegraph/assertions",
    "curie": "hg:assertions",
    "kind": "object_property",
    "label": "obsolete assertions",
@@ -2726,7 +2726,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/calendar_systems",
+   "iri": "https://w3id.org/heritagegraph/calendar_systems",
    "curie": "hg:calendar_systems",
    "kind": "object_property",
    "label": "obsolete calendar systems",
@@ -2734,7 +2734,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/caste_groups",
+   "iri": "https://w3id.org/heritagegraph/caste_groups",
    "curie": "hg:caste_groups",
    "kind": "object_property",
    "label": "obsolete caste groups",
@@ -2742,7 +2742,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/condition_assessments",
+   "iri": "https://w3id.org/heritagegraph/condition_assessments",
    "curie": "hg:condition_assessments",
    "kind": "object_property",
    "label": "obsolete condition assessments",
@@ -2750,7 +2750,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/condition_states",
+   "iri": "https://w3id.org/heritagegraph/condition_states",
    "curie": "hg:condition_states",
    "kind": "object_property",
    "label": "obsolete condition states",
@@ -2758,7 +2758,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/consecration_events",
+   "iri": "https://w3id.org/heritagegraph/consecration_events",
    "curie": "hg:consecration_events",
    "kind": "object_property",
    "label": "obsolete consecration events",
@@ -2766,7 +2766,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/custody_events",
+   "iri": "https://w3id.org/heritagegraph/custody_events",
    "curie": "hg:custody_events",
    "kind": "object_property",
    "label": "obsolete custody events",
@@ -2774,7 +2774,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/data_custodians",
+   "iri": "https://w3id.org/heritagegraph/data_custodians",
    "curie": "hg:data_custodians",
    "kind": "object_property",
    "label": "obsolete data custodians",
@@ -2782,7 +2782,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/data_sources",
+   "iri": "https://w3id.org/heritagegraph/data_sources",
    "curie": "hg:data_sources",
    "kind": "object_property",
    "label": "obsolete data sources",
@@ -2790,7 +2790,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/deities",
+   "iri": "https://w3id.org/heritagegraph/deities",
    "curie": "hg:deities",
    "kind": "object_property",
    "label": "obsolete deities",
@@ -2798,7 +2798,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/documentation_activities",
+   "iri": "https://w3id.org/heritagegraph/documentation_activities",
    "curie": "hg:documentation_activities",
    "kind": "object_property",
    "label": "obsolete documentation activities",
@@ -2806,7 +2806,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/enshrinement_events",
+   "iri": "https://w3id.org/heritagegraph/enshrinement_events",
    "curie": "hg:enshrinement_events",
    "kind": "object_property",
    "label": "obsolete enshrinement events",
@@ -2814,7 +2814,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/festivals",
+   "iri": "https://w3id.org/heritagegraph/festivals",
    "curie": "hg:festivals",
    "kind": "object_property",
    "label": "obsolete festivals",
@@ -2822,7 +2822,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/guthis",
+   "iri": "https://w3id.org/heritagegraph/guthis",
    "curie": "hg:guthis",
    "kind": "object_property",
    "label": "obsolete guthis",
@@ -2830,7 +2830,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/metadata",
+   "iri": "https://w3id.org/heritagegraph/metadata",
    "curie": "hg:metadata",
    "kind": "object_property",
    "label": "obsolete has metadata",
@@ -2838,7 +2838,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/historical_events",
+   "iri": "https://w3id.org/heritagegraph/historical_events",
    "curie": "hg:historical_events",
    "kind": "object_property",
    "label": "obsolete historical events",
@@ -2846,7 +2846,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/human_made_objects",
+   "iri": "https://w3id.org/heritagegraph/human_made_objects",
    "curie": "hg:human_made_objects",
    "kind": "object_property",
    "label": "obsolete human made objects",
@@ -2854,7 +2854,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/iconographic_objects",
+   "iri": "https://w3id.org/heritagegraph/iconographic_objects",
    "curie": "hg:iconographic_objects",
    "kind": "object_property",
    "label": "obsolete iconographic objects",
@@ -2862,7 +2862,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/information_objects",
+   "iri": "https://w3id.org/heritagegraph/information_objects",
    "curie": "hg:information_objects",
    "kind": "object_property",
    "label": "obsolete information objects",
@@ -2870,7 +2870,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/kumari_lifecycle_events",
+   "iri": "https://w3id.org/heritagegraph/kumari_lifecycle_events",
    "curie": "hg:kumari_lifecycle_events",
    "kind": "object_property",
    "label": "obsolete kumari lifecycle events",
@@ -2878,7 +2878,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/kumari_roles",
+   "iri": "https://w3id.org/heritagegraph/kumari_roles",
    "curie": "hg:kumari_roles",
    "kind": "object_property",
    "label": "obsolete kumari roles",
@@ -2886,7 +2886,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/kumari_tenures",
+   "iri": "https://w3id.org/heritagegraph/kumari_tenures",
    "curie": "hg:kumari_tenures",
    "kind": "object_property",
    "label": "obsolete kumari tenures",
@@ -2894,7 +2894,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/materials",
+   "iri": "https://w3id.org/heritagegraph/materials",
    "curie": "hg:materials",
    "kind": "object_property",
    "label": "obsolete materials",
@@ -2902,7 +2902,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/persons",
+   "iri": "https://w3id.org/heritagegraph/persons",
    "curie": "hg:persons",
    "kind": "object_property",
    "label": "obsolete persons",
@@ -2910,7 +2910,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/physical_heritage_things",
+   "iri": "https://w3id.org/heritagegraph/physical_heritage_things",
    "curie": "hg:physical_heritage_things",
    "kind": "object_property",
    "label": "obsolete physical heritage things",
@@ -2918,7 +2918,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/places",
+   "iri": "https://w3id.org/heritagegraph/places",
    "curie": "hg:places",
    "kind": "object_property",
    "label": "obsolete places",
@@ -2926,7 +2926,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/production_events",
+   "iri": "https://w3id.org/heritagegraph/production_events",
    "curie": "hg:production_events",
    "kind": "object_property",
    "label": "obsolete production events",
@@ -2934,7 +2934,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/propositions",
+   "iri": "https://w3id.org/heritagegraph/propositions",
    "curie": "hg:propositions",
    "kind": "object_property",
    "label": "obsolete propositions",
@@ -2942,7 +2942,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/religious_traditions",
+   "iri": "https://w3id.org/heritagegraph/religious_traditions",
    "curie": "hg:religious_traditions",
    "kind": "object_property",
    "label": "obsolete religious traditions",
@@ -2950,7 +2950,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ritual_assessments",
+   "iri": "https://w3id.org/heritagegraph/ritual_assessments",
    "curie": "hg:ritual_assessments",
    "kind": "object_property",
    "label": "obsolete ritual assessments",
@@ -2958,7 +2958,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ritual_events",
+   "iri": "https://w3id.org/heritagegraph/ritual_events",
    "curie": "hg:ritual_events",
    "kind": "object_property",
    "label": "obsolete ritual events",
@@ -2966,7 +2966,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/selection_criteria",
+   "iri": "https://w3id.org/heritagegraph/selection_criteria",
    "curie": "hg:selection_criteria",
    "kind": "object_property",
    "label": "obsolete selection criteria",
@@ -2974,7 +2974,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/structures",
+   "iri": "https://w3id.org/heritagegraph/structures",
    "curie": "hg:structures",
    "kind": "object_property",
    "label": "obsolete structures",
@@ -2982,7 +2982,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/syncretic_relationships",
+   "iri": "https://w3id.org/heritagegraph/syncretic_relationships",
    "curie": "hg:syncretic_relationships",
    "kind": "object_property",
    "label": "obsolete syncretic relationships",
@@ -2990,7 +2990,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/techniques",
+   "iri": "https://w3id.org/heritagegraph/techniques",
    "curie": "hg:techniques",
    "kind": "object_property",
    "label": "obsolete techniques",
@@ -2998,7 +2998,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/time_spans",
+   "iri": "https://w3id.org/heritagegraph/time_spans",
    "curie": "hg:time_spans",
    "kind": "object_property",
    "label": "obsolete time spans",
@@ -3021,7 +3021,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/partOfSelection",
+   "iri": "https://w3id.org/heritagegraph/partOfSelection",
    "curie": "hg:partOfSelection",
    "kind": "object_property",
    "label": "Part of selection",
@@ -3034,7 +3034,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/participatesInRitual",
+   "iri": "https://w3id.org/heritagegraph/participatesInRitual",
    "curie": "hg:participatesInRitual",
    "kind": "object_property",
    "label": "Participates in ritual",
@@ -3063,7 +3063,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/performedByGroup",
+   "iri": "https://w3id.org/heritagegraph/performedByGroup",
    "curie": "hg:performedByGroup",
    "kind": "object_property",
    "label": "Performed by group",
@@ -3079,7 +3079,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/performsRitual",
+   "iri": "https://w3id.org/heritagegraph/performsRitual",
    "curie": "hg:performsRitual",
    "kind": "object_property",
    "label": "Performs ritual",
@@ -3095,7 +3095,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/propositionObjectEntity",
+   "iri": "https://w3id.org/heritagegraph/propositionObjectEntity",
    "curie": "hg:propositionObjectEntity",
    "kind": "object_property",
    "label": "Proposition object entity",
@@ -3108,7 +3108,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/propositionSubject",
+   "iri": "https://w3id.org/heritagegraph/propositionSubject",
    "curie": "hg:propositionSubject",
    "kind": "object_property",
    "label": "Proposition subject",
@@ -3121,7 +3121,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/publicationTimespan",
+   "iri": "https://w3id.org/heritagegraph/publicationTimespan",
    "curie": "hg:publicationTimespan",
    "kind": "object_property",
    "label": "Publication timespan",
@@ -3134,7 +3134,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/documents",
+   "iri": "https://w3id.org/heritagegraph/documents",
    "curie": "hg:documents",
    "kind": "object_property",
    "label": "records",
@@ -3150,7 +3150,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/residenceStructure",
+   "iri": "https://w3id.org/heritagegraph/residenceStructure",
    "curie": "hg:residenceStructure",
    "kind": "object_property",
    "label": "Residence structure",
@@ -3163,7 +3163,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/retiredThrough",
+   "iri": "https://w3id.org/heritagegraph/retiredThrough",
    "curie": "hg:retiredThrough",
    "kind": "object_property",
    "label": "Retired through",
@@ -3189,7 +3189,7 @@
    "definition": "Quantification: many to many (0,n:0,n)\n\nScope note:\nThis property identifies the instance of E39 Actor who holds the instances of E30 Right to an instance of E72 Legal Object.\nIt is a superproperty of P52 has current owner (is current owner of) because ownership is a right that is held on the owned object.\nThis property is a shortcut of the fully developed path from E72 Legal Object, P104 is subject to, E30 Right, P75i is possessed by to E39 Actor.\n\nExamples:\n- The Beatles back catalogue (E73) right held by Michael Jackson (E21). (Raga, 2016)\n\nIn First Order Logic:\n- P105(x,y) ⇒ E72(x)\n- P105(x,y) ⇒ E39(y)\n- P105(x,y) ⇐ (∃z) [E30(z) ˄ P104(x,z) ˄ P75i(z,y)]"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/roleDeity",
+   "iri": "https://w3id.org/heritagegraph/roleDeity",
    "curie": "hg:roleDeity",
    "kind": "object_property",
    "label": "Role deity",
@@ -3202,7 +3202,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/roleHolder",
+   "iri": "https://w3id.org/heritagegraph/roleHolder",
    "curie": "hg:roleHolder",
    "kind": "object_property",
    "label": "Role holder",
@@ -3218,7 +3218,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/routePlaces",
+   "iri": "https://w3id.org/heritagegraph/routePlaces",
    "curie": "hg:routePlaces",
    "kind": "object_property",
    "label": "Route places",
@@ -3231,7 +3231,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/selectedPerson",
+   "iri": "https://w3id.org/heritagegraph/selectedPerson",
    "curie": "hg:selectedPerson",
    "kind": "object_property",
    "label": "Selected person",
@@ -3244,7 +3244,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/selectedThrough",
+   "iri": "https://w3id.org/heritagegraph/selectedThrough",
    "curie": "hg:selectedThrough",
    "kind": "object_property",
    "label": "Selected through",
@@ -3260,7 +3260,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/sourceCreator",
+   "iri": "https://w3id.org/heritagegraph/sourceCreator",
    "curie": "hg:sourceCreator",
    "kind": "object_property",
    "label": "source creator",
@@ -3273,7 +3273,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/startPlace",
+   "iri": "https://w3id.org/heritagegraph/startPlace",
    "curie": "hg:startPlace",
    "kind": "object_property",
    "label": "Start place",
@@ -3296,7 +3296,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/succeeds",
+   "iri": "https://w3id.org/heritagegraph/succeeds",
    "curie": "hg:succeeds",
    "kind": "object_property",
    "label": "succeeds",
@@ -3313,7 +3313,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/supportedByInstitution",
+   "iri": "https://w3id.org/heritagegraph/supportedByInstitution",
    "curie": "hg:supportedByInstitution",
    "kind": "object_property",
    "label": "Supported by institution",
@@ -3326,7 +3326,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/sustains",
+   "iri": "https://w3id.org/heritagegraph/sustains",
    "curie": "hg:sustains",
    "kind": "object_property",
    "label": "sustains",
@@ -3339,7 +3339,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/tenureClosedBy",
+   "iri": "https://w3id.org/heritagegraph/tenureClosedBy",
    "curie": "hg:tenureClosedBy",
    "kind": "object_property",
    "label": "Tenure closed by",
@@ -3356,7 +3356,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/tenureHolder",
+   "iri": "https://w3id.org/heritagegraph/tenureHolder",
    "curie": "hg:tenureHolder",
    "kind": "object_property",
    "label": "Tenure holder",
@@ -3373,7 +3373,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/tenureOffice",
+   "iri": "https://w3id.org/heritagegraph/tenureOffice",
    "curie": "hg:tenureOffice",
    "kind": "object_property",
    "label": "Tenure office",
@@ -3389,7 +3389,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/tenureOpenedBy",
+   "iri": "https://w3id.org/heritagegraph/tenureOpenedBy",
    "curie": "hg:tenureOpenedBy",
    "kind": "object_property",
    "label": "Tenure opened by",
@@ -3460,7 +3460,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/transferredToGuthi",
+   "iri": "https://w3id.org/heritagegraph/transferredToGuthi",
    "curie": "hg:transferredToGuthi",
    "kind": "object_property",
    "label": "Transferred to guthi",
@@ -3483,7 +3483,7 @@
    "definition": "A prov:Entity that was used by this prov:Activity. For example, :baking prov:used :spoon, :egg, :oven ."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/usedBy",
+   "iri": "https://w3id.org/heritagegraph/usedBy",
    "curie": "hg:usedBy",
    "kind": "object_property",
    "label": "Used by",
@@ -3517,7 +3517,7 @@
    "definition": "Quantification: many to many (0,n:0,n)\n\nScope note:\nThis property identifies a specific instance of E29 Design or Procedure in order to carry out an instance of E7 Activity or parts of it. \nThe property differs from P32 used general technique (was technique of) in that P33 refers to an instance of E29 Design or Procedure, which is a concrete information object in its own right rather than simply being a term or a method known by tradition. \nTypical examples would include intervention plans for conservation or the construction plans of a building.\n\nExamples:\n- The ornamentation of silver cup 232 (E11) used specific technique ‘Instructions for golden chase work by A N Other’ (E29). (fictitious)\n- The rebuilding of the German Reichstag in Berlin (E11) used specific technique Architectural plans by Foster and Partners (E29). (Foster, 2000)\n\nIn First Order Logic:\n- P33(x,y) ⇒ E7(x)\n- P33(x,y) ⇒ E29(y)\n- P33(x,y) ⇒ P16(x,y)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/verifiedAssertion",
+   "iri": "https://w3id.org/heritagegraph/verifiedAssertion",
    "curie": "hg:verifiedAssertion",
    "kind": "object_property",
    "label": "Verified assertion",
@@ -3530,7 +3530,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/verifiedByExpert",
+   "iri": "https://w3id.org/heritagegraph/verifiedByExpert",
    "curie": "hg:verifiedByExpert",
    "kind": "object_property",
    "label": "Verified by expert",
@@ -3563,7 +3563,7 @@
    "definition": "Quantification of the inverse property: one to many, dependent (0,n:1,1)\n\nScope note of the inverse property:\nThis property links an instance of E67 Birth event to an instance of E21 Person in the role of offspring.\nTwins, triplets etc. are brought into life by the same instance of E67 Birth. This is not intended for use with general Natural History material, only people. There is no explicit method for modelling conception and gestation except by using extensions.\n\nExamples of the inverse property:\n- The Birth of Queen Elizabeth II (E67) brought into life Queen Elizabeth II (E21). (Parker, 2002)\n\nIn First Order Logic of the inverse property:\n- P98(x,y) ⇒ E67(x)\n- P98(x,y) ⇒ E21(y)\n- P98(x,y) ⇒ P92(x,y)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/documentedBy",
+   "iri": "https://w3id.org/heritagegraph/documentedBy",
    "curie": "hg:documentedBy",
    "kind": "object_property",
    "label": "Was documented by",
@@ -3673,7 +3673,7 @@
    "label": "begin of the begin"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/confidenceScore",
+   "iri": "https://w3id.org/heritagegraph/confidenceScore",
    "curie": "hg:confidenceScore",
    "kind": "datatype_property",
    "label": "Confidence score",
@@ -3686,7 +3686,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/custodianType",
+   "iri": "https://w3id.org/heritagegraph/custodianType",
    "curie": "hg:custodianType",
    "kind": "datatype_property",
    "label": "Custodian type",
@@ -3699,7 +3699,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/dataQualityNote",
+   "iri": "https://w3id.org/heritagegraph/dataQualityNote",
    "curie": "hg:dataQualityNote",
    "kind": "datatype_property",
    "label": "Data quality note",
@@ -3712,7 +3712,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/persistentIdentifier",
+   "iri": "https://w3id.org/heritagegraph/persistentIdentifier",
    "curie": "hg:persistentIdentifier",
    "kind": "datatype_property",
    "label": "Datacite identifier",
@@ -3725,7 +3725,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/identifierScheme",
+   "iri": "https://w3id.org/heritagegraph/identifierScheme",
    "curie": "hg:identifierScheme",
    "kind": "datatype_property",
    "label": "Datacite identifier type",
@@ -3738,7 +3738,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/resourceType",
+   "iri": "https://w3id.org/heritagegraph/resourceType",
    "curie": "hg:resourceType",
    "kind": "datatype_property",
    "label": "Datacite resource type",
@@ -3764,7 +3764,7 @@
    "definition": "The time at which an activity ended. See also prov:startedAtTime."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/epochDateGregorian",
+   "iri": "https://w3id.org/heritagegraph/epochDateGregorian",
    "curie": "hg:epochDateGregorian",
    "kind": "datatype_property",
    "label": "Epoch date gregorian",
@@ -3777,7 +3777,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/expertiseArea",
+   "iri": "https://w3id.org/heritagegraph/expertiseArea",
    "curie": "hg:expertiseArea",
    "kind": "datatype_property",
    "label": "Expertise area",
@@ -3818,7 +3818,7 @@
    "definition": "The language of the content or performance or used in an action. Please use one of the language codes from the [IETF BCP 47 standard](http://tools.ietf.org/html/bcp47). See also [[availableLanguage]]."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/institutionalAffiliation",
+   "iri": "https://w3id.org/heritagegraph/institutionalAffiliation",
    "curie": "hg:institutionalAffiliation",
    "kind": "datatype_property",
    "label": "Institutional affiliation",
@@ -3831,7 +3831,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/isCriticalForFestival",
+   "iri": "https://w3id.org/heritagegraph/isCriticalForFestival",
    "curie": "hg:isCriticalForFestival",
    "kind": "datatype_property",
    "label": "Is critical for festival",
@@ -3844,7 +3844,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/lastKnownExistenceDate",
+   "iri": "https://w3id.org/heritagegraph/lastKnownExistenceDate",
    "curie": "hg:lastKnownExistenceDate",
    "kind": "datatype_property",
    "label": "Last known existence date",
@@ -3857,7 +3857,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/lunarDateTithi",
+   "iri": "https://w3id.org/heritagegraph/lunarDateTithi",
    "curie": "hg:lunarDateTithi",
    "kind": "datatype_property",
    "label": "Lunar date tithi",
@@ -3870,7 +3870,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/curator",
+   "iri": "https://w3id.org/heritagegraph/curator",
    "curie": "hg:curator",
    "kind": "datatype_property",
    "label": "obsolete curator",
@@ -3878,7 +3878,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/dataset_name",
+   "iri": "https://w3id.org/heritagegraph/dataset_name",
    "curie": "hg:dataset_name",
    "kind": "datatype_property",
    "label": "obsolete dataset name",
@@ -3886,7 +3886,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/dataset_version",
+   "iri": "https://w3id.org/heritagegraph/dataset_version",
    "curie": "hg:dataset_version",
    "kind": "datatype_property",
    "label": "obsolete dataset version",
@@ -3894,7 +3894,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/generated_date",
+   "iri": "https://w3id.org/heritagegraph/generated_date",
    "curie": "hg:generated_date",
    "kind": "datatype_property",
    "label": "obsolete generated date",
@@ -3902,7 +3902,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/license",
+   "iri": "https://w3id.org/heritagegraph/license",
    "curie": "hg:license",
    "kind": "datatype_property",
    "label": "obsolete license",
@@ -3913,7 +3913,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/schema_version",
+   "iri": "https://w3id.org/heritagegraph/schema_version",
    "curie": "hg:schema_version",
    "kind": "datatype_property",
    "label": "obsolete schema version",
@@ -3921,7 +3921,7 @@
    "deprecated": true
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/selectionCriteriaMet",
+   "iri": "https://w3id.org/heritagegraph/selectionCriteriaMet",
    "curie": "hg:selectionCriteriaMet",
    "kind": "datatype_property",
    "label": "obsolete selection criteria met",
@@ -3942,7 +3942,7 @@
    "definition": "Quantification: one to many, dependent (0,n:1,1)\n\nScope note:\nThis property associates an instance of E53 Place with an instance of E94 Space Primitive that defines it. Syntactic variants or use of different scripts may result in multiple instances of E94 Space Primitive defining exactly the same place. Transformations between different reference systems always result in new definitions of places approximating each other and not in alternative definitions.\n\nExamples:\n- The centroid from https://sws.geonames.org/735927 (E53) place is defined by 40°31'17.9\"N 21°15'48.3\"E (E94). [A single point for approximating the centre of the city of Kastoria, Greece]\n- Martin’s coordinates for Kastoria (E53) place is defined by 40°30'23\"N 21°14'53\"E, 40°31'40\"N 21°16'43\"E (E94). [A square covering the built settlement structure of Kastoria, Greece]\n- Martin’s centroid for Kastoria (E53) place is defined by 40°31'01.5\"N 21°15'48\"E (E94). [A point in the lake of Kastoria in the centre of the area covered by the city]\n- The position measured by Alexander von Humboldt for the Plaza Mayor in Cumaná, Sucre, Venezuela 1799-1800AD (E53) place is defined by 10°27'52\"N 66°30'02\"W (E94). [West of the Observatory of Paris = 64°09'51\"W of Greenwich, actually 1.1km east of today’s Plaza Andrés Eloy Blanco of Cumaná] (Humboldt, 1859)\n\nIn First Order Logic:\n- P168(x,y) ⇒ E53(x)\n- P168(x,y) ⇒ E94(y)"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/placeType",
+   "iri": "https://w3id.org/heritagegraph/placeType",
    "curie": "hg:placeType",
    "kind": "datatype_property",
    "label": "Place type",
@@ -3955,7 +3955,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/propositionLiteralValue",
+   "iri": "https://w3id.org/heritagegraph/propositionLiteralValue",
    "curie": "hg:propositionLiteralValue",
    "kind": "datatype_property",
    "label": "Proposition object literal",
@@ -3968,7 +3968,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/propositionPredicate",
+   "iri": "https://w3id.org/heritagegraph/propositionPredicate",
    "curie": "hg:propositionPredicate",
    "kind": "datatype_property",
    "label": "Proposition predicate",
@@ -3981,7 +3981,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/reconciliationStatus",
+   "iri": "https://w3id.org/heritagegraph/reconciliationStatus",
    "curie": "hg:reconciliationStatus",
    "kind": "datatype_property",
    "label": "Reconciliation status",
@@ -3994,7 +3994,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/recordedDate",
+   "iri": "https://w3id.org/heritagegraph/recordedDate",
    "curie": "hg:recordedDate",
    "kind": "datatype_property",
    "label": "Recorded date",
@@ -4007,7 +4007,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/recurrencePattern",
+   "iri": "https://w3id.org/heritagegraph/recurrencePattern",
    "curie": "hg:recurrencePattern",
    "kind": "datatype_property",
    "label": "Recurrence pattern",
@@ -4020,7 +4020,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/roleDuty",
+   "iri": "https://w3id.org/heritagegraph/roleDuty",
    "curie": "hg:roleDuty",
    "kind": "datatype_property",
    "label": "Role duty",
@@ -4033,7 +4033,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/routeDescription",
+   "iri": "https://w3id.org/heritagegraph/routeDescription",
    "curie": "hg:routeDescription",
    "kind": "datatype_property",
    "label": "Route description",
@@ -4046,7 +4046,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/sourceCitation",
+   "iri": "https://w3id.org/heritagegraph/sourceCitation",
    "curie": "hg:sourceCitation",
    "kind": "datatype_property",
    "label": "Source citation",
@@ -4059,7 +4059,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/sourceUrl",
+   "iri": "https://w3id.org/heritagegraph/sourceUrl",
    "curie": "hg:sourceUrl",
    "kind": "datatype_property",
    "label": "Source url",
@@ -4079,7 +4079,7 @@
    "definition": "The time at which an activity started. See also prov:endedAtTime."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/successionRule",
+   "iri": "https://w3id.org/heritagegraph/successionRule",
    "curie": "hg:successionRule",
    "kind": "datatype_property",
    "label": "Succession rule",
@@ -4092,7 +4092,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/traditionalRole",
+   "iri": "https://w3id.org/heritagegraph/traditionalRole",
    "curie": "hg:traditionalRole",
    "kind": "datatype_property",
    "label": "Traditional role",
@@ -4105,7 +4105,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/usedEquipment",
+   "iri": "https://w3id.org/heritagegraph/usedEquipment",
    "curie": "hg:usedEquipment",
    "kind": "datatype_property",
    "label": "Used equipment",
@@ -4118,7 +4118,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/usedMethod",
+   "iri": "https://w3id.org/heritagegraph/usedMethod",
    "curie": "hg:usedMethod",
    "kind": "datatype_property",
    "label": "Used method",
@@ -4138,7 +4138,7 @@
    "definition": "Provides a value that is a direct representation of an entity."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/verificationMethod",
+   "iri": "https://w3id.org/heritagegraph/verificationMethod",
    "curie": "hg:verificationMethod",
    "kind": "datatype_property",
    "label": "Verification method",
@@ -4151,7 +4151,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/yearOffsetFromGregorian",
+   "iri": "https://w3id.org/heritagegraph/yearOffsetFromGregorian",
    "curie": "hg:yearOffsetFromGregorian",
    "kind": "datatype_property",
    "label": "Year offset from gregorian",
@@ -4296,7 +4296,7 @@
    "label": "narrowMatch"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/crminf_pattern",
+   "iri": "https://w3id.org/heritagegraph/crminf_pattern",
    "curie": "hg:crminf_pattern",
    "kind": "annotation_property",
    "label": "obsolete crminf pattern",
@@ -4307,7 +4307,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/design_note",
+   "iri": "https://w3id.org/heritagegraph/design_note",
    "curie": "hg:design_note",
    "kind": "annotation_property",
    "label": "obsolete design note",
@@ -4318,7 +4318,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/prov_alignment",
+   "iri": "https://w3id.org/heritagegraph/prov_alignment",
    "curie": "hg:prov_alignment",
    "kind": "annotation_property",
    "label": "obsolete prov alignment",
@@ -4329,7 +4329,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/prov_alignment_note",
+   "iri": "https://w3id.org/heritagegraph/prov_alignment_note",
    "curie": "hg:prov_alignment_note",
    "kind": "annotation_property",
    "label": "obsolete prov alignment note",
@@ -4340,7 +4340,7 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/provenance_scope",
+   "iri": "https://w3id.org/heritagegraph/provenance_scope",
    "curie": "hg:provenance_scope",
    "kind": "annotation_property",
    "label": "obsolete provenance scope",
@@ -4423,290 +4423,290 @@
    "label": "versionInfo"
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/scheme/AccessProtocol",
+   "iri": "https://w3id.org/heritagegraph/scheme/AccessProtocol",
    "kind": "concept_scheme",
    "label": "Access Protocol (concept scheme)",
    "definition": "Cultural access protocol for heritage knowledge or a record of it, to be set with the community concerned."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/scheme/ArchitecturalStyle",
+   "iri": "https://w3id.org/heritagegraph/scheme/ArchitecturalStyle",
    "kind": "concept_scheme",
    "label": "Architectural Style (concept scheme)",
    "definition": "A vocabulary of architectural styles for South Asian heritage, mapped to CIDOC E55 Type."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/scheme/ConditionType",
+   "iri": "https://w3id.org/heritagegraph/scheme/ConditionType",
    "kind": "concept_scheme",
    "label": "Condition Type (concept scheme)",
    "definition": "Controlled vocabulary for the physical condition of heritage objects and structures."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/scheme/DatePrecision",
+   "iri": "https://w3id.org/heritagegraph/scheme/DatePrecision",
    "kind": "concept_scheme",
    "label": "Date Precision (concept scheme)",
    "definition": "Controlled vocabulary for the temporal precision of recorded heritage dates."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/scheme/EndowmentEventType",
+   "iri": "https://w3id.org/heritagegraph/scheme/EndowmentEventType",
    "kind": "concept_scheme",
    "label": "Endowment Event Type (concept scheme)",
    "definition": "Controlled vocabulary for events in the life of a Guthi endowment."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/scheme/ExistenceStatus",
+   "iri": "https://w3id.org/heritagegraph/scheme/ExistenceStatus",
    "kind": "concept_scheme",
    "label": "Existence Status (concept scheme)",
    "definition": "Controlled vocabulary for whether a heritage structure still exists physically."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/scheme/GuthiType",
+   "iri": "https://w3id.org/heritagegraph/scheme/GuthiType",
    "kind": "concept_scheme",
    "label": "Guthi Type (concept scheme)",
    "definition": "Controlled vocabulary of Guthi functional types (CRM E55_Type)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/schema",
+   "iri": "https://w3id.org/heritagegraph/schema",
    "curie": "hg:schema",
    "kind": "concept_scheme",
    "label": "HeritageGraph LinkML schema",
    "definition": "The LinkML schema from which this ontology is generated; every generated term is skos:inScheme it."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/scheme/RitualType",
+   "iri": "https://w3id.org/heritagegraph/scheme/RitualType",
    "kind": "concept_scheme",
    "label": "Ritual Type (concept scheme)",
    "definition": "Controlled vocabulary of ritual and festival activity types in Kathmandu Valley living heritage."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/scheme/SyncreticType",
+   "iri": "https://w3id.org/heritagegraph/scheme/SyncreticType",
    "kind": "concept_scheme",
    "label": "Syncretic Type (concept scheme)",
    "definition": "Controlled vocabulary for kinds of syncretic theological relationships between deities."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#Abhisheka",
+   "iri": "https://w3id.org/heritagegraph/RitualType#Abhisheka",
    "kind": "concept",
    "label": "Abhisheka",
    "definition": "Ritual bathing/anointing of deity."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/EndowmentEventType#Alienation",
+   "iri": "https://w3id.org/heritagegraph/EndowmentEventType#Alienation",
    "kind": "concept",
    "label": "Alienation of an endowment",
    "definition": "Loss of endowed property to private or other ownership (sale, encroachment, registration in a private name)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/SyncreticType#Appropriation",
+   "iri": "https://w3id.org/heritagegraph/SyncreticType#Appropriation",
    "kind": "concept",
    "label": "Appropriation",
    "definition": "Claimed adoption: one tradition is held to have taken the deity over from the other."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/EndowmentEventType#Augmentation",
+   "iri": "https://w3id.org/heritagegraph/EndowmentEventType#Augmentation",
    "kind": "concept",
    "label": "Augmentation of an endowment",
    "definition": "Addition of land or other property to an existing endowment."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#Bhajan",
+   "iri": "https://w3id.org/heritagegraph/RitualType#Bhajan",
    "kind": "concept",
    "label": "Bhajan",
    "definition": "Devotional singing ritual."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DatePrecision#Century",
+   "iri": "https://w3id.org/heritagegraph/DatePrecision#Century",
    "kind": "concept",
    "label": "Century",
    "definition": "Within century range."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#ChariotProcession",
+   "iri": "https://w3id.org/heritagegraph/RitualType#ChariotProcession",
    "kind": "concept",
    "label": "Chariot Procession",
    "definition": "Ritual chariot pulling."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DatePrecision#Circa",
+   "iri": "https://w3id.org/heritagegraph/DatePrecision#Circa",
    "kind": "concept",
    "label": "Circa",
    "definition": "Approximate date."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#Circumambulation",
+   "iri": "https://w3id.org/heritagegraph/RitualType#Circumambulation",
    "kind": "concept",
    "label": "Circumambulation",
    "definition": "Ritual circular movement around sacred site."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/AccessProtocol#CommunityUseOnly",
+   "iri": "https://w3id.org/heritagegraph/AccessProtocol#CommunityUseOnly",
    "kind": "concept",
    "label": "Community Use Only",
    "definition": "For use within the community concerned; not for general publication."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ConditionType#Damaged",
+   "iri": "https://w3id.org/heritagegraph/ConditionType#Damaged",
    "kind": "concept",
    "label": "Damaged",
    "definition": "Partially damaged."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DatePrecision#Decade",
+   "iri": "https://w3id.org/heritagegraph/DatePrecision#Decade",
    "kind": "concept",
    "label": "Decade",
    "definition": "Within 10-year range."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#DeinstallationRitual",
+   "iri": "https://w3id.org/heritagegraph/RitualType#DeinstallationRitual",
    "kind": "concept",
    "label": "Deinstallation Ritual",
    "definition": "De-installation/conclusion ritual."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/GuthiType#TempleGuthi",
+   "iri": "https://w3id.org/heritagegraph/GuthiType#TempleGuthi",
    "kind": "concept",
    "label": "Deity guthi",
    "definition": "Deity guthi (dyah guthi): an association, usually endowed with land, that keeps up the worship and the festival of a deity at its temple or shrine."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ExistenceStatus#Destroyed",
+   "iri": "https://w3id.org/heritagegraph/ExistenceStatus#Destroyed",
    "kind": "concept",
    "label": "Destroyed",
    "definition": "Known to have been destroyed; no physical remains."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Dome",
+   "iri": "https://w3id.org/heritagegraph/ArchitecturalStyle#Dome",
    "kind": "concept",
    "label": "Dome style",
    "definition": "Dome-based style (Mughal/Neo-classical influence)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/SyncreticType#Equivalence",
+   "iri": "https://w3id.org/heritagegraph/SyncreticType#Equivalence",
    "kind": "concept",
    "label": "Equivalence",
    "definition": "Claimed identity: the two are held to be one deity in different traditions (e.g. Avalokiteshvara and Matsyendranath for Newar Buddhists)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DatePrecision#Exact",
+   "iri": "https://w3id.org/heritagegraph/DatePrecision#Exact",
    "kind": "concept",
    "label": "Exact",
    "definition": "Precise date known."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ExistenceStatus#Extant",
+   "iri": "https://w3id.org/heritagegraph/ExistenceStatus#Extant",
    "kind": "concept",
    "label": "Extant",
    "definition": "Currently exists in physical form."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/EndowmentEventType#Founding",
+   "iri": "https://w3id.org/heritagegraph/EndowmentEventType#Founding",
    "kind": "concept",
    "label": "Founding of an endowment",
    "definition": "Dedication of land or other property that creates an endowment (and usually its Guthi)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/SyncreticType#Fusion",
+   "iri": "https://w3id.org/heritagegraph/SyncreticType#Fusion",
    "kind": "concept",
    "label": "Fusion",
    "definition": "Claimed combination: the deity is held to combine features of deities of several traditions."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ConditionType#Good",
+   "iri": "https://w3id.org/heritagegraph/ConditionType#Good",
    "kind": "concept",
    "label": "Good",
    "definition": "No significant damage."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/SyncreticType#Historical",
+   "iri": "https://w3id.org/heritagegraph/SyncreticType#Historical",
    "kind": "concept",
    "label": "Historical",
    "definition": "Claimed historical derivation: the deity is held to have developed from the other over time."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#Homa",
+   "iri": "https://w3id.org/heritagegraph/RitualType#Homa",
    "kind": "concept",
    "label": "Homa",
    "definition": "Fire offering ritual."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ExistenceStatus#Hypothetical",
+   "iri": "https://w3id.org/heritagegraph/ExistenceStatus#Hypothetical",
    "kind": "concept",
    "label": "Hypothetical",
    "definition": "Theorized (e.g. a reconstruction on paper only); never physically realized."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/AccessProtocol#InitiatesOnly",
+   "iri": "https://w3id.org/heritagegraph/AccessProtocol#InitiatesOnly",
    "kind": "concept",
    "label": "Initiates Only",
    "definition": "Restricted to initiates (e.g. the agam deity and rites of a lineage or monastery)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#InstallationRitual",
+   "iri": "https://w3id.org/heritagegraph/RitualType#InstallationRitual",
    "kind": "concept",
    "label": "Installation Ritual",
    "definition": "Installation/enshrinement ritual."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#Jatra",
+   "iri": "https://w3id.org/heritagegraph/RitualType#Jatra",
    "kind": "concept",
    "label": "Jatra",
    "definition": "Festival procession ritual."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/GuthiType#JatraGuthi",
+   "iri": "https://w3id.org/heritagegraph/GuthiType#JatraGuthi",
    "kind": "concept",
    "label": "Jatra Guthi",
    "definition": "Festival organization trust."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#KamyaPuja",
+   "iri": "https://w3id.org/heritagegraph/RitualType#KamyaPuja",
    "kind": "concept",
    "label": "Kamya Puja",
    "definition": "Desire-based optional worship."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ExistenceStatus#Lost",
+   "iri": "https://w3id.org/heritagegraph/ExistenceStatus#Lost",
    "kind": "concept",
    "label": "Lost",
    "definition": "Existence documented but location/remains unknown."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#MaskedPerformance",
+   "iri": "https://w3id.org/heritagegraph/RitualType#MaskedPerformance",
    "kind": "concept",
    "label": "Masked Performance",
    "definition": "Ritual masked dance."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DatePrecision#Month",
+   "iri": "https://w3id.org/heritagegraph/DatePrecision#Month",
    "kind": "concept",
    "label": "Month",
    "definition": "Month-level precision (e.g. a lunar month of a given year)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#NaimittikaPuja",
+   "iri": "https://w3id.org/heritagegraph/RitualType#NaimittikaPuja",
    "kind": "concept",
    "label": "Naimittika Puja",
    "definition": "Occasional/Festival worship."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/GuthiType#NashaGuthi",
+   "iri": "https://w3id.org/heritagegraph/GuthiType#NashaGuthi",
    "kind": "concept",
    "label": "Nasha Guthi",
    "definition": "Music and dance trust."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/EndowmentEventType#Nationalisation",
+   "iri": "https://w3id.org/heritagegraph/EndowmentEventType#Nationalisation",
    "kind": "concept",
    "label": "Nationalisation of an endowment",
    "definition": "Transfer of an endowment to state administration (e.g. the Guthi Sansthan, established 1964 CE / VS 2021)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#NityaPuja",
+   "iri": "https://w3id.org/heritagegraph/RitualType#NityaPuja",
    "kind": "concept",
    "label": "Nitya Puja",
    "definition": "Daily mandatory worship."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Chaitya",
+   "iri": "https://w3id.org/heritagegraph/ArchitecturalStyle#Chaitya",
    "kind": "concept",
    "label": "obsolete Chaitya style",
    "definition": "Buddhist votive shrine style.",
@@ -4716,17 +4716,17 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/GuthiType#SanGuthi",
+   "iri": "https://w3id.org/heritagegraph/GuthiType#SanGuthi",
    "kind": "concept",
    "label": "obsolete San Guthi",
    "definition": "Variant spelling of sanah guthi.",
    "deprecated": true,
    "replaced_by": [
-    "https://cair-nepal.org/heritagegraph/GuthiType#SanaGuthi"
+    "https://w3id.org/heritagegraph/GuthiType#SanaGuthi"
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Stupa",
+   "iri": "https://w3id.org/heritagegraph/ArchitecturalStyle#Stupa",
    "kind": "concept",
    "label": "obsolete Stupa style",
    "definition": "Buddhist dome-shaped reliquary.",
@@ -4736,133 +4736,133 @@
    ]
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/AccessProtocol#Open",
+   "iri": "https://w3id.org/heritagegraph/AccessProtocol#Open",
    "kind": "concept",
    "label": "Open",
    "definition": "No community restriction on access or publication."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda",
+   "iri": "https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda",
    "kind": "concept",
    "label": "Pagoda style",
    "definition": "Multi-tiered roof form of the Kathmandu Valley, as in the Newar tiered temple: roofs that diminish upward and rest on carved struts (also used on other building types)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ExistenceStatus#PartiallyExtant",
+   "iri": "https://w3id.org/heritagegraph/ExistenceStatus#PartiallyExtant",
    "kind": "concept",
    "label": "Partially Extant",
    "definition": "Fragments or ruins remain."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#ProcessionRitual",
+   "iri": "https://w3id.org/heritagegraph/RitualType#ProcessionRitual",
    "kind": "concept",
    "label": "Procession Ritual",
    "definition": "Ritual procession/movement."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#ProcessionalMovement",
+   "iri": "https://w3id.org/heritagegraph/RitualType#ProcessionalMovement",
    "kind": "concept",
    "label": "Processional Movement",
    "definition": "General ritual movement between locations."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/GuthiType#PujaGuthi",
+   "iri": "https://w3id.org/heritagegraph/GuthiType#PujaGuthi",
    "kind": "concept",
    "label": "Puja Guthi",
    "definition": "Daily worship trust."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/GuthiType#RajGuthi",
+   "iri": "https://w3id.org/heritagegraph/GuthiType#RajGuthi",
    "kind": "concept",
    "label": "Raj Guthi",
    "definition": "Raj guthi (state trust): a guthi in which the Guthi Sansthan holds rights and which it manages and operates, under the Guthi Corporation Act 2033 BS (1976); a legal-administrative status, not a functional type."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ExistenceStatus#Reconstructed",
+   "iri": "https://w3id.org/heritagegraph/ExistenceStatus#Reconstructed",
    "kind": "concept",
    "label": "Reconstructed",
    "definition": "Destroyed or collapsed and rebuilt: it exists again in physical form, with a documented reconstruction (record the reconstruction as an event, e.g. crm:E11_Modification)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#RelicTour",
+   "iri": "https://w3id.org/heritagegraph/RitualType#RelicTour",
    "kind": "concept",
    "label": "Relic Tour",
    "definition": "Procession with sacred relics between sites."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ConditionType#Restored",
+   "iri": "https://w3id.org/heritagegraph/ConditionType#Restored",
    "kind": "concept",
    "label": "Restored",
    "definition": "Repaired and stabilized."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#ReturningRitual",
+   "iri": "https://w3id.org/heritagegraph/RitualType#ReturningRitual",
    "kind": "concept",
    "label": "Returning Ritual",
    "definition": "Return to normal state ritual."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#RitualConsecration",
+   "iri": "https://w3id.org/heritagegraph/RitualType#RitualConsecration",
    "kind": "concept",
    "label": "Ritual Consecration",
    "definition": "Consecration/activation ritual."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ConditionType#Ruined",
+   "iri": "https://w3id.org/heritagegraph/ConditionType#Ruined",
    "kind": "concept",
    "label": "Ruined",
    "definition": "Severely damaged or collapsed."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/GuthiType#SanaGuthi",
+   "iri": "https://w3id.org/heritagegraph/GuthiType#SanaGuthi",
    "kind": "concept",
    "label": "Sana Guthi",
    "definition": "Funeral association (sanah guthi): the association that organises the funeral procession and cremation of member households; in some localities it and the si guthi are one body."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/AccessProtocol#Seasonal",
+   "iri": "https://w3id.org/heritagegraph/AccessProtocol#Seasonal",
    "kind": "concept",
    "label": "Seasonal",
    "definition": "Access or use only at certain times (e.g. during a festival)."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/AccessProtocol#SecretSacred",
+   "iri": "https://w3id.org/heritagegraph/AccessProtocol#SecretSacred",
    "kind": "concept",
    "label": "Secret Sacred",
    "definition": "Secret or sacred knowledge with specific conditions of access."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Shikhara",
+   "iri": "https://w3id.org/heritagegraph/ArchitecturalStyle#Shikhara",
    "kind": "concept",
    "label": "Shikhara style",
    "definition": "North Indian spire-shaped style."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/GuthiType#SiGuthi",
+   "iri": "https://w3id.org/heritagegraph/GuthiType#SiGuthi",
    "kind": "concept",
    "label": "Si Guthi",
    "definition": "Death guthi (si guthi): the association whose members carry out the cremation and death rites of member households."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/ExistenceStatus#Unknown",
+   "iri": "https://w3id.org/heritagegraph/ExistenceStatus#Unknown",
    "kind": "concept",
    "label": "Unknown",
    "definition": "Existence status uncertain."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#Vrata",
+   "iri": "https://w3id.org/heritagegraph/RitualType#Vrata",
    "kind": "concept",
    "label": "Vrata",
    "definition": "Vow observance ritual."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/RitualType#Yagna",
+   "iri": "https://w3id.org/heritagegraph/RitualType#Yagna",
    "kind": "concept",
    "label": "Yagna",
    "definition": "Vedic sacrifice ritual."
   },
   {
-   "iri": "https://cair-nepal.org/heritagegraph/DatePrecision#Year",
+   "iri": "https://w3id.org/heritagegraph/DatePrecision#Year",
    "kind": "concept",
    "label": "Year",
    "definition": "Year-level precision only."

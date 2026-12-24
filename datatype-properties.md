@@ -6,7 +6,7 @@
 
 ### Confidence score
 
-**IRI:** `https://cair-nepal.org/heritagegraph/confidenceScore` · `hg:confidenceScore`
+**IRI:** `https://w3id.org/heritagegraph/confidenceScore` · `hg:confidenceScore`
 
 Degree of belief, between 0 and 1, that the asserted value is correct: 1 = certain, 0.5 = undecided, 0 = believed false. The assessor is either the agent the assertion is attributed to (prov:wasAttributedTo) or the activity that generated the assertion (prov:wasGeneratedBy), e.g. an extraction that codes how firmly the source states the claim; hg:confidenceMethod says which, and by what rubric. Scores are comparable only when they share an assessor or a method.
 
@@ -17,7 +17,7 @@ Degree of belief, between 0 and 1, that the asserted value is correct: 1 = certa
 
 ### Custodian type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/custodianType` · `hg:custodianType`
+**IRI:** `https://w3id.org/heritagegraph/custodianType` · `hg:custodianType`
 
 Type of custodian (government, academic, community), free text.
 
@@ -30,7 +30,7 @@ Type of custodian (government, academic, community), free text.
 
 ### Data quality note
 
-**IRI:** `https://cair-nepal.org/heritagegraph/dataQualityNote` · `hg:dataQualityNote`
+**IRI:** `https://w3id.org/heritagegraph/dataQualityNote` · `hg:dataQualityNote`
 
 Notes on data quality, completeness, or uncertainty.
 
@@ -41,7 +41,7 @@ Notes on data quality, completeness, or uncertainty.
 
 ### Datacite identifier
 
-**IRI:** `https://cair-nepal.org/heritagegraph/persistentIdentifier` · `hg:persistentIdentifier`
+**IRI:** `https://w3id.org/heritagegraph/persistentIdentifier` · `hg:persistentIdentifier`
 
 Persistent identifier for the source (DOI, archive ID, catalog number).
 
@@ -54,7 +54,7 @@ Persistent identifier for the source (DOI, archive ID, catalog number).
 
 ### Datacite identifier type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/identifierScheme` · `hg:identifierScheme`
+**IRI:** `https://w3id.org/heritagegraph/identifierScheme` · `hg:identifierScheme`
 
 Type of identifier (DOI, ISBN, Handle, LocalArchiveID).
 
@@ -67,7 +67,7 @@ Type of identifier (DOI, ISBN, Handle, LocalArchiveID).
 
 ### Datacite resource type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/resourceType` · `hg:resourceType`
+**IRI:** `https://w3id.org/heritagegraph/resourceType` · `hg:resourceType`
 
 High-level DataCite resource type (Dataset, Text, Image, Audio, Interview).
 
@@ -90,7 +90,7 @@ The time at which an activity ended. See also prov:startedAtTime.
 
 ### Epoch date gregorian
 
-**IRI:** `https://cair-nepal.org/heritagegraph/epochDateGregorian` · `hg:epochDateGregorian`
+**IRI:** `https://w3id.org/heritagegraph/epochDateGregorian` · `hg:epochDateGregorian`
 
 Proleptic Gregorian (ISO 8601, astronomical year numbering) date on which the era began, in the era's own reckoning (Bikram Sambat counts from year 1, e.g. -0056-04-14, a nominal back-projection of the modern solar reckoning rather than an attested date; Nepal Sambat counts elapsed years from year 0, 0879-10-24 = 20 October 879 Julian). Its month and day only indicate the approximate new-year season: the actual new year varies (Bikram Sambat 13-15 April, solar; Nepal Sambat late October to November, lunisolar), so it must not be used for day-level conversion. A value ending in -01-01 marks a calendar whose new year is 1 January, for which year conversion is exact.
 
@@ -103,7 +103,7 @@ Proleptic Gregorian (ISO 8601, astronomical year numbering) date on which the er
 
 ### Expertise area
 
-**IRI:** `https://cair-nepal.org/heritagegraph/expertiseArea` · `hg:expertiseArea`
+**IRI:** `https://w3id.org/heritagegraph/expertiseArea` · `hg:expertiseArea`
 
 Areas of expertise (e.g., Licchavi inscriptions, Sanskrit epigraphy, Newari archaeology).
 
@@ -155,7 +155,7 @@ The language of the content or performance or used in an action. Please use one 
 
 ### Institutional affiliation
 
-**IRI:** `https://cair-nepal.org/heritagegraph/institutionalAffiliation` · `hg:institutionalAffiliation`
+**IRI:** `https://w3id.org/heritagegraph/institutionalAffiliation` · `hg:institutionalAffiliation`
 
 Institutional affiliation (e.g., Tribhuvan University, Nepal Heritage Society).
 
@@ -166,7 +166,7 @@ Institutional affiliation (e.g., Tribhuvan University, Nepal Heritage Society).
 
 ### Is critical for festival
 
-**IRI:** `https://cair-nepal.org/heritagegraph/isCriticalForFestival` · `hg:isCriticalForFestival`
+**IRI:** `https://w3id.org/heritagegraph/isCriticalForFestival` · `hg:isCriticalForFestival`
 
 Whether this ritual is essential for the festival's completion.
 
@@ -179,7 +179,7 @@ Whether this ritual is essential for the festival's completion.
 
 ### Last known existence date
 
-**IRI:** `https://cair-nepal.org/heritagegraph/lastKnownExistenceDate` · `hg:lastKnownExistenceDate`
+**IRI:** `https://w3id.org/heritagegraph/lastKnownExistenceDate` · `hg:lastKnownExistenceDate`
 
 Latest date when this structure is documented as existing (ISO 8601).
 
@@ -192,7 +192,7 @@ Latest date when this structure is documented as existing (ISO 8601).
 
 ### Lunar date tithi
 
-**IRI:** `https://cair-nepal.org/heritagegraph/lunarDateTithi` · `hg:lunarDateTithi`
+**IRI:** `https://w3id.org/heritagegraph/lunarDateTithi` · `hg:lunarDateTithi`
 
 Lunar day (tithi) by which the practice is timed, in free text (e.g. 'Bhadra Shukla Chaturdashi').
 
@@ -205,43 +205,43 @@ Lunar day (tithi) by which the practice is timed, in free text (e.g. 'Bhadra Shu
 
 ### obsolete curator ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/curator` · `hg:curator`
+**IRI:** `https://w3id.org/heritagegraph/curator` · `hg:curator`
 
 Person or organization curating the dataset.
 
 ### obsolete dataset name ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/dataset_name` · `hg:dataset_name`
+**IRI:** `https://w3id.org/heritagegraph/dataset_name` · `hg:dataset_name`
 
 Human-readable name of the dataset.
 
 ### obsolete dataset version ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/dataset_version` · `hg:dataset_version`
+**IRI:** `https://w3id.org/heritagegraph/dataset_version` · `hg:dataset_version`
 
 Version identifier of the dataset instance.
 
 ### obsolete generated date ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/generated_date` · `hg:generated_date`
+**IRI:** `https://w3id.org/heritagegraph/generated_date` · `hg:generated_date`
 
 Date the dataset serialization was generated (ISO 8601).
 
 ### obsolete license ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/license` · `hg:license`
+**IRI:** `https://w3id.org/heritagegraph/license` · `hg:license`
 
 License under which the dataset is released.
 
 ### obsolete schema version ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/schema_version` · `hg:schema_version`
+**IRI:** `https://w3id.org/heritagegraph/schema_version` · `hg:schema_version`
 
 HeritageGraph schema version the dataset conforms to.
 
 ### obsolete selection criteria met ~~deprecated~~
 
-**IRI:** `https://cair-nepal.org/heritagegraph/selectionCriteriaMet` · `hg:selectionCriteriaMet`
+**IRI:** `https://w3id.org/heritagegraph/selectionCriteriaMet` · `hg:selectionCriteriaMet`
 
 DEPRECATED free-text list; use hg:hasCriterion -> SelectionCriterion subclasses instead. Retained for backward compatibility.
 
@@ -270,7 +270,7 @@ In First Order Logic:
 
 ### Place type
 
-**IRI:** `https://cair-nepal.org/heritagegraph/placeType` · `hg:placeType`
+**IRI:** `https://w3id.org/heritagegraph/placeType` · `hg:placeType`
 
 Type of place (city, village, region), free text.
 
@@ -281,7 +281,7 @@ Type of place (city, village, region), free text.
 
 ### Proposition object literal
 
-**IRI:** `https://cair-nepal.org/heritagegraph/propositionLiteralValue` · `hg:propositionLiteralValue`
+**IRI:** `https://w3id.org/heritagegraph/propositionLiteralValue` · `hg:propositionLiteralValue`
 
 Object of the proposition when it is a literal value (e.g. a date).
 
@@ -294,7 +294,7 @@ Object of the proposition when it is a literal value (e.g. a date).
 
 ### Proposition predicate
 
-**IRI:** `https://cair-nepal.org/heritagegraph/propositionPredicate` · `hg:propositionPredicate`
+**IRI:** `https://w3id.org/heritagegraph/propositionPredicate` · `hg:propositionPredicate`
 
 Property (URI/CURIE) claimed of the subject, e.g. crm:P108i_was_produced_by (plays the role of rdf:predicate).
 
@@ -307,7 +307,7 @@ Property (URI/CURIE) claimed of the subject, e.g. crm:P108i_was_produced_by (pla
 
 ### Reconciliation status
 
-**IRI:** `https://cair-nepal.org/heritagegraph/reconciliationStatus` · `hg:reconciliationStatus`
+**IRI:** `https://w3id.org/heritagegraph/reconciliationStatus` · `hg:reconciliationStatus`
 
 Status of multi-source reconciliation of the asserted value: confirmed (independent sources agree), conflicting (sources disagree; see the competing assertions), or unverified (single source, not yet checked).
 
@@ -318,7 +318,7 @@ Status of multi-source reconciliation of the asserted value: confirmed (independ
 
 ### Recorded date
 
-**IRI:** `https://cair-nepal.org/heritagegraph/recordedDate` · `hg:recordedDate`
+**IRI:** `https://w3id.org/heritagegraph/recordedDate` · `hg:recordedDate`
 
 The date as written in the source, in the calendar given by hg:calendarSystem (e.g. '2072' for a Bikram Sambat year, 'NS 1135 Kaulaathwa', 'VS 2021'). It is never put into an xsd:dateTime: the converted Gregorian bounds go in crm:P82a_begin_of_the_begin / crm:P82b_end_of_the_end.
 
@@ -329,7 +329,7 @@ The date as written in the source, in the calendar given by hg:calendarSystem (e
 
 ### Recurrence pattern
 
-**IRI:** `https://cair-nepal.org/heritagegraph/recurrencePattern` · `hg:recurrencePattern`
+**IRI:** `https://w3id.org/heritagegraph/recurrencePattern` · `hg:recurrencePattern`
 
 How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.
 
@@ -342,7 +342,7 @@ How the practice this occurrence belongs to recurs (e.g. annual, monthly), in fr
 
 ### Role duty
 
-**IRI:** `https://cair-nepal.org/heritagegraph/roleDuty` · `hg:roleDuty`
+**IRI:** `https://w3id.org/heritagegraph/roleDuty` · `hg:roleDuty`
 
 The ritual duty held (e.g. building the festival chariot, performing the daily worship).
 
@@ -355,7 +355,7 @@ The ritual duty held (e.g. building the festival chariot, performing the daily w
 
 ### Route description
 
-**IRI:** `https://cair-nepal.org/heritagegraph/routeDescription` · `hg:routeDescription`
+**IRI:** `https://w3id.org/heritagegraph/routeDescription` · `hg:routeDescription`
 
 Text description of the procession route.
 
@@ -368,7 +368,7 @@ Text description of the procession route.
 
 ### Source citation
 
-**IRI:** `https://cair-nepal.org/heritagegraph/sourceCitation` · `hg:sourceCitation`
+**IRI:** `https://w3id.org/heritagegraph/sourceCitation` · `hg:sourceCitation`
 
 Formal citation of source.
 
@@ -381,7 +381,7 @@ Formal citation of source.
 
 ### Source url
 
-**IRI:** `https://cair-nepal.org/heritagegraph/sourceUrl` · `hg:sourceUrl`
+**IRI:** `https://w3id.org/heritagegraph/sourceUrl` · `hg:sourceUrl`
 
 URL or digital identifier for source.
 
@@ -400,7 +400,7 @@ The time at which an activity started. See also prov:endedAtTime.
 
 ### Succession rule
 
-**IRI:** `https://cair-nepal.org/heritagegraph/successionRule` · `hg:successionRule`
+**IRI:** `https://w3id.org/heritagegraph/successionRule` · `hg:successionRule`
 
 Rule by which the duty passes on (e.g. eldest son of the lineage; within the caste group).
 
@@ -413,7 +413,7 @@ Rule by which the duty passes on (e.g. eldest son of the lineage; within the cas
 
 ### Traditional role
 
-**IRI:** `https://cair-nepal.org/heritagegraph/traditionalRole` · `hg:traditionalRole`
+**IRI:** `https://w3id.org/heritagegraph/traditionalRole` · `hg:traditionalRole`
 
 Hereditary occupation or ritual duty.
 
@@ -426,7 +426,7 @@ Hereditary occupation or ritual duty.
 
 ### Used equipment
 
-**IRI:** `https://cair-nepal.org/heritagegraph/usedEquipment` · `hg:usedEquipment`
+**IRI:** `https://w3id.org/heritagegraph/usedEquipment` · `hg:usedEquipment`
 
 Equipment used in documentation.
 
@@ -439,7 +439,7 @@ Equipment used in documentation.
 
 ### Used method
 
-**IRI:** `https://cair-nepal.org/heritagegraph/usedMethod` · `hg:usedMethod`
+**IRI:** `https://w3id.org/heritagegraph/usedMethod` · `hg:usedMethod`
 
 Documentation method used.
 
@@ -458,7 +458,7 @@ Provides a value that is a direct representation of an entity.
 
 ### Verification method
 
-**IRI:** `https://cair-nepal.org/heritagegraph/verificationMethod` · `hg:verificationMethod`
+**IRI:** `https://w3id.org/heritagegraph/verificationMethod` · `hg:verificationMethod`
 
 Method used for verification (cross-check, expert review, field visit).
 
@@ -471,7 +471,7 @@ Method used for verification (cross-check, expert review, field visit).
 
 ### Year offset from gregorian
 
-**IRI:** `https://cair-nepal.org/heritagegraph/yearOffsetFromGregorian` · `hg:yearOffsetFromGregorian`
+**IRI:** `https://w3id.org/heritagegraph/yearOffsetFromGregorian` · `hg:yearOffsetFromGregorian`
 
 Number of years this calendar runs ahead of the Gregorian (Common Era) year at the start of its year (e.g. 57 for Bikram Sambat, -879 for Nepal Sambat). Because the calendar's new year does not fall on 1 January (see hg:epochDateGregorian), a year-precision date Y converts to the two-year interval [Y - offset, Y - offset + 1] CE; the single year Y - offset is correct only for dates between the calendar's new year and 31 December. A calendar whose new year is 1 January converts to Y - offset exactly.
 

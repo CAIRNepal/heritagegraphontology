@@ -6,7 +6,7 @@
 @prefix dbo: <http://dbpedia.org/ontology/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
-@prefix hg: <https://cair-nepal.org/heritagegraph/> .
+@prefix hg: <https://w3id.org/heritagegraph/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pav: <http://purl.org/pav/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -1803,6 +1803,16 @@ prov:wasInfluencedBy a owl:ObjectProperty ;
     rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> ;
     skos:definition "Because prov:wasInfluencedBy is a broad relation, its more specific subproperties (e.g. prov:wasInformedBy, prov:actedOnBehalfOf, prov:wasEndedBy, etc.) should be used when applicable."@en .
 
+<https://orcid.org/0000-0002-3905-7878> rdfs:label "Tek Raj Chhetri"@en .
+
+<https://orcid.org/0000-0002-8878-4991> rdfs:label "Semih Yumusak"@en .
+
+<https://orcid.org/0009-0000-7679-0107> rdfs:label "Niraj Karki"@en .
+
+<https://orcid.org/0009-0004-5297-5990> rdfs:label "Anu Sapkota"@en .
+
+<https://orcid.org/0009-0007-3770-4668> rdfs:label "Nabin Oli"@en .
+
 hg:Chaitya a owl:Class ;
     rdfs:label "Chaitya"@en ;
     rdfs:isDefinedBy hg:ontology ;
@@ -2069,16 +2079,6 @@ hg:verifiedByExpert a owl:ObjectProperty ;
     skos:definition "Expert who performed verification."@en ;
     skos:inScheme hg:schema .
 
-<https://orcid.org/0000-0002-3905-7878> rdfs:label "Tek Raj Chhetri"@en .
-
-<https://orcid.org/0000-0002-8878-4991> rdfs:label "Semih Yumusak"@en .
-
-<https://orcid.org/0009-0000-7679-0107> rdfs:label "Niraj Karki"@en .
-
-<https://orcid.org/0009-0004-5297-5990> rdfs:label "Anu Sapkota"@en .
-
-<https://orcid.org/0009-0007-3770-4668> rdfs:label "Nabin Oli"@en .
-
 crm:E12_Production a owl:Class ;
     rdfs:label "Production"@en ;
     rdfs:isDefinedBy crm: ;
@@ -2241,55 +2241,55 @@ In First Order Logic of the inverse property:
 - P46(x,y) ⇒ (∃uzw)[E93(u) ∧ P195i (x,u) ∧ E52(z) ∧ P164(u,z) ∧ E93(w) ∧ P195i (w,y) ∧ P164(w,z) ∧ P10(w,u)] 
 - P46(x,y) ⇒ ¬P46(y,x)"""@en .
 
-<https://cair-nepal.org/heritagegraph/AccessProtocol#CommunityUseOnly> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/AccessProtocol#CommunityUseOnly> a owl:NamedIndividual,
         skos:Concept,
         hg:AccessProtocol ;
     rdfs:label "Community Use Only"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "For use within the community concerned; not for general publication."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/AccessProtocol> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/AccessProtocol> ;
     skos:prefLabel "Community Use Only"@en ;
     skos:relatedMatch <https://localcontexts.org/label/tk-community-use-only/> .
 
-<https://cair-nepal.org/heritagegraph/AccessProtocol#InitiatesOnly> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/AccessProtocol#InitiatesOnly> a owl:NamedIndividual,
         skos:Concept,
         hg:AccessProtocol ;
     rdfs:label "Initiates Only"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Restricted to initiates (e.g. the agam deity and rites of a lineage or monastery)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/AccessProtocol> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/AccessProtocol> ;
     skos:prefLabel "Initiates Only"@en .
 
-<https://cair-nepal.org/heritagegraph/AccessProtocol#Open> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/AccessProtocol#Open> a owl:NamedIndividual,
         skos:Concept,
         hg:AccessProtocol ;
     rdfs:label "Open"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "No community restriction on access or publication."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/AccessProtocol> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/AccessProtocol> ;
     skos:prefLabel "Open"@en .
 
-<https://cair-nepal.org/heritagegraph/AccessProtocol#Seasonal> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/AccessProtocol#Seasonal> a owl:NamedIndividual,
         skos:Concept,
         hg:AccessProtocol ;
     rdfs:label "Seasonal"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Access or use only at certain times (e.g. during a festival)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/AccessProtocol> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/AccessProtocol> ;
     skos:prefLabel "Seasonal"@en ;
     skos:relatedMatch <https://localcontexts.org/label/tk-seasonal/> .
 
-<https://cair-nepal.org/heritagegraph/AccessProtocol#SecretSacred> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/AccessProtocol#SecretSacred> a owl:NamedIndividual,
         skos:Concept,
         hg:AccessProtocol ;
     rdfs:label "Secret Sacred"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Secret or sacred knowledge with specific conditions of access."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/AccessProtocol> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/AccessProtocol> ;
     skos:prefLabel "Secret Sacred"@en ;
     skos:relatedMatch <https://localcontexts.org/label/tk-secret-sacred/> .
 
-<https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Chaitya> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ArchitecturalStyle#Chaitya> a owl:NamedIndividual,
         skos:Concept,
         hg:ArchitecturalStyle ;
     rdfs:label "obsolete Chaitya style"@en ;
@@ -2300,21 +2300,21 @@ In First Order Logic of the inverse property:
     skos:closeMatch aat:300007562 ;
     skos:definition "Buddhist votive shrine style."@en ;
     skos:editorialNote "Deprecated in HeritageGraph 1.1.0: A building type, not an architectural style: type the structure as a Chaitya instead."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ArchitecturalStyle> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ArchitecturalStyle> ;
     skos:prefLabel "obsolete Chaitya style"@en .
 
-<https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Dome> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ArchitecturalStyle#Dome> a owl:NamedIndividual,
         skos:Concept,
         hg:ArchitecturalStyle ;
     rdfs:label "Dome style"@en ;
     dcterms:title "Dome style"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Dome-based style (Mughal/Neo-classical influence)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ArchitecturalStyle> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ArchitecturalStyle> ;
     skos:prefLabel "Dome style"@en ;
     skos:relatedMatch aat:300001280 .
 
-<https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> a owl:NamedIndividual,
         skos:Concept,
         hg:ArchitecturalStyle ;
     rdfs:label "Pagoda style"@en ;
@@ -2322,20 +2322,20 @@ In First Order Logic of the inverse property:
     rdfs:isDefinedBy hg:ontology ;
     skos:closeMatch aat:300004829 ;
     skos:definition "Multi-tiered roof form of the Kathmandu Valley, as in the Newar tiered temple: roofs that diminish upward and rest on carved struts (also used on other building types)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ArchitecturalStyle> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ArchitecturalStyle> ;
     skos:prefLabel "Pagoda style"@en .
 
-<https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Shikhara> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ArchitecturalStyle#Shikhara> a owl:NamedIndividual,
         skos:Concept,
         hg:ArchitecturalStyle ;
     rdfs:label "Shikhara style"@en ;
     dcterms:title "Shikhara style"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "North Indian spire-shaped style."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ArchitecturalStyle> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ArchitecturalStyle> ;
     skos:prefLabel "Shikhara style"@en .
 
-<https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Stupa> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ArchitecturalStyle#Stupa> a owl:NamedIndividual,
         skos:Concept,
         hg:ArchitecturalStyle ;
     rdfs:label "obsolete Stupa style"@en ;
@@ -2346,283 +2346,283 @@ In First Order Logic of the inverse property:
     skos:closeMatch aat:300007576 ;
     skos:definition "Buddhist dome-shaped reliquary."@en ;
     skos:editorialNote "Deprecated in HeritageGraph 1.1.0: A building type, not an architectural style: type the structure as a Stupa instead."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ArchitecturalStyle> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ArchitecturalStyle> ;
     skos:prefLabel "obsolete Stupa style"@en .
 
-<https://cair-nepal.org/heritagegraph/ConditionType#Damaged> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ConditionType#Damaged> a owl:NamedIndividual,
         skos:Concept,
         hg:ConditionType ;
     rdfs:label "Damaged"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Partially damaged."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ConditionType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ConditionType> ;
     skos:prefLabel "Damaged"@en .
 
-<https://cair-nepal.org/heritagegraph/ConditionType#Good> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ConditionType#Good> a owl:NamedIndividual,
         skos:Concept,
         hg:ConditionType ;
     rdfs:label "Good"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "No significant damage."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ConditionType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ConditionType> ;
     skos:prefLabel "Good"@en .
 
-<https://cair-nepal.org/heritagegraph/ConditionType#Restored> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ConditionType#Restored> a owl:NamedIndividual,
         skos:Concept,
         hg:ConditionType ;
     rdfs:label "Restored"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Repaired and stabilized."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ConditionType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ConditionType> ;
     skos:prefLabel "Restored"@en .
 
-<https://cair-nepal.org/heritagegraph/ConditionType#Ruined> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ConditionType#Ruined> a owl:NamedIndividual,
         skos:Concept,
         hg:ConditionType ;
     rdfs:label "Ruined"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Severely damaged or collapsed."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ConditionType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ConditionType> ;
     skos:prefLabel "Ruined"@en .
 
-<https://cair-nepal.org/heritagegraph/DatePrecision#Century> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/DatePrecision#Century> a owl:NamedIndividual,
         skos:Concept,
         hg:DatePrecision ;
     rdfs:label "Century"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Within century range."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/DatePrecision> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/DatePrecision> ;
     skos:prefLabel "Century"@en .
 
-<https://cair-nepal.org/heritagegraph/DatePrecision#Circa> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/DatePrecision#Circa> a owl:NamedIndividual,
         skos:Concept,
         hg:DatePrecision ;
     rdfs:label "Circa"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Approximate date."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/DatePrecision> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/DatePrecision> ;
     skos:prefLabel "Circa"@en .
 
-<https://cair-nepal.org/heritagegraph/DatePrecision#Decade> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/DatePrecision#Decade> a owl:NamedIndividual,
         skos:Concept,
         hg:DatePrecision ;
     rdfs:label "Decade"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Within 10-year range."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/DatePrecision> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/DatePrecision> ;
     skos:prefLabel "Decade"@en .
 
-<https://cair-nepal.org/heritagegraph/DatePrecision#Exact> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/DatePrecision#Exact> a owl:NamedIndividual,
         skos:Concept,
         hg:DatePrecision ;
     rdfs:label "Exact"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Precise date known."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/DatePrecision> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/DatePrecision> ;
     skos:prefLabel "Exact"@en .
 
-<https://cair-nepal.org/heritagegraph/DatePrecision#Month> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/DatePrecision#Month> a owl:NamedIndividual,
         skos:Concept,
         hg:DatePrecision ;
     rdfs:label "Month"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Month-level precision (e.g. a lunar month of a given year)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/DatePrecision> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/DatePrecision> ;
     skos:prefLabel "Month"@en .
 
-<https://cair-nepal.org/heritagegraph/DatePrecision#Year> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/DatePrecision#Year> a owl:NamedIndividual,
         skos:Concept,
         hg:DatePrecision ;
     rdfs:label "Year"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Year-level precision only."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/DatePrecision> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/DatePrecision> ;
     skos:prefLabel "Year"@en .
 
-<https://cair-nepal.org/heritagegraph/EndowmentEventType#Alienation> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/EndowmentEventType#Alienation> a owl:NamedIndividual,
         skos:Concept,
         hg:EndowmentEventType ;
     rdfs:label "Alienation of an endowment"@en ;
     dcterms:title "Alienation of an endowment"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Loss of endowed property to private or other ownership (sale, encroachment, registration in a private name)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/EndowmentEventType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/EndowmentEventType> ;
     skos:prefLabel "Alienation of an endowment"@en .
 
-<https://cair-nepal.org/heritagegraph/EndowmentEventType#Augmentation> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/EndowmentEventType#Augmentation> a owl:NamedIndividual,
         skos:Concept,
         hg:EndowmentEventType ;
     rdfs:label "Augmentation of an endowment"@en ;
     dcterms:title "Augmentation of an endowment"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Addition of land or other property to an existing endowment."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/EndowmentEventType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/EndowmentEventType> ;
     skos:prefLabel "Augmentation of an endowment"@en .
 
-<https://cair-nepal.org/heritagegraph/EndowmentEventType#Founding> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/EndowmentEventType#Founding> a owl:NamedIndividual,
         skos:Concept,
         hg:EndowmentEventType ;
     rdfs:label "Founding of an endowment"@en ;
     dcterms:title "Founding of an endowment"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Dedication of land or other property that creates an endowment (and usually its Guthi)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/EndowmentEventType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/EndowmentEventType> ;
     skos:prefLabel "Founding of an endowment"@en .
 
-<https://cair-nepal.org/heritagegraph/EndowmentEventType#Nationalisation> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/EndowmentEventType#Nationalisation> a owl:NamedIndividual,
         skos:Concept,
         hg:EndowmentEventType ;
     rdfs:label "Nationalisation of an endowment"@en ;
     dcterms:title "Nationalisation of an endowment"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Transfer of an endowment to state administration (e.g. the Guthi Sansthan, established 1964 CE / VS 2021)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/EndowmentEventType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/EndowmentEventType> ;
     skos:prefLabel "Nationalisation of an endowment"@en .
 
-<https://cair-nepal.org/heritagegraph/ExistenceStatus#Destroyed> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ExistenceStatus#Destroyed> a owl:NamedIndividual,
         skos:Concept,
         hg:ExistenceStatus ;
     rdfs:label "Destroyed"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Known to have been destroyed; no physical remains."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ExistenceStatus> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ExistenceStatus> ;
     skos:prefLabel "Destroyed"@en .
 
-<https://cair-nepal.org/heritagegraph/ExistenceStatus#Extant> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ExistenceStatus#Extant> a owl:NamedIndividual,
         skos:Concept,
         hg:ExistenceStatus ;
     rdfs:label "Extant"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Currently exists in physical form."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ExistenceStatus> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ExistenceStatus> ;
     skos:prefLabel "Extant"@en .
 
-<https://cair-nepal.org/heritagegraph/ExistenceStatus#Hypothetical> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ExistenceStatus#Hypothetical> a owl:NamedIndividual,
         skos:Concept,
         hg:ExistenceStatus ;
     rdfs:label "Hypothetical"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Theorized (e.g. a reconstruction on paper only); never physically realized."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ExistenceStatus> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ExistenceStatus> ;
     skos:prefLabel "Hypothetical"@en .
 
-<https://cair-nepal.org/heritagegraph/ExistenceStatus#Lost> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ExistenceStatus#Lost> a owl:NamedIndividual,
         skos:Concept,
         hg:ExistenceStatus ;
     rdfs:label "Lost"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Existence documented but location/remains unknown."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ExistenceStatus> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ExistenceStatus> ;
     skos:prefLabel "Lost"@en .
 
-<https://cair-nepal.org/heritagegraph/ExistenceStatus#PartiallyExtant> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ExistenceStatus#PartiallyExtant> a owl:NamedIndividual,
         skos:Concept,
         hg:ExistenceStatus ;
     rdfs:label "Partially Extant"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Fragments or ruins remain."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ExistenceStatus> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ExistenceStatus> ;
     skos:prefLabel "Partially Extant"@en .
 
-<https://cair-nepal.org/heritagegraph/ExistenceStatus#Reconstructed> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ExistenceStatus#Reconstructed> a owl:NamedIndividual,
         skos:Concept,
         hg:ExistenceStatus ;
     rdfs:label "Reconstructed"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Destroyed or collapsed and rebuilt: it exists again in physical form, with a documented reconstruction (record the reconstruction as an event, e.g. crm:E11_Modification)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ExistenceStatus> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ExistenceStatus> ;
     skos:prefLabel "Reconstructed"@en .
 
-<https://cair-nepal.org/heritagegraph/ExistenceStatus#Unknown> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/ExistenceStatus#Unknown> a owl:NamedIndividual,
         skos:Concept,
         hg:ExistenceStatus ;
     rdfs:label "Unknown"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Existence status uncertain."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/ExistenceStatus> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/ExistenceStatus> ;
     skos:prefLabel "Unknown"@en .
 
-<https://cair-nepal.org/heritagegraph/GuthiType#JatraGuthi> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/GuthiType#JatraGuthi> a owl:NamedIndividual,
         skos:Concept,
         hg:GuthiType ;
     rdfs:label "Jatra Guthi"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Festival organization trust."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/GuthiType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/GuthiType> ;
     skos:prefLabel "Jatra Guthi"@en .
 
-<https://cair-nepal.org/heritagegraph/GuthiType#NashaGuthi> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/GuthiType#NashaGuthi> a owl:NamedIndividual,
         skos:Concept,
         hg:GuthiType ;
     rdfs:label "Nasha Guthi"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Music and dance trust."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/GuthiType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/GuthiType> ;
     skos:prefLabel "Nasha Guthi"@en .
 
-<https://cair-nepal.org/heritagegraph/GuthiType#PujaGuthi> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/GuthiType#PujaGuthi> a owl:NamedIndividual,
         skos:Concept,
         hg:GuthiType ;
     rdfs:label "Puja Guthi"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Daily worship trust."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/GuthiType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/GuthiType> ;
     skos:prefLabel "Puja Guthi"@en .
 
-<https://cair-nepal.org/heritagegraph/GuthiType#RajGuthi> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/GuthiType#RajGuthi> a owl:NamedIndividual,
         skos:Concept,
         hg:GuthiType ;
     rdfs:label "Raj Guthi"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Raj guthi (state trust): a guthi in which the Guthi Sansthan holds rights and which it manages and operates, under the Guthi Corporation Act 2033 BS (1976); a legal-administrative status, not a functional type."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/GuthiType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/GuthiType> ;
     skos:prefLabel "Raj Guthi"@en .
 
-<https://cair-nepal.org/heritagegraph/GuthiType#SanGuthi> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/GuthiType#SanGuthi> a owl:NamedIndividual,
         skos:Concept,
         hg:GuthiType ;
     rdfs:label "obsolete San Guthi"@en ;
-    dcterms:isReplacedBy <https://cair-nepal.org/heritagegraph/GuthiType#SanaGuthi> ;
+    dcterms:isReplacedBy <https://w3id.org/heritagegraph/GuthiType#SanaGuthi> ;
     rdfs:isDefinedBy hg:ontology ;
     owl:deprecated true ;
     skos:definition "Variant spelling of sanah guthi."@en ;
     skos:editorialNote "Deprecated in HeritageGraph 1.1.0: A duplicate of SanaGuthi (variant spelling of sanah guthi), previously glossed wrongly as a life-cycle ritual trust."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/GuthiType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/GuthiType> ;
     skos:prefLabel "obsolete San Guthi"@en .
 
-<https://cair-nepal.org/heritagegraph/GuthiType#SiGuthi> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/GuthiType#SiGuthi> a owl:NamedIndividual,
         skos:Concept,
         hg:GuthiType ;
     rdfs:label "Si Guthi"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Death guthi (si guthi): the association whose members carry out the cremation and death rites of member households."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/GuthiType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/GuthiType> ;
     skos:prefLabel "Si Guthi"@en .
 
-<https://cair-nepal.org/heritagegraph/GuthiType#TempleGuthi> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/GuthiType#TempleGuthi> a owl:NamedIndividual,
         skos:Concept,
         hg:GuthiType ;
     rdfs:label "Deity guthi"@en ;
     dcterms:title "Deity guthi"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Deity guthi (dyah guthi): an association, usually endowed with land, that keeps up the worship and the festival of a deity at its temple or shrine."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/GuthiType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/GuthiType> ;
     skos:prefLabel "Deity guthi"@en .
 
 hg:Murti a owl:Class ;
     rdfs:label "Murti"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:Consecration ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:isAboutDeity ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:consecratedByEvent ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:Deity ;
             owl:onProperty hg:isAboutDeity ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:isAboutDeity ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:Consecration ;
             owl:onProperty hg:consecratedByEvent ],
         hg:IconographicObject ;
     skos:definition "Consecrated image or seat of a deity, figural or aniconic (e.g. a stone, a linga, a pitha), ritually activated to serve as divine presence (not merely depiction)."@en ;
@@ -2636,212 +2636,212 @@ hg:RitualOffice a owl:Class ;
     skos:definition "A ritual office or specialist role (e.g. Vajracharya or Rajopadhyaya priest, Karmacharya, chariot builder, festival musician, the Kumari), held by a person or a caste group, often hereditarily."@en ;
     skos:inScheme hg:schema .
 
-<https://cair-nepal.org/heritagegraph/RitualType#Abhisheka> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#Abhisheka> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Abhisheka"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Ritual bathing/anointing of deity."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Abhisheka"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#Bhajan> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#Bhajan> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Bhajan"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Devotional singing ritual."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Bhajan"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#ChariotProcession> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#ChariotProcession> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Chariot Procession"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:broadMatch aat:300069290 ;
     skos:definition "Ritual chariot pulling."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Chariot Procession"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#Circumambulation> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#Circumambulation> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Circumambulation"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Ritual circular movement around sacred site."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Circumambulation"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#DeinstallationRitual> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#DeinstallationRitual> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Deinstallation Ritual"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "De-installation/conclusion ritual."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Deinstallation Ritual"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#Homa> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#Homa> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Homa"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Fire offering ritual."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Homa"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#InstallationRitual> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#InstallationRitual> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Installation Ritual"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Installation/enshrinement ritual."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Installation Ritual"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#Jatra> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#Jatra> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Jatra"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Festival procession ritual."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Jatra"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#KamyaPuja> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#KamyaPuja> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Kamya Puja"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Desire-based optional worship."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Kamya Puja"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#MaskedPerformance> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#MaskedPerformance> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Masked Performance"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Ritual masked dance."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Masked Performance"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#NaimittikaPuja> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#NaimittikaPuja> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Naimittika Puja"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Occasional/Festival worship."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Naimittika Puja"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#NityaPuja> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#NityaPuja> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Nitya Puja"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Daily mandatory worship."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Nitya Puja"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#ProcessionRitual> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#ProcessionRitual> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Procession Ritual"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Ritual procession/movement."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Procession Ritual"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#ProcessionalMovement> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#ProcessionalMovement> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Processional Movement"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "General ritual movement between locations."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Processional Movement"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#RelicTour> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#RelicTour> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Relic Tour"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Procession with sacred relics between sites."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Relic Tour"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#ReturningRitual> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#ReturningRitual> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Returning Ritual"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Return to normal state ritual."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Returning Ritual"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#RitualConsecration> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#RitualConsecration> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Ritual Consecration"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Consecration/activation ritual."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Ritual Consecration"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#Vrata> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#Vrata> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Vrata"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Vow observance ritual."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Vrata"@en .
 
-<https://cair-nepal.org/heritagegraph/RitualType#Yagna> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/RitualType#Yagna> a owl:NamedIndividual,
         skos:Concept,
         hg:RitualType ;
     rdfs:label "Yagna"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Vedic sacrifice ritual."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/RitualType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/RitualType> ;
     skos:prefLabel "Yagna"@en .
 
-<https://cair-nepal.org/heritagegraph/SyncreticType#Appropriation> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/SyncreticType#Appropriation> a owl:NamedIndividual,
         skos:Concept,
         hg:SyncreticType ;
     rdfs:label "Appropriation"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Claimed adoption: one tradition is held to have taken the deity over from the other."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/SyncreticType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/SyncreticType> ;
     skos:prefLabel "Appropriation"@en .
 
-<https://cair-nepal.org/heritagegraph/SyncreticType#Equivalence> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/SyncreticType#Equivalence> a owl:NamedIndividual,
         skos:Concept,
         hg:SyncreticType ;
     rdfs:label "Equivalence"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Claimed identity: the two are held to be one deity in different traditions (e.g. Avalokiteshvara and Matsyendranath for Newar Buddhists)."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/SyncreticType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/SyncreticType> ;
     skos:prefLabel "Equivalence"@en .
 
-<https://cair-nepal.org/heritagegraph/SyncreticType#Fusion> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/SyncreticType#Fusion> a owl:NamedIndividual,
         skos:Concept,
         hg:SyncreticType ;
     rdfs:label "Fusion"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Claimed combination: the deity is held to combine features of deities of several traditions."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/SyncreticType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/SyncreticType> ;
     skos:prefLabel "Fusion"@en .
 
-<https://cair-nepal.org/heritagegraph/SyncreticType#Historical> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/SyncreticType#Historical> a owl:NamedIndividual,
         skos:Concept,
         hg:SyncreticType ;
     rdfs:label "Historical"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Claimed historical derivation: the deity is held to have developed from the other over time."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/SyncreticType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/SyncreticType> ;
     skos:prefLabel "Historical"@en .
 
 hg:WaterStructure a owl:Class ;
@@ -3304,13 +3304,13 @@ hg:ArchitecturalElement a owl:Class ;
     skos:exactMatch aat:300000885 ;
     skos:inScheme hg:schema .
 
-<https://cair-nepal.org/heritagegraph/GuthiType#SanaGuthi> a owl:NamedIndividual,
+<https://w3id.org/heritagegraph/GuthiType#SanaGuthi> a owl:NamedIndividual,
         skos:Concept,
         hg:GuthiType ;
     rdfs:label "Sana Guthi"@en ;
     rdfs:isDefinedBy hg:ontology ;
     skos:definition "Funeral association (sanah guthi): the association that organises the funeral procession and cremation of member households; in some localities it and the si guthi are one body."@en ;
-    skos:inScheme <https://cair-nepal.org/heritagegraph/scheme/GuthiType> ;
+    skos:inScheme <https://w3id.org/heritagegraph/scheme/GuthiType> ;
     skos:prefLabel "Sana Guthi"@en .
 
 hg:HistoricalEvent a owl:Class ;
@@ -3332,29 +3332,29 @@ hg:KumariRetirementEvent a owl:Class ;
     rdfs:label "Kumari Retirement Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:endedTenureOf ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:DocumentationActivity ;
-            owl:onProperty hg:documentedBy ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
             owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:Guthi hg:CasteGroup ) ] crm:E39_Actor ) ] ;
             owl:onProperty hg:performedByGroup ],
         [ a owl:Restriction ;
             owl:allValuesFrom crminf:I2_Belief ;
             owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariTenure ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:endedTenureOf ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:endedTenureOf ],
         [ a owl:Restriction ;
+            owl:allValuesFrom hg:DocumentationActivity ;
+            owl:onProperty hg:documentedBy ],
+        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariTenure ;
+            owl:onProperty hg:endedTenureOf ],
         hg:KumariLifecycleEvent ;
     skos:broadMatch crm:E7_Activity,
         prov:Activity ;
@@ -3373,23 +3373,23 @@ hg:RitualAssessment a owl:Class ;
     rdfs:label "Ritual Assessment"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariSelectionEvent ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:partOfSelection ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:DocumentationActivity ;
-            owl:onProperty hg:documentedBy ],
         [ a owl:Restriction ;
             owl:allValuesFrom crminf:I2_Belief ;
             owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:DocumentationActivity ;
+            owl:onProperty hg:documentedBy ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariSelectionEvent ;
             owl:onProperty hg:partOfSelection ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
+            owl:onProperty hg:assessesCandidate ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:assessesCandidate ],
+            owl:onProperty crm:P4_has_time-span ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E21_Person ;
             owl:onProperty hg:assessesCandidate ],
@@ -3426,14 +3426,14 @@ hg:Verification a owl:Class ;
     rdfs:label "Verification"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:verifiedAssertion ],
+        [ a owl:Restriction ;
             owl:allValuesFrom rdf:PlainLiteral ;
             owl:onProperty hg:verificationMethod ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E21_Person ;
             owl:onProperty hg:verifiedByExpert ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:verifiedAssertion ],
         hg:DocumentationActivity ;
     skos:broadMatch prov:Activity ;
     skos:definition "Process of cross-checking heritage claims against multiple sources."@en ;
@@ -3655,40 +3655,40 @@ hg:CustodyPeriod a owl:Class ;
             owl:onProperty hg:custodyClosedBy ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyObject ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyOpenedBy ],
+            owl:onProperty hg:custodyHolder ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyHolder ],
+            owl:onProperty hg:custodyObject ],
         [ a owl:Restriction ;
             owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:PhysicalHeritageThing crm:E22_Human-Made_Object ) ] hg:AssertionSubject ) ] ;
             owl:onProperty hg:custodyObject ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:custodyHolder ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
+            owl:allValuesFrom crm:E10_Transfer_of_Custody ;
+            owl:onProperty hg:custodyOpenedBy ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E10_Transfer_of_Custody ;
             owl:onProperty hg:custodyClosedBy ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyHolder ],
+            owl:onProperty hg:custodyObject ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crm:E10_Transfer_of_Custody ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:custodyOpenedBy ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:custodyHolder ],
         [ a owl:Restriction ;
             owl:allValuesFrom crminf:I2_Belief ;
             owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:custodyObject ],
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:custodyHolder ],
         hg:Tenure ;
     skos:broadMatch crm:E4_Period ;
     skos:definition "Dated period during which an actor (typically a Guthi) holds custody of a heritage structure or object, opened and closed by transfer-of-custody events. Unlike the untimed crm:P50i_is_current_keeper_of, it answers who held custody at a given date."@en ;
@@ -3699,32 +3699,11 @@ hg:KumariEnthronementEvent a owl:Class ;
     rdfs:label "Kumari Enthronement Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:confersRole ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E21_Person ;
-            owl:onProperty hg:enthronedPerson ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:enthronedPerson ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:KumariTenure ;
             owl:onProperty hg:boundsTenure ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:confersRole ],
-        [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:enthronedPerson ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariRole ;
-            owl:onProperty hg:confersRole ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:boundsTenure ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:DocumentationActivity ;
             owl:onProperty hg:documentedBy ],
@@ -3732,8 +3711,29 @@ hg:KumariEnthronementEvent a owl:Class ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariTenure ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:confersRole ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariRole ;
+            owl:onProperty hg:confersRole ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:confersRole ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:boundsTenure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E21_Person ;
+            owl:onProperty hg:enthronedPerson ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:enthronedPerson ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:boundsTenure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
         hg:KumariLifecycleEvent ;
     skos:broadMatch crm:E7_Activity,
         prov:Activity ;
@@ -3744,10 +3744,10 @@ hg:KumariLifecycleEvent a owl:Class ;
     rdfs:label "Kumari Lifecycle Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:KumariTenure ;
             owl:onProperty hg:boundsTenure ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariTenure ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:boundsTenure ],
         hg:RitualEvent ;
     skos:broadMatch crm:E7_Activity,
@@ -3775,23 +3775,23 @@ hg:SyncreticRelationship a owl:Class ;
     rdfs:label "Syncretic Relationship"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:DocumentationActivity ;
-            owl:onProperty hg:documentedBy ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P141_assigned ],
+            owl:allValuesFrom hg:SyncreticType ;
+            owl:onProperty hg:syncreticType ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:DataSource ;
             owl:onProperty hg:mentionedInSource ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P140_assigned_attribute_to ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:syncreticType ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P140_assigned_attribute_to ],
+            owl:onProperty crm:P141_assigned ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:SyncreticType ;
-            owl:onProperty hg:syncreticType ],
+            owl:allValuesFrom hg:DocumentationActivity ;
+            owl:onProperty hg:documentedBy ],
         crm:E13_Attribute_Assignment,
         prov:Activity ;
     skos:definition "The act of identifying one deity with another across theological frameworks (a CIDOC-CRM E13 Attribute Assignment: P140 the deity identified, P141 the deity it is identified with), recorded with the source that reports it (hg:mentionedInSource)."@en ;
@@ -3826,17 +3826,17 @@ hg:initiatedTenure a owl:ObjectProperty ;
     skos:definition "Kumari tenure that was initiated by this selection event."@en ;
     skos:inScheme hg:schema .
 
-<https://cair-nepal.org/heritagegraph/scheme/ConditionType> a skos:ConceptScheme ;
+<https://w3id.org/heritagegraph/scheme/ConditionType> a skos:ConceptScheme ;
     rdfs:label "Condition Type (concept scheme)"@en ;
     skos:definition "Controlled vocabulary for the physical condition of heritage objects and structures."@en ;
     skos:prefLabel "Condition Type (concept scheme)"@en .
 
-<https://cair-nepal.org/heritagegraph/scheme/EndowmentEventType> a skos:ConceptScheme ;
+<https://w3id.org/heritagegraph/scheme/EndowmentEventType> a skos:ConceptScheme ;
     rdfs:label "Endowment Event Type (concept scheme)"@en ;
     skos:definition "Controlled vocabulary for events in the life of a Guthi endowment."@en ;
     skos:prefLabel "Endowment Event Type (concept scheme)"@en .
 
-<https://cair-nepal.org/heritagegraph/scheme/SyncreticType> a skos:ConceptScheme ;
+<https://w3id.org/heritagegraph/scheme/SyncreticType> a skos:ConceptScheme ;
     rdfs:label "Syncretic Type (concept scheme)"@en ;
     skos:definition "Controlled vocabulary for kinds of syncretic theological relationships between deities."@en ;
     skos:prefLabel "Syncretic Type (concept scheme)"@en .
@@ -3863,7 +3863,7 @@ hg:ConditionType a owl:Class ;
     rdfs:label "Condition Type"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf crm:E55_Type ;
-    owl:oneOf ( <https://cair-nepal.org/heritagegraph/ConditionType#Good> <https://cair-nepal.org/heritagegraph/ConditionType#Damaged> <https://cair-nepal.org/heritagegraph/ConditionType#Ruined> <https://cair-nepal.org/heritagegraph/ConditionType#Restored> ) ;
+    owl:oneOf ( <https://w3id.org/heritagegraph/ConditionType#Good> <https://w3id.org/heritagegraph/ConditionType#Damaged> <https://w3id.org/heritagegraph/ConditionType#Ruined> <https://w3id.org/heritagegraph/ConditionType#Restored> ) ;
     skos:definition "Controlled vocabulary for the physical condition of heritage objects and structures."@en ;
     skos:inScheme hg:schema .
 
@@ -3871,6 +3871,12 @@ hg:Endowment a owl:Class ;
     rdfs:label "Endowment"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom crm:E53_Place ;
+            owl:onProperty hg:endowedLand ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P105_right_held_by ],
+        [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:sustains ],
         [ a owl:Restriction ;
@@ -3879,12 +3885,6 @@ hg:Endowment a owl:Class ;
         [ a owl:Restriction ;
             owl:allValuesFrom crminf:I2_Belief ;
             owl:onProperty hg:hasAssertion ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P105_right_held_by ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E53_Place ;
-            owl:onProperty hg:endowedLand ],
         crm:E72_Legal_Object,
         prov:Entity ;
     skos:definition "Land, income or other property permanently dedicated to sustain a structure, a ritual or festival, or a sacred office, and held by a Guthi. The endowment, not the membership, is what makes a Guthi a trust."@en ;
@@ -3894,14 +3894,14 @@ hg:IconographicObject a owl:Class ;
     rdfs:label "Iconographic Object"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:RitualEvent ;
-            owl:onProperty hg:participatesInRitual ],
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:usedBy ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P108i_was_produced_by ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:usedBy ],
+            owl:allValuesFrom hg:RitualEvent ;
+            owl:onProperty hg:participatesInRitual ],
         crm:E22_Human-Made_Object ;
     skos:broadMatch dbo:Artwork ;
     skos:definition "Sacred visual art objects that depict or embody deities through iconographic conventions."@en ;
@@ -3925,12 +3925,12 @@ hg:confersRole a owl:ObjectProperty ;
     skos:definition "KumariRole conferred by this selection or enthronement event."@en ;
     skos:inScheme hg:schema .
 
-<https://cair-nepal.org/heritagegraph/scheme/AccessProtocol> a skos:ConceptScheme ;
+<https://w3id.org/heritagegraph/scheme/AccessProtocol> a skos:ConceptScheme ;
     rdfs:label "Access Protocol (concept scheme)"@en ;
     skos:definition "Cultural access protocol for heritage knowledge or a record of it, to be set with the community concerned."@en ;
     skos:prefLabel "Access Protocol (concept scheme)"@en .
 
-<https://cair-nepal.org/heritagegraph/scheme/ArchitecturalStyle> a skos:ConceptScheme ;
+<https://w3id.org/heritagegraph/scheme/ArchitecturalStyle> a skos:ConceptScheme ;
     rdfs:label "Architectural Style (concept scheme)"@en ;
     skos:definition "A vocabulary of architectural styles for South Asian heritage, mapped to CIDOC E55 Type."@en ;
     skos:prefLabel "Architectural Style (concept scheme)"@en .
@@ -3991,7 +3991,7 @@ hg:AccessProtocol a owl:Class ;
     rdfs:label "Access Protocol"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf crm:E55_Type ;
-    owl:oneOf ( <https://cair-nepal.org/heritagegraph/AccessProtocol#Open> <https://cair-nepal.org/heritagegraph/AccessProtocol#CommunityUseOnly> <https://cair-nepal.org/heritagegraph/AccessProtocol#InitiatesOnly> <https://cair-nepal.org/heritagegraph/AccessProtocol#SecretSacred> <https://cair-nepal.org/heritagegraph/AccessProtocol#Seasonal> ) ;
+    owl:oneOf ( <https://w3id.org/heritagegraph/AccessProtocol#Open> <https://w3id.org/heritagegraph/AccessProtocol#CommunityUseOnly> <https://w3id.org/heritagegraph/AccessProtocol#InitiatesOnly> <https://w3id.org/heritagegraph/AccessProtocol#SecretSacred> <https://w3id.org/heritagegraph/AccessProtocol#Seasonal> ) ;
     skos:definition "Cultural access protocol for heritage knowledge or a record of it, to be set with the community concerned."@en ;
     skos:inScheme hg:schema .
 
@@ -3999,8 +3999,32 @@ hg:EndowmentEvent a owl:Class ;
     rdfs:label "Endowment Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:concernsEndowment ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:endowmentEventType ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:concernsEndowment ],
+        [ a owl:Restriction ;
             owl:allValuesFrom hg:EndowmentEventType ;
             owl:onProperty hg:endowmentEventType ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:endowmentDonor ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:endowmentRecipient ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:endowmentRecipient ],
         [ a owl:Restriction ;
             owl:allValuesFrom crminf:I2_Belief ;
             owl:onProperty hg:hasAssertion ],
@@ -4008,32 +4032,8 @@ hg:EndowmentEvent a owl:Class ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:endowmentEventType ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:endowmentEventType ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:endowmentRecipient ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:concernsEndowment ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:concernsEndowment ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:endowmentDonor ],
-        [ a owl:Restriction ;
             owl:allValuesFrom hg:Endowment ;
             owl:onProperty hg:concernsEndowment ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:endowmentRecipient ],
         crm:E8_Acquisition,
         prov:Activity ;
     skos:definition "Event that founds, augments, nationalises or alienates a Guthi endowment, with its donor or recipient and its date."@en ;
@@ -4043,7 +4043,7 @@ hg:EndowmentEventType a owl:Class ;
     rdfs:label "Endowment Event Type"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf crm:E55_Type ;
-    owl:oneOf ( <https://cair-nepal.org/heritagegraph/EndowmentEventType#Founding> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Augmentation> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Nationalisation> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Alienation> ) ;
+    owl:oneOf ( <https://w3id.org/heritagegraph/EndowmentEventType#Founding> <https://w3id.org/heritagegraph/EndowmentEventType#Augmentation> <https://w3id.org/heritagegraph/EndowmentEventType#Nationalisation> <https://w3id.org/heritagegraph/EndowmentEventType#Alienation> ) ;
     skos:definition "Controlled vocabulary for events in the life of a Guthi endowment."@en ;
     skos:inScheme hg:schema .
 
@@ -4051,10 +4051,10 @@ hg:KumariRole a owl:Class ;
     rdfs:label "Kumari Role"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:Deity ;
             owl:onProperty hg:roleDeity ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:Deity ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:roleDeity ],
         hg:RitualOffice ;
     skos:altLabel "Living Goddess"@en,
@@ -4067,7 +4067,7 @@ hg:SyncreticType a owl:Class ;
     rdfs:label "Syncretic Type"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf crm:E55_Type ;
-    owl:oneOf ( <https://cair-nepal.org/heritagegraph/SyncreticType#Equivalence> <https://cair-nepal.org/heritagegraph/SyncreticType#Appropriation> <https://cair-nepal.org/heritagegraph/SyncreticType#Fusion> <https://cair-nepal.org/heritagegraph/SyncreticType#Historical> ) ;
+    owl:oneOf ( <https://w3id.org/heritagegraph/SyncreticType#Equivalence> <https://w3id.org/heritagegraph/SyncreticType#Appropriation> <https://w3id.org/heritagegraph/SyncreticType#Fusion> <https://w3id.org/heritagegraph/SyncreticType#Historical> ) ;
     skos:definition "Controlled vocabulary for kinds of syncretic theological relationships between deities."@en ;
     skos:inScheme hg:schema .
 
@@ -4077,7 +4077,7 @@ hg:TenureEvent a owl:Class ;
     skos:definition "An event that opens or closes a Tenure: a ritual (an enthronement, a retirement), a transfer of custody, an endowment event, a documentation or historical event, any other activity, or a death."@en ;
     skos:inScheme hg:schema .
 
-<https://cair-nepal.org/heritagegraph/scheme/DatePrecision> a skos:ConceptScheme ;
+<https://w3id.org/heritagegraph/scheme/DatePrecision> a skos:ConceptScheme ;
     rdfs:label "Date Precision (concept scheme)"@en ;
     skos:definition "Controlled vocabulary for the temporal precision of recorded heritage dates."@en ;
     skos:prefLabel "Date Precision (concept scheme)"@en .
@@ -4131,18 +4131,18 @@ hg:CalendarSystem a owl:Class ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:epochDateGregorian ],
+            owl:onProperty hg:yearOffsetFromGregorian ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:integer ;
             owl:onProperty hg:yearOffsetFromGregorian ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty hg:epochDateGregorian ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:ReligiousTradition ;
             owl:onProperty hg:isPrimaryForTradition ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:yearOffsetFromGregorian ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
             owl:onProperty hg:epochDateGregorian ],
         prov:Entity ;
     skos:broadMatch time:TRS ;
@@ -4153,7 +4153,7 @@ hg:DatePrecision a owl:Class ;
     rdfs:label "Date Precision"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf crm:E55_Type ;
-    owl:oneOf ( <https://cair-nepal.org/heritagegraph/DatePrecision#Exact> <https://cair-nepal.org/heritagegraph/DatePrecision#Year> <https://cair-nepal.org/heritagegraph/DatePrecision#Month> <https://cair-nepal.org/heritagegraph/DatePrecision#Decade> <https://cair-nepal.org/heritagegraph/DatePrecision#Century> <https://cair-nepal.org/heritagegraph/DatePrecision#Circa> ) ;
+    owl:oneOf ( <https://w3id.org/heritagegraph/DatePrecision#Exact> <https://w3id.org/heritagegraph/DatePrecision#Year> <https://w3id.org/heritagegraph/DatePrecision#Month> <https://w3id.org/heritagegraph/DatePrecision#Decade> <https://w3id.org/heritagegraph/DatePrecision#Century> <https://w3id.org/heritagegraph/DatePrecision#Circa> ) ;
     skos:definition "Controlled vocabulary for the temporal precision of recorded heritage dates."@en ;
     skos:inScheme hg:schema .
 
@@ -4161,7 +4161,7 @@ hg:Enshrinement a owl:Class ;
     rdfs:label "Enshrinement"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:Temple ;
             owl:onProperty hg:enshrinedInStructure ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:Deity ;
@@ -4170,11 +4170,11 @@ hg:Enshrinement a owl:Class ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:Temple ;
-            owl:onProperty hg:enshrinedInStructure ],
-        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:enshrinedDeity ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:enshrinedInStructure ],
         crm:E7_Activity,
         prov:Activity,
         hg:RitualEvent ;
@@ -4187,22 +4187,13 @@ hg:Proposition a owl:Class ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:propositionLiteralValue ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:propositionSubject ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:anyURI ;
             owl:onProperty hg:propositionPredicate ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:propositionLiteralValue ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:propositionPredicate ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:AssertionSubject ;
-            owl:onProperty hg:propositionSubject ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:AssertionSubject ;
-            owl:onProperty hg:propositionObjectEntity ],
         [ a owl:Restriction ;
             owl:allValuesFrom rdfs:Literal ;
             owl:onProperty hg:propositionLiteralValue ],
@@ -4210,8 +4201,17 @@ hg:Proposition a owl:Class ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:propositionPredicate ],
         [ a owl:Restriction ;
+            owl:allValuesFrom hg:AssertionSubject ;
+            owl:onProperty hg:propositionObjectEntity ],
+        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:propositionObjectEntity ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:propositionPredicate ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:AssertionSubject ;
+            owl:onProperty hg:propositionSubject ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:propositionSubject ],
@@ -4229,7 +4229,7 @@ hg:boundsTenure a owl:ObjectProperty ;
     skos:definition "The KumariTenure period that this lifecycle event bounds (initiates or terminates). Specialized by hg:initiatedTenure (selection) and hg:endedTenureOf (retirement)."@en ;
     skos:inScheme hg:schema .
 
-<https://cair-nepal.org/heritagegraph/scheme/ExistenceStatus> a skos:ConceptScheme ;
+<https://w3id.org/heritagegraph/scheme/ExistenceStatus> a skos:ConceptScheme ;
     rdfs:label "Existence Status (concept scheme)"@en ;
     skos:definition "Controlled vocabulary for whether a heritage structure still exists physically."@en ;
     skos:prefLabel "Existence Status (concept scheme)"@en .
@@ -4266,7 +4266,7 @@ hg:ArchitecturalStyle a owl:Class ;
     rdfs:label "Architectural Style"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf crm:E55_Type ;
-    owl:oneOf ( <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Shikhara> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Dome> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Chaitya> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Stupa> ) ;
+    owl:oneOf ( <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> <https://w3id.org/heritagegraph/ArchitecturalStyle#Shikhara> <https://w3id.org/heritagegraph/ArchitecturalStyle#Dome> <https://w3id.org/heritagegraph/ArchitecturalStyle#Chaitya> <https://w3id.org/heritagegraph/ArchitecturalStyle#Stupa> ) ;
     skos:definition "A vocabulary of architectural styles for South Asian heritage, mapped to CIDOC E55 Type."@en ;
     skos:inScheme hg:schema .
 
@@ -4285,35 +4285,14 @@ hg:HereditaryRoleTenure a owl:Class ;
     rdfs:label "Hereditary Role Tenure"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:HereditaryRoleTenure ;
-            owl:onProperty hg:succeeds ],
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:TenureEvent ;
-            owl:onProperty hg:tenureClosedBy ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:RitualOffice ;
-            owl:onProperty hg:tenureOffice ],
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:successionRule ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:RitualEvent ;
             owl:onProperty hg:dutyFor ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:roleHolder ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:tenureOffice ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:mandatedBy ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:roleHolder ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E74_Group ;
-            owl:onProperty hg:mandatedBy ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
@@ -4321,20 +4300,41 @@ hg:HereditaryRoleTenure a owl:Class ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:succeeds ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:TenureEvent ;
-            owl:onProperty hg:tenureOpenedBy ],
-        [ a owl:Restriction ;
             owl:allValuesFrom rdf:PlainLiteral ;
             owl:onProperty hg:roleDuty ],
         [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:successionRule ],
+            owl:allValuesFrom crm:E74_Group ;
+            owl:onProperty hg:mandatedBy ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:RitualOffice ;
+            owl:onProperty hg:tenureOffice ],
         [ a owl:Restriction ;
             owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( crm:E21_Person hg:CasteGroup ) ] crm:E39_Actor ) ] ;
             owl:onProperty hg:roleHolder ],
         [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:tenureOffice ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:roleHolder ],
+        [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:roleDuty ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:TenureEvent ;
+            owl:onProperty hg:tenureClosedBy ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:roleHolder ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:mandatedBy ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:TenureEvent ;
+            owl:onProperty hg:tenureOpenedBy ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:HereditaryRoleTenure ;
+            owl:onProperty hg:succeeds ],
         hg:Tenure ;
     skos:altLabel "Hereditary ritual office"@en ;
     skos:broadMatch crm:E4_Period ;
@@ -4359,7 +4359,7 @@ hg:ReligiousTradition a owl:Class ;
     skos:exactMatch aat:300073708 ;
     skos:inScheme hg:schema .
 
-<https://cair-nepal.org/heritagegraph/scheme/GuthiType> a skos:ConceptScheme ;
+<https://w3id.org/heritagegraph/scheme/GuthiType> a skos:ConceptScheme ;
     rdfs:label "Guthi Type (concept scheme)"@en ;
     skos:definition "Controlled vocabulary of Guthi functional types (CRM E55_Type)."@en ;
     skos:prefLabel "Guthi Type (concept scheme)"@en .
@@ -4368,7 +4368,7 @@ hg:ExistenceStatus a owl:Class ;
     rdfs:label "Existence Status"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf crm:E55_Type ;
-    owl:oneOf ( <https://cair-nepal.org/heritagegraph/ExistenceStatus#Extant> <https://cair-nepal.org/heritagegraph/ExistenceStatus#PartiallyExtant> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Destroyed> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Lost> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Hypothetical> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Reconstructed> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Unknown> ) ;
+    owl:oneOf ( <https://w3id.org/heritagegraph/ExistenceStatus#Extant> <https://w3id.org/heritagegraph/ExistenceStatus#PartiallyExtant> <https://w3id.org/heritagegraph/ExistenceStatus#Destroyed> <https://w3id.org/heritagegraph/ExistenceStatus#Lost> <https://w3id.org/heritagegraph/ExistenceStatus#Hypothetical> <https://w3id.org/heritagegraph/ExistenceStatus#Reconstructed> <https://w3id.org/heritagegraph/ExistenceStatus#Unknown> ) ;
     skos:definition "Controlled vocabulary for whether a heritage structure still exists physically."@en ;
     skos:inScheme hg:schema .
 
@@ -4376,17 +4376,35 @@ hg:KumariSelectionEvent a owl:Class ;
     rdfs:label "Kumari Selection Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
-        [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:selectedPerson ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:initiatedTenure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:Guthi hg:CasteGroup ) ] crm:E39_Actor ) ] ;
+            owl:onProperty hg:performedByGroup ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:confersRole ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariRole ;
+            owl:onProperty hg:confersRole ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:boolean ;
             owl:onProperty hg:isCriticalForFestival ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariRole ;
-            owl:onProperty hg:confersRole ],
+            owl:allValuesFrom hg:SelectionCriterion ;
+            owl:onProperty hg:hasCriterion ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:DocumentationActivity ;
+            owl:onProperty hg:documentedBy ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:KumariTenure ;
             owl:onProperty hg:initiatedTenure ],
@@ -4394,31 +4412,13 @@ hg:KumariSelectionEvent a owl:Class ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:isCriticalForFestival ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:confersRole ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:Guthi hg:CasteGroup ) ] crm:E39_Actor ) ] ;
-            owl:onProperty hg:performedByGroup ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:SelectionCriterion ;
-            owl:onProperty hg:hasCriterion ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:initiatedTenure ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:DocumentationActivity ;
-            owl:onProperty hg:documentedBy ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:selectedPerson ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:selectedPerson ],
-        [ a owl:Restriction ;
             owl:allValuesFrom crm:E21_Person ;
+            owl:onProperty hg:selectedPerson ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:selectedPerson ],
         hg:KumariLifecycleEvent ;
     skos:broadMatch crm:E7_Activity,
@@ -4431,14 +4431,17 @@ hg:Tenure a owl:Class ;
     rdfs:label "Tenure"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:TenureEvent ;
-            owl:onProperty hg:tenureClosedBy ],
-        [ a owl:Restriction ;
             owl:allValuesFrom crm:E39_Actor ;
             owl:onProperty hg:tenureHolder ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:tenureOffice ],
+            owl:onProperty hg:tenureHolder ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:TenureEvent ;
+            owl:onProperty hg:tenureClosedBy ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:Office ;
             owl:onProperty hg:tenureOffice ],
@@ -4446,14 +4449,11 @@ hg:Tenure a owl:Class ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:tenureOffice ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:TenureEvent ;
             owl:onProperty hg:tenureOpenedBy ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:tenureHolder ],
         crm:E4_Period,
         prov:Entity ;
     skos:definition "A dated period during which an actor holds an office, a duty or custody of something (a CIDOC-CRM E4 Period), with the events that open and close it. KumariTenure, HereditaryRoleTenure and CustodyPeriod are specialisations; the pattern applies to offices and custody beyond Nepal."@en ;
@@ -4497,7 +4497,7 @@ hg:GuthiType a owl:Class ;
     rdfs:label "Guthi Type"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf crm:E55_Type ;
-    owl:oneOf ( <https://cair-nepal.org/heritagegraph/GuthiType#SiGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#JatraGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#PujaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#TempleGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#NashaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SanaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SanGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#RajGuthi> ) ;
+    owl:oneOf ( <https://w3id.org/heritagegraph/GuthiType#SiGuthi> <https://w3id.org/heritagegraph/GuthiType#JatraGuthi> <https://w3id.org/heritagegraph/GuthiType#PujaGuthi> <https://w3id.org/heritagegraph/GuthiType#TempleGuthi> <https://w3id.org/heritagegraph/GuthiType#NashaGuthi> <https://w3id.org/heritagegraph/GuthiType#SanaGuthi> <https://w3id.org/heritagegraph/GuthiType#SanGuthi> <https://w3id.org/heritagegraph/GuthiType#RajGuthi> ) ;
     skos:definition "Controlled vocabulary of Guthi functional types (CRM E55_Type)."@en ;
     skos:inScheme hg:schema .
 
@@ -4513,10 +4513,10 @@ hg:Guthi a owl:Class ;
     rdfs:label "Guthi"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:GuthiType ;
             owl:onProperty hg:guthiType ],
         [ a owl:Restriction ;
-            owl:allValuesFrom hg:GuthiType ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:guthiType ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:RitualEvent ;
@@ -4612,71 +4612,71 @@ hg:KumariTenure a owl:Class ;
     rdfs:label "Kumari Tenure"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:residenceStructure ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:ArchitecturalStructure ;
-            owl:onProperty hg:residenceStructure ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariSelectionEvent ;
-            owl:onProperty hg:selectedThrough ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:DocumentationActivity ;
-            owl:onProperty hg:documentedBy ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:residenceStructure ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:Deity ;
-            owl:onProperty hg:embodiedDeity ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariRetirementEvent ;
-            owl:onProperty hg:retiredThrough ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:hadParticipant ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariRole ;
-            owl:onProperty hg:assumesRole ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E21_Person ;
-            owl:onProperty hg:tenureHolder ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:tenureHolder ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:selectedThrough ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:KumariEnthronementEvent ;
-            owl:onProperty hg:enthronedThrough ],
-        [ a owl:Restriction ;
             owl:allValuesFrom crm:E74_Group ;
             owl:onProperty hg:supportedByInstitution ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:retiredThrough ],
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:selectedThrough ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariRole ;
+            owl:onProperty hg:assumesRole ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:tenureHolder ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:residenceStructure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariEnthronementEvent ;
+            owl:onProperty hg:enthronedThrough ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:enthronedThrough ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:assumesRole ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:allValuesFrom hg:Deity ;
             owl:onProperty hg:embodiedDeity ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:tenureHolder ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariSelectionEvent ;
+            owl:onProperty hg:selectedThrough ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:hadParticipant ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:embodiedDeity ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:retiredThrough ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E21_Person ;
+            owl:onProperty hg:tenureHolder ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:DocumentationActivity ;
+            owl:onProperty hg:documentedBy ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:assumesRole ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:ArchitecturalStructure ;
+            owl:onProperty hg:residenceStructure ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:residenceStructure ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:KumariRetirementEvent ;
+            owl:onProperty hg:retiredThrough ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P4_has_time-span ],
         [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:tenureHolder ],
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:embodiedDeity ],
         hg:Tenure ;
     skos:altLabel "Living Goddess Tenure"@en ;
     skos:broadMatch crm:E4_Period ;
@@ -4688,23 +4688,26 @@ hg:DataSource a owl:Class ;
     rdfs:label "Data Source"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:sourcePublisher ],
+        [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
+            owl:onProperty hg:resourceType ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:identifierScheme ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:persistentIdentifier ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:sourcePublisher ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:sourceCreator ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:resourceType ],
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty hg:sourceUrl ],
         [ a owl:Restriction ;
             owl:allValuesFrom rdf:PlainLiteral ;
             owl:onProperty hg:sourceCitation ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty hg:identifierScheme ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E52_Time-Span ;
             owl:onProperty hg:publicationTimespan ],
@@ -4712,23 +4715,20 @@ hg:DataSource a owl:Class ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:sourceUrl ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:sourcePublisher ],
+            owl:allValuesFrom xsd:string ;
+            owl:onProperty hg:identifierScheme ],
         [ a owl:Restriction ;
             owl:allValuesFrom xsd:string ;
-            owl:onProperty hg:resourceType ],
+            owl:onProperty hg:persistentIdentifier ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:publicationTimespan ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:identifierScheme ],
+            owl:onProperty hg:resourceType ],
         [ a owl:Restriction ;
-            owl:allValuesFrom xsd:string ;
-            owl:onProperty hg:sourceUrl ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:persistentIdentifier ],
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:sourceCreator ],
         crm:E73_Information_Object,
         prov:Entity ;
     skos:definition "Original source from which heritage information was derived."@en ;
@@ -4742,13 +4742,13 @@ hg:DocumentationActivity a owl:Class ;
             owl:onProperty crm:P4_has_time-span ],
         [ a owl:Restriction ;
             owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:usedMethod ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
             owl:onProperty hg:usedEquipment ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:AssertionSubject ;
             owl:onProperty hg:documents ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:usedMethod ],
         crm:E7_Activity,
         prov:Activity ;
     skos:definition "Activity that records information about a heritage entity or event and may generate information objects or assertions. It aligns CIDOC CRM documentation practices with prov:Activity."@en ;
@@ -4759,14 +4759,14 @@ hg:Deity a owl:Class ;
     rdfs:label "Deity"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:RitualEvent ;
-            owl:onProperty hg:isInvokedInRitual ],
-        [ a owl:Restriction ;
             owl:allValuesFrom hg:ReligiousTradition ;
             owl:onProperty hg:hasReligiousTradition ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:Enshrinement ;
             owl:onProperty hg:isEnshrinedThroughEvent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom hg:RitualEvent ;
+            owl:onProperty hg:isInvokedInRitual ],
         prov:Entity ;
     skos:broadMatch crm:E28_Conceptual_Object ;
     skos:closeMatch dbo:Deity,
@@ -4775,7 +4775,7 @@ hg:Deity a owl:Class ;
     skos:definition "Divine conceptual entity in Hindu, Buddhist, or syncretic traditions. Distinct from physical representations (Murti) and ritual presences."@en ;
     skos:inScheme hg:schema .
 
-<https://cair-nepal.org/heritagegraph/scheme/RitualType> a skos:ConceptScheme ;
+<https://w3id.org/heritagegraph/scheme/RitualType> a skos:ConceptScheme ;
     rdfs:label "Ritual Type (concept scheme)"@en ;
     skos:definition "Controlled vocabulary of ritual and festival activity types in Kathmandu Valley living heritage."@en ;
     skos:prefLabel "Ritual Type (concept scheme)"@en .
@@ -4806,50 +4806,50 @@ hg:ArchitecturalStructure a owl:Class ;
     rdfs:label "Architectural Structure"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom hg:DataSource ;
-            owl:onProperty hg:mentionedInSource ],
-        [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:hasArchitecturalStyle ],
         [ a owl:Restriction ;
-            owl:allValuesFrom crm:E6_Destruction ;
-            owl:onProperty hg:destructionEvent ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:StructureType ;
-            owl:onProperty hg:structureType ],
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:lastKnownExistenceDate ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:Guthi ;
             owl:onProperty hg:managedByGuthi ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:dateTime ;
+            owl:onProperty hg:lastKnownExistenceDate ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty crm:P108i_was_produced_by ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:existenceStatus ],
+            owl:onProperty hg:destructionEvent ],
         [ a owl:Restriction ;
-            owl:allValuesFrom xsd:dateTime ;
-            owl:onProperty hg:lastKnownExistenceDate ],
+            owl:allValuesFrom crm:E6_Destruction ;
+            owl:onProperty hg:destructionEvent ],
         [ a owl:Restriction ;
             owl:allValuesFrom crminf:I2_Belief ;
             owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:destructionEvent ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:lastKnownExistenceDate ],
+            owl:allValuesFrom hg:StructureType ;
+            owl:onProperty hg:structureType ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E53_Place ;
             owl:onProperty hg:hypothesizedLocation ],
         [ a owl:Restriction ;
+            owl:allValuesFrom hg:ExistenceStatus ;
+            owl:onProperty hg:existenceStatus ],
+        [ a owl:Restriction ;
             owl:allValuesFrom hg:ReligiousTradition ;
             owl:onProperty hg:hasReligiousTradition ],
         [ a owl:Restriction ;
+            owl:allValuesFrom hg:DataSource ;
+            owl:onProperty hg:mentionedInSource ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:existenceStatus ],
+        [ a owl:Restriction ;
             owl:allValuesFrom hg:ArchitecturalStyle ;
             owl:onProperty hg:hasArchitecturalStyle ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:ExistenceStatus ;
-            owl:onProperty hg:existenceStatus ],
         crm:E22_Human-Made_Object ;
     skos:closeMatch schema1:Place ;
     skos:definition "Physical structures built for religious, social, or civic purposes. Links to events of production, use, custody, and documentation."@en ;
@@ -4860,7 +4860,7 @@ hg:RitualType a owl:Class ;
     rdfs:label "Ritual Type"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf crm:E55_Type ;
-    owl:oneOf ( <https://cair-nepal.org/heritagegraph/RitualType#NityaPuja> <https://cair-nepal.org/heritagegraph/RitualType#NaimittikaPuja> <https://cair-nepal.org/heritagegraph/RitualType#KamyaPuja> <https://cair-nepal.org/heritagegraph/RitualType#Abhisheka> <https://cair-nepal.org/heritagegraph/RitualType#Homa> <https://cair-nepal.org/heritagegraph/RitualType#Bhajan> <https://cair-nepal.org/heritagegraph/RitualType#Yagna> <https://cair-nepal.org/heritagegraph/RitualType#Vrata> <https://cair-nepal.org/heritagegraph/RitualType#Jatra> <https://cair-nepal.org/heritagegraph/RitualType#ChariotProcession> <https://cair-nepal.org/heritagegraph/RitualType#MaskedPerformance> <https://cair-nepal.org/heritagegraph/RitualType#RitualConsecration> <https://cair-nepal.org/heritagegraph/RitualType#ProcessionRitual> <https://cair-nepal.org/heritagegraph/RitualType#InstallationRitual> <https://cair-nepal.org/heritagegraph/RitualType#DeinstallationRitual> <https://cair-nepal.org/heritagegraph/RitualType#ReturningRitual> <https://cair-nepal.org/heritagegraph/RitualType#Circumambulation> <https://cair-nepal.org/heritagegraph/RitualType#RelicTour> <https://cair-nepal.org/heritagegraph/RitualType#ProcessionalMovement> ) ;
+    owl:oneOf ( <https://w3id.org/heritagegraph/RitualType#NityaPuja> <https://w3id.org/heritagegraph/RitualType#NaimittikaPuja> <https://w3id.org/heritagegraph/RitualType#KamyaPuja> <https://w3id.org/heritagegraph/RitualType#Abhisheka> <https://w3id.org/heritagegraph/RitualType#Homa> <https://w3id.org/heritagegraph/RitualType#Bhajan> <https://w3id.org/heritagegraph/RitualType#Yagna> <https://w3id.org/heritagegraph/RitualType#Vrata> <https://w3id.org/heritagegraph/RitualType#Jatra> <https://w3id.org/heritagegraph/RitualType#ChariotProcession> <https://w3id.org/heritagegraph/RitualType#MaskedPerformance> <https://w3id.org/heritagegraph/RitualType#RitualConsecration> <https://w3id.org/heritagegraph/RitualType#ProcessionRitual> <https://w3id.org/heritagegraph/RitualType#InstallationRitual> <https://w3id.org/heritagegraph/RitualType#DeinstallationRitual> <https://w3id.org/heritagegraph/RitualType#ReturningRitual> <https://w3id.org/heritagegraph/RitualType#Circumambulation> <https://w3id.org/heritagegraph/RitualType#RelicTour> <https://w3id.org/heritagegraph/RitualType#ProcessionalMovement> ) ;
     skos:definition "Controlled vocabulary of ritual and festival activity types in Kathmandu Valley living heritage."@en ;
     skos:editorialNote "Design note: RitualType currently mixes three orthogonal axes: worship-frequency (NityaPuja/NaimittikaPuja/KamyaPuja), ritual form (Homa/Jatra/MaskedPerformance), and lifecycle (InstallationRitual/ReturningRitual). Consider splitting into RitualFrequency + RitualForm. Also: Circumambulation/ProcessionalMovement/ProcessionRitual/RelicTour overlap with RitualEvent.hg:routePlaces/hg:startPlace/hg:endPlace/hg:routeDescription -- pick one canonical mechanism for moving rituals."@en ;
     skos:inScheme hg:schema .
@@ -4883,56 +4883,56 @@ hg:RitualEvent a owl:Class ;
     rdfs:label "Ritual Event"@en ;
     rdfs:isDefinedBy hg:ontology ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:Guthi hg:CasteGroup ) ] crm:E39_Actor ) ] ;
-            owl:onProperty hg:performedByGroup ],
+            owl:allValuesFrom crminf:I2_Belief ;
+            owl:onProperty hg:hasAssertion ],
         [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:recurrencePattern ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:Deity ;
-            owl:onProperty hg:invokesDeity ],
+            owl:allValuesFrom hg:RitualType ;
+            owl:onProperty hg:ritualType ],
         [ a owl:Restriction ;
             owl:allValuesFrom hg:Guthi ;
             owl:onProperty hg:managedByGuthi ],
         [ a owl:Restriction ;
+            owl:allValuesFrom hg:Deity ;
+            owl:onProperty hg:invokesDeity ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty crm:P4_has_time-span ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ owl:intersectionOf ( [ owl:unionOf ( hg:Guthi hg:CasteGroup ) ] crm:E39_Actor ) ] ;
+            owl:onProperty hg:performedByGroup ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty hg:endPlace ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:lunarDateTithi ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:routeDescription ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom rdf:PlainLiteral ;
+            owl:onProperty hg:recurrencePattern ],
+        [ a owl:Restriction ;
             owl:allValuesFrom hg:DocumentationActivity ;
             owl:onProperty hg:documentedBy ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E39_Actor ;
+            owl:onProperty hg:hadParticipant ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E53_Place ;
             owl:onProperty hg:startPlace ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty crm:P4_has_time-span ],
+            owl:onProperty hg:startPlace ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom crm:E53_Place ;
+            owl:onProperty hg:endPlace ],
         [ a owl:Restriction ;
             owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onProperty hg:ritualType ],
         [ a owl:Restriction ;
             owl:allValuesFrom crm:E53_Place ;
             owl:onProperty hg:routePlaces ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:startPlace ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E39_Actor ;
-            owl:onProperty hg:hadParticipant ],
-        [ a owl:Restriction ;
-            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onProperty hg:endPlace ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom hg:RitualType ;
-            owl:onProperty hg:ritualType ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:routeDescription ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crm:E53_Place ;
-            owl:onProperty hg:endPlace ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom rdf:PlainLiteral ;
-            owl:onProperty hg:lunarDateTithi ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom crminf:I2_Belief ;
-            owl:onProperty hg:hasAssertion ],
         crm:E7_Activity,
         prov:Activity ;
     skos:definition "Intentional ritual activity that activates sacred space, invokes deities, and binds social groups. An instance is one dated occurrence (one CIDOC-CRM E7 with at most one time-span), e.g. the Indra Jatra of 2025; the recurring practice it belongs to (annual, by lunar date) is described by hg:recurrencePattern and hg:lunarDateTithi, not by the instance's time-span."@en ;
@@ -4947,7 +4947,7 @@ hg:schema a skos:ConceptScheme ;
 
 hg:ontology a owl:Ontology ;
     rdfs:label "HeritageGraph"@en ;
-    dcterms:bibliographicCitation "Karki, N., Oli, N., Sapkota, A., Chhetri, T. R., & Yumusak, S. (2026). HeritageGraph Ontology (Version 1.1.0). CAIR-Nepal. https://doi.org/10.5281/zenodo.23435676" ;
+    dcterms:bibliographicCitation "Karki, N., Oli, N., Sapkota, A., Chhetri, T. R., & Yumusak, S. (2026). HeritageGraph Ontology (Version 2.0.0). CAIR-Nepal. https://doi.org/10.5281/zenodo.23435676" ;
     dcterms:created "2025-11-23"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0002-3905-7878>,
         <https://orcid.org/0000-0002-8878-4991>,
@@ -4957,43 +4957,31 @@ hg:ontology a owl:Ontology ;
     dcterms:description "An event-centric LinkML schema for representing cultural heritage information, aligned with CIDOC-CRM and PROV-O through exact/broad mappings and subproperty bridges, enabling provenance tracking and ritual-spatial-temporal reasoning."@en ;
     dcterms:issued "2026-10-17"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-11-28"^^xsd:date ;
+    dcterms:modified "2026-12-20"^^xsd:date ;
     dcterms:publisher "CAIR-Nepal" ;
     dcterms:source <https://github.com/CAIRNepal/heritagegraphontology> ;
     dcterms:title "HeritageGraph Ontology"@en ;
     bibo:doi "10.5281/zenodo.23435676" ;
     bibo:status "Published" ;
-    pav:version "1.1.0" ;
+    pav:version "2.0.0" ;
     vann:preferredNamespacePrefix "hg" ;
-    vann:preferredNamespaceUri "https://cair-nepal.org/heritagegraph/" ;
-    owl:priorVersion <https://cair-nepal.org/heritagegraph/ontology/1.0.1> ;
-    owl:versionIRI <https://cair-nepal.org/heritagegraph/ontology/1.1.0> ;
-    owl:versionInfo "1.1.0" ;
+    vann:preferredNamespaceUri "https://w3id.org/heritagegraph/" ;
+    owl:priorVersion <https://cair-nepal.org/heritagegraph/ontology/1.1.0> ;
+    owl:versionIRI <https://w3id.org/heritagegraph/ontology/2.0.0> ;
+    owl:versionInfo "2.0.0" ;
     skos:definition "An event-centric LinkML schema for representing cultural heritage information, aligned with CIDOC-CRM and PROV-O through exact/broad mappings and subproperty bridges, enabling provenance tracking and ritual-spatial-temporal reasoning."@en .
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/EndowmentEventType#Alienation> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Augmentation> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Founding> <https://cair-nepal.org/heritagegraph/EndowmentEventType#Nationalisation> ) .
+    owl:distinctMembers ( <https://w3id.org/heritagegraph/AccessProtocol#CommunityUseOnly> <https://w3id.org/heritagegraph/AccessProtocol#InitiatesOnly> <https://w3id.org/heritagegraph/AccessProtocol#Open> <https://w3id.org/heritagegraph/AccessProtocol#Seasonal> <https://w3id.org/heritagegraph/AccessProtocol#SecretSacred> ) .
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Chaitya> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Dome> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Pagoda> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Shikhara> <https://cair-nepal.org/heritagegraph/ArchitecturalStyle#Stupa> ) .
+    owl:distinctMembers ( <https://w3id.org/heritagegraph/EndowmentEventType#Alienation> <https://w3id.org/heritagegraph/EndowmentEventType#Augmentation> <https://w3id.org/heritagegraph/EndowmentEventType#Founding> <https://w3id.org/heritagegraph/EndowmentEventType#Nationalisation> ) .
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/SyncreticType#Appropriation> <https://cair-nepal.org/heritagegraph/SyncreticType#Equivalence> <https://cair-nepal.org/heritagegraph/SyncreticType#Fusion> <https://cair-nepal.org/heritagegraph/SyncreticType#Historical> ) .
+    owl:distinctMembers ( <https://w3id.org/heritagegraph/DatePrecision#Century> <https://w3id.org/heritagegraph/DatePrecision#Circa> <https://w3id.org/heritagegraph/DatePrecision#Decade> <https://w3id.org/heritagegraph/DatePrecision#Exact> <https://w3id.org/heritagegraph/DatePrecision#Month> <https://w3id.org/heritagegraph/DatePrecision#Year> ) .
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/ExistenceStatus#Destroyed> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Extant> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Hypothetical> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Lost> <https://cair-nepal.org/heritagegraph/ExistenceStatus#PartiallyExtant> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Reconstructed> <https://cair-nepal.org/heritagegraph/ExistenceStatus#Unknown> ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/DatePrecision#Century> <https://cair-nepal.org/heritagegraph/DatePrecision#Circa> <https://cair-nepal.org/heritagegraph/DatePrecision#Decade> <https://cair-nepal.org/heritagegraph/DatePrecision#Exact> <https://cair-nepal.org/heritagegraph/DatePrecision#Month> <https://cair-nepal.org/heritagegraph/DatePrecision#Year> ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/AccessProtocol#CommunityUseOnly> <https://cair-nepal.org/heritagegraph/AccessProtocol#InitiatesOnly> <https://cair-nepal.org/heritagegraph/AccessProtocol#Open> <https://cair-nepal.org/heritagegraph/AccessProtocol#Seasonal> <https://cair-nepal.org/heritagegraph/AccessProtocol#SecretSacred> ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/GuthiType#JatraGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#NashaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#PujaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#RajGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SanGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SanaGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#SiGuthi> <https://cair-nepal.org/heritagegraph/GuthiType#TempleGuthi> ) .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/RitualType#Abhisheka> <https://cair-nepal.org/heritagegraph/RitualType#Bhajan> <https://cair-nepal.org/heritagegraph/RitualType#ChariotProcession> <https://cair-nepal.org/heritagegraph/RitualType#Circumambulation> <https://cair-nepal.org/heritagegraph/RitualType#DeinstallationRitual> <https://cair-nepal.org/heritagegraph/RitualType#Homa> <https://cair-nepal.org/heritagegraph/RitualType#InstallationRitual> <https://cair-nepal.org/heritagegraph/RitualType#Jatra> <https://cair-nepal.org/heritagegraph/RitualType#KamyaPuja> <https://cair-nepal.org/heritagegraph/RitualType#MaskedPerformance> <https://cair-nepal.org/heritagegraph/RitualType#NaimittikaPuja> <https://cair-nepal.org/heritagegraph/RitualType#NityaPuja> <https://cair-nepal.org/heritagegraph/RitualType#ProcessionRitual> <https://cair-nepal.org/heritagegraph/RitualType#ProcessionalMovement> <https://cair-nepal.org/heritagegraph/RitualType#RelicTour> <https://cair-nepal.org/heritagegraph/RitualType#ReturningRitual> <https://cair-nepal.org/heritagegraph/RitualType#RitualConsecration> <https://cair-nepal.org/heritagegraph/RitualType#Vrata> <https://cair-nepal.org/heritagegraph/RitualType#Yagna> ) .
+    owl:distinctMembers ( <https://w3id.org/heritagegraph/RitualType#Abhisheka> <https://w3id.org/heritagegraph/RitualType#Bhajan> <https://w3id.org/heritagegraph/RitualType#ChariotProcession> <https://w3id.org/heritagegraph/RitualType#Circumambulation> <https://w3id.org/heritagegraph/RitualType#DeinstallationRitual> <https://w3id.org/heritagegraph/RitualType#Homa> <https://w3id.org/heritagegraph/RitualType#InstallationRitual> <https://w3id.org/heritagegraph/RitualType#Jatra> <https://w3id.org/heritagegraph/RitualType#KamyaPuja> <https://w3id.org/heritagegraph/RitualType#MaskedPerformance> <https://w3id.org/heritagegraph/RitualType#NaimittikaPuja> <https://w3id.org/heritagegraph/RitualType#NityaPuja> <https://w3id.org/heritagegraph/RitualType#ProcessionRitual> <https://w3id.org/heritagegraph/RitualType#ProcessionalMovement> <https://w3id.org/heritagegraph/RitualType#RelicTour> <https://w3id.org/heritagegraph/RitualType#ReturningRitual> <https://w3id.org/heritagegraph/RitualType#RitualConsecration> <https://w3id.org/heritagegraph/RitualType#Vrata> <https://w3id.org/heritagegraph/RitualType#Yagna> ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( [ a owl:Class ;
@@ -5002,9 +4990,21 @@ hg:ontology a owl:Ontology ;
                 owl:unionOf ( hg:CasteGroup hg:Guthi hg:StateHeritageAuthority ) ] hg:DataSource hg:Tenure [ a owl:Class ;
                 owl:unionOf ( hg:ArchitecturalElement hg:ArchitecturalStructure hg:IconographicObject hg:PhysicalHeritageThing ) ] ) .
 
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://w3id.org/heritagegraph/ExistenceStatus#Destroyed> <https://w3id.org/heritagegraph/ExistenceStatus#Extant> <https://w3id.org/heritagegraph/ExistenceStatus#Hypothetical> <https://w3id.org/heritagegraph/ExistenceStatus#Lost> <https://w3id.org/heritagegraph/ExistenceStatus#PartiallyExtant> <https://w3id.org/heritagegraph/ExistenceStatus#Reconstructed> <https://w3id.org/heritagegraph/ExistenceStatus#Unknown> ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://w3id.org/heritagegraph/ConditionType#Damaged> <https://w3id.org/heritagegraph/ConditionType#Good> <https://w3id.org/heritagegraph/ConditionType#Restored> <https://w3id.org/heritagegraph/ConditionType#Ruined> ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://w3id.org/heritagegraph/ArchitecturalStyle#Chaitya> <https://w3id.org/heritagegraph/ArchitecturalStyle#Dome> <https://w3id.org/heritagegraph/ArchitecturalStyle#Pagoda> <https://w3id.org/heritagegraph/ArchitecturalStyle#Shikhara> <https://w3id.org/heritagegraph/ArchitecturalStyle#Stupa> ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://w3id.org/heritagegraph/SyncreticType#Appropriation> <https://w3id.org/heritagegraph/SyncreticType#Equivalence> <https://w3id.org/heritagegraph/SyncreticType#Fusion> <https://w3id.org/heritagegraph/SyncreticType#Historical> ) .
+
 [] a owl:AllDisjointClasses ;
     owl:members ( hg:CalendarSystem hg:Deity hg:Office hg:Proposition hg:ReligiousTradition hg:SelectionCriterion hg:StructureType ) .
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://cair-nepal.org/heritagegraph/ConditionType#Damaged> <https://cair-nepal.org/heritagegraph/ConditionType#Good> <https://cair-nepal.org/heritagegraph/ConditionType#Restored> <https://cair-nepal.org/heritagegraph/ConditionType#Ruined> ) .
+    owl:distinctMembers ( <https://w3id.org/heritagegraph/GuthiType#JatraGuthi> <https://w3id.org/heritagegraph/GuthiType#NashaGuthi> <https://w3id.org/heritagegraph/GuthiType#PujaGuthi> <https://w3id.org/heritagegraph/GuthiType#RajGuthi> <https://w3id.org/heritagegraph/GuthiType#SanGuthi> <https://w3id.org/heritagegraph/GuthiType#SanaGuthi> <https://w3id.org/heritagegraph/GuthiType#SiGuthi> <https://w3id.org/heritagegraph/GuthiType#TempleGuthi> ) .
 
