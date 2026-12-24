@@ -153,7 +153,7 @@ hg-delta-syncer   Up 7 minutes
 Triple counts:
   https://lux.collections.yale.edu/                     3,210,000
   https://w3id.org/heritagegraph/                       120
-  https://w3id.org/heritagegraph/alignment/lux          772
+  https://w3id.org/heritagegraph/alignment/lux          769
   https://w3id.org/heritagegraph/imported/lux       120,000
 ```
 

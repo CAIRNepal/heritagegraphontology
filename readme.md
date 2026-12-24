@@ -33,11 +33,11 @@ at the Center for Artificial Intelligence Research Nepal (CAIR-Nepal).
 | | |
 |---|---|
 | Classes | 67 |
-| Object / datatype properties | 85 / 28 |
+| Object / datatype properties | 86 / 28 |
 | Controlled vocabularies | 9 closed enumerations, 59 current values |
 | Expressivity | OWL 2 DL, $\mathcal{ALCHOIN(D)}$; consistent under HermiT, no unsatisfiable classes |
-| Validation | 82 SHACL node shapes |
-| Alignment | 277 SSSOM mappings, mainly to CIDOC-CRM, CRMinf, CRMsci and PROV-O |
+| Validation | 83 SHACL node shapes |
+| Alignment | 278 SSSOM mappings, mainly to CIDOC-CRM, CRMinf, CRMsci and PROV-O |
 | Competency questions | 32 SPARQL queries, each returning exactly its expected answers over the demonstrator data |
 
 ## Modelling patterns
@@ -152,6 +152,14 @@ namespace that the ontology does not declare (a misspelling) is a violation, and
 warning (`--allow-warnings` keeps warnings from failing conformance). Misspelt class names and
 untyped nodes are not checked by the shapes. JSON data is validated with
 `ontology/HeritageGraph.schema.json`.
+
+LUX data uses classes of the LUX module, so validate it with core and module merged into one file as
+the ontology graph:
+
+```sh
+cat ontology/HeritageGraph.ttl heritagegraph-lux-migration/alignment/heritagegraph-lux-alignment.ttl > core-and-lux.ttl
+pyshacl -s ontology/HeritageGraph.shacl.ttl -e core-and-lux.ttl -i none --allow-warnings -f human your-lux-data.ttl
+```
 
 ## Repository structure
 

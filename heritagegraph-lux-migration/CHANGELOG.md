@@ -10,8 +10,12 @@ All notable changes to this project will be documented in this file. Format insp
 - Namespace `https://cair-nepal.org/heritagegraph/` → `https://w3id.org/heritagegraph/`, as in the core: terms,
   the module IRI (`…/alignment/lux`, version IRI `…/alignment/lux/2.0.0`), the named graphs (`…/imported/lux`,
   `…/alignment/lux`) and minted instance IRIs, in the alignment, queries, migrator, Docker scripts and docs.
-  The axioms are those of 1.1.0 (772 triples). A store loaded with 1.1.0 output is reloaded, or its IRIs
+  A store loaded with 1.1.0 output is reloaded, or its IRIs
   rewritten with the same namespace replacement.
+- `hg:hasDigitalRepresentation` moves to the HeritageGraph core (same IRI, wider use; see the core changelog).
+- `hg:DigitalObject` is also a subclass of `crmdig:D1_Digital_Object`, the current CRMdig address, which the
+  core uses. The older address in LUX data, `dig:D1_Digital_Object`, is matched to it with `skos:exactMatch`.
+- The module has 769 triples (1.1.0: 772). Validate migrated data with the module loaded next to the core.
 
 ## [1.1.0] — 2026-11-28 (follows HeritageGraph 1.1.0)
 

@@ -79,7 +79,7 @@ Keep LUX raw, alignment, HG-native, and HG-imported in separate graphs so we can
 | Graph URI | Contents |
 |---|---|
 | `<https://lux.collections.yale.edu/>` | Raw LUX dump (read-only after load) |
-| `<https://w3id.org/heritagegraph/alignment/lux>` | The alignment ontology (772 triples, v2.0.0) |
+| `<https://w3id.org/heritagegraph/alignment/lux>` | The alignment ontology (769 triples, v2.0.0) |
 | `<https://w3id.org/heritagegraph/>` | HeritageGraph.ttl + native (Niraj/Nabin's) data |
 | `<https://w3id.org/heritagegraph/imported/lux>` | LUX records transformed into HG instances (this graph is the migration output) |
 
