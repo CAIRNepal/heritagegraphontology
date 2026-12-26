@@ -110,6 +110,9 @@ NEG_PFX = """@prefix hg: <https://w3id.org/heritagegraph/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix aat: <http://vocab.getty.edu/aat/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
+@prefix schema: <http://schema.org/> .
 @prefix ex: <https://w3id.org/heritagegraph/example/> .
 """
 TENURE_OK = ('''ex:BadTenure a hg:KumariTenure ; rdfs:label "x" ; hg:residenceStructure ex:H ; hg:tenureHolder ex:P ;
@@ -147,6 +150,12 @@ ex:D1 a hg:Deity ; rdfs:label "d" . ex:H a hg:KumariHouse ; rdfs:label "h" . ex:
  "Provenance: reconciliationStatus outside confirmed|conflicting|unverified (sh:pattern)":
   ('ex:BadStatus a crminf:I2_Belief ; rdfs:label "x" ; hg:assertsAbout ex:D1 ; hg:reconciliationStatus "maybe" .\n'
    'ex:D1 a hg:Deity ; rdfs:label "d" .', "Pattern"),
+ "Media: a kind of media outside the fixed list (sh:in)":
+  ('ex:M a crmdig:D1_Digital_Object ; dcterms:type dcmitype:Dataset .', "In"),
+ "Media: a file date that is not a year, year-month or date (sh:or)":
+  ('ex:M a crmdig:D1_Digital_Object ; schema:dateCreated "last year" .', "Or"),
+ "Media: a digital representation that is not a media file (sh:class)":
+  ('ex:D1 a hg:Deity ; rdfs:label "d" ; hg:hasDigitalRepresentation ex:M . ex:M a hg:Temple ; rdfs:label "t" .', "Class"),
  "Calendar: time-span ends before it begins (sh:lessThanOrEquals)":
   ('ex:BadSpan a crm:E52_Time-Span ; crm:P82a_begin_of_the_begin "2016-01-01T00:00:00"^^xsd:dateTime ;'
    ' crm:P82b_end_of_the_end "2015-01-01T00:00:00"^^xsd:dateTime .', "LessThanOrEquals"),
@@ -200,6 +209,9 @@ EXPECTED_PATH = {
  "Ritual: ritual site given as an unidentified blank node (nodeKind IRI)": CRM_ + "P8_took_place_on_or_within",
  "Institutional: ritual performed by a person, not a Guthi or caste group (sh:or)": HG_ + "performedByGroup",
  "Provenance: reconciliationStatus outside confirmed|conflicting|unverified (sh:pattern)": HG_ + "reconciliationStatus",
+ "Media: a kind of media outside the fixed list (sh:in)": "http://purl.org/dc/terms/type",
+ "Media: a file date that is not a year, year-month or date (sh:or)": "http://schema.org/dateCreated",
+ "Media: a digital representation that is not a media file (sh:class)": HG_ + "hasDigitalRepresentation",
  "Calendar: time-span ends before it begins (sh:lessThanOrEquals)": CRM_ + "P82a_begin_of_the_begin",
  "Calendar: recorded date without its calendar (sh:or)": "None",  # node-level sh:or: no result path
  "Labels: two English labels on one deity (sh:uniqueLang)": "http://www.w3.org/2000/01/rdf-schema#label",

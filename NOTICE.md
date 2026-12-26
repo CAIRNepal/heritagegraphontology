@@ -10,9 +10,11 @@ annotations remain under their source licence and attribution:
 |---|---|---|
 | CIDOC CRM 7.1.3 | `CIDOC_CRM_v7.1.3.rdf` | CC BY 4.0, CIDOC CRM Special Interest Group (ICOM) |
 | CRMinf 1.0 | `CRMinf_v1.0.rdf` | CC BY 4.0, CIDOC CRM Special Interest Group (ICOM) |
+| CRMdig 5.0 | `CRMdig_v5.0.rdf` | CC BY 4.0, CIDOC CRM Special Interest Group (ICOM) |
 | PROV-O | `prov-o.ttl` | W3C Software and Document License, Copyright W3C |
 | GeoSPARQL 1.0 | `geosparql_vocab_all_1.0.rdf` | OGC Software License / Document Notice, Copyright Open Geospatial Consortium |
 | DCMI Metadata Terms | `dublin_core_terms.ttl` | CC BY 4.0, Dublin Core Metadata Initiative |
+| DCMI Metadata Element Set 1.1 | `dublin_core_elements.ttl` | CC BY 4.0, Dublin Core Metadata Initiative |
 | Schema.org | `schemaorg-current-http.ttl` | CC BY-SA 3.0, Schema.org |
 
 Definitions copied from Schema.org are CC BY-SA 3.0: a redistribution of those definitions must keep

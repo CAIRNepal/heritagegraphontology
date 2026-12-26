@@ -446,6 +446,7 @@ def finalize_owl(sv: SchemaView) -> Graph:
     g.bind("bibo", BIBO); g.bind("vann", VANN)
 
     apply_attribute_ranges(g, sv)
+    apply_slot_kinds(g, sv)
     repair_dl_profile(g, sv)
     drop_pattern_facets(g)
     relax_text_ranges(g)
@@ -458,7 +459,8 @@ def finalize_owl(sv: SchemaView) -> Graph:
     add_official_inverses(g)
     drop_range_unions_and_double_grounding(g)
     # schema build directives, not ontology content
-    for d in ("owl_property_chain", "lexical_form", "crm_superclass", "disjoint_kind"):
+    for d in ("owl_property_chain", "lexical_form", "crm_superclass", "disjoint_kind",
+              "iri_valued", "partial_date", "no_domain"):
         g.remove((None, URIRef(HG_NS + d), None))
     add_external_class_domains(g, sv)
     add_domain_includes(g, sv)
@@ -867,6 +869,23 @@ def load_lexical_forms(sv: SchemaView) -> None:
 
 
 RDF_LANGSTRING = RDF.langString
+
+
+def slots_annotated(sv, key):
+    return {uri_for(sv, str(sl.slot_uri)) for sl in sv.all_slots().values()
+            if sl.annotations and key in sl.annotations}
+
+
+def apply_slot_kinds(g, sv):
+    """iri_valued: object property. partial_date: annotation property in the OWL (xsd:date, xsd:gYear and
+    xsd:gYearMonth are not OWL 2 datatypes); the check is in SHACL."""
+    for key, typ in (("iri_valued", OWL.ObjectProperty), ("partial_date", OWL.AnnotationProperty)):
+        for p in slots_annotated(sv, key):
+            for r in list(g.subjects(OWL.onProperty, p)):
+                _purge_node(g, r)
+            for o in list(g.objects(p, RDFS.range)):
+                _purge_node(g, o) if isinstance(o, BNode) else g.remove((p, RDFS.range, o))
+            g.remove((p, RDF.type, None)); g.add((p, RDF.type, typ))
 
 
 def text_valued_properties(g: Graph) -> set[URIRef]:
@@ -1279,6 +1298,8 @@ def add_external_class_domains(g: Graph, sv: SchemaView) -> None:
             if su:
                 users.setdefault(URIRef(sv.expand_curie(str(su))), set()).add(cls)
     n = 0
+    for p in slots_annotated(sv, "no_domain"):
+        users.pop(p, None)
     for prop, classes in sorted(users.items()):
         if (not str(prop).startswith(HG_NS) or (prop, RDF.type, None) not in g
                 or (prop, OWL.deprecated, None) in g or (prop, RDFS.domain, None) in g):
@@ -1714,6 +1735,24 @@ def finalize_shacl(sv: SchemaView) -> None:
     # each sh:in list to the enumeration individuals' IRIs: the declared
     # meaning where present, else the <Enum#Value> IRI gen-owl mints (the same
     # resources finalize_owl publishes as SKOS concepts).
+    for sl in sv.all_slots().values():
+        if not (sl.annotations and "iri_valued" in sl.annotations):
+            continue
+        for ps in list(g.subjects(SH.path, uri_for(sv, str(sl.slot_uri)))):
+            g.remove((ps, SH.datatype, None)); g.set((ps, SH.nodeKind, SH.IRI))
+            for lst in list(g.objects(ps, SH["in"])):
+                vals = [uri_for(sv, str(m)) for m in Collection(g, lst)]
+                g.remove((ps, SH["in"], lst)); _purge_node(g, lst)
+                head = BNode(); Collection(g, head, vals); g.add((ps, SH["in"], head))
+    for p in slots_annotated(sv, "partial_date"):
+        for ps in list(g.subjects(SH.path, p)):
+            g.remove((ps, SH.datatype, None)); alts = []
+            year, month, day = r"(?!0000)[0-9]{4}", r"-(0[1-9]|1[0-2])", r"-(0[1-9]|[12][0-9]|3[01])"
+            zone = r"(Z|[+-](0[0-9]|1[0-4]):[0-5][0-9])?"
+            for dt, form in ((XSD.date, year + month + day), (XSD.gYearMonth, year + month), (XSD.gYear, year)):
+                b = BNode(); g.add((b, SH.datatype, dt)); alts.append(b)
+                g.add((b, SH.pattern, Literal(f"^{form}{zone}$")))
+            head = BNode(); Collection(g, head, alts); g.add((ps, SH["or"], head))
     owl_g = Graph()
     owl_g.parse(OWL_OUT, format="turtle")
     by_emitted = {}
@@ -2344,6 +2383,11 @@ def gen_json_schema() -> None:
     csv = SchemaView(str(CONTAINER_SCHEMA))
     resolve_abstract_refs(js, csv)
     relax_datetime(js)
+    partial = {n for n, sl in csv.all_slots().items() if sl.annotations and "partial_date" in sl.annotations}
+    for cdef in js.get("$defs", {}).values():
+        for pn, pd in cdef.get("properties", {}).items():
+            if pn in partial and pd.pop("format", None):
+                pd["pattern"] = r"^(?!0000)[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"
     allow_single_string(js, csv)
     # m23: licence and provenance of the schema itself (an annotation keyword, no validation effect)
     js["$comment"] = (f"HeritageGraph JSON Schema, version {js.get('version', '')}, generated from "

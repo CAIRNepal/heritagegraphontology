@@ -39,10 +39,10 @@ HG = Namespace("https://w3id.org/heritagegraph/")
 NAMESPACES = {
     "CIDOC-CRM": "http://www.cidoc-crm.org/cidoc-crm/",
     "CRMsci": "http://www.cidoc-crm.org/extensions/crmsci/",
-    "CRMdig": "http://www.cidoc-crm.org/crmdig/",
+    "CRMdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "CRMinf": "http://www.cidoc-crm.org/extensions/crminf/",
     "PROV-O": "http://www.w3.org/ns/prov#",
-    "schema.org": "https://schema.org/",
+    "schema.org": "http://schema.org/",
     "AAT": "http://vocab.getty.edu/aat/",
     "Wikidata": "http://www.wikidata.org/entity/",
     "DBpedia": "http://dbpedia.org/ontology/",
@@ -328,7 +328,8 @@ def run_evaluation():
     VOCABS = {"cidoc_crm": ("http://www.cidoc-crm.org/cidoc-crm/",),
               "crm_family": ("http://www.cidoc-crm.org/cidoc-crm/",
                              "http://www.cidoc-crm.org/extensions/crminf/",
-                             "http://www.cidoc-crm.org/extensions/crmsci/"),
+                             "http://www.cidoc-crm.org/extensions/crmsci/",
+                             "http://www.cidoc-crm.org/extensions/crmdig/"),
               "prov_o": ("http://www.w3.org/ns/prov#",)}
     hg_cls = {c for c in g.subjects(RDF.type, OWL.Class)
               if str(c).startswith(str(HG)) and c not in deprecated}

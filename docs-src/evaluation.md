@@ -4,15 +4,15 @@ All figures on this page are produced by one command from a clean checkout of th
 
 | | |
 |---|---|
-| OWL triples | 4,267 |
+| OWL triples | 4,333 |
 | Classes (excluding enumerations) | 67 |
 | Enumerations | 9 |
-| Object / datatype properties | 85 / 28 |
+| Object / datatype properties | 86 / 28 |
 | Classes stated subclasses of a CIDOC-CRM class | 21 |
 | Deprecated terms (kept, never deleted) | 55 |
-| SHACL shapes | 82 node shapes, 40,293 triples |
-| Mappings to other vocabularies (SSSOM) | 277 |
-| CIDOC-CRM terms reused / HeritageGraph terms linked to CIDOC-CRM | 23 classes, 48 properties / 47 classes, 28 properties |
+| SHACL shapes | 83 node shapes, 46,115 triples |
+| Mappings to other vocabularies (SSSOM) | 278 |
+| CIDOC-CRM terms reused / HeritageGraph terms linked to CIDOC-CRM | 23 classes, 49 properties / 47 classes, 29 properties |
 
 ## Logic
 
@@ -45,12 +45,12 @@ All figures on this page are produced by one command from a clean checkout of th
 |---|---|---|---|
 | class | 67 | 15 | 31 |
 | enumeration | 9 | 0 | 8 |
-| property | 113 | 37 | 69 |
+| property | 114 | 37 | 69 |
 
 ## Data validation (SHACL)
 
-- 6 example data sets each have their expected validation outcome.
-- **26 negative tests**, each a single injected error (a missing required value, a value of the wrong class or datatype, a value outside a controlled vocabulary, a time-span ending before it begins, two labels in one language, a misspelt property, a conflicting belief without a rival, ...), are all caught, each by the expected constraint (on the expected property, or on the node for the three node-level rules).
+- 7 example data sets each have their expected validation outcome.
+- **29 negative tests**, each a single injected error (a missing required value, a value of the wrong class or datatype, a value outside a controlled vocabulary, a time-span ending before it begins, two labels in one language, a misspelt property, a conflicting belief without a rival, ...), are all caught, each by the expected constraint (on the expected property, or on the node for the three node-level rules).
 - The shapes are open, so data may use other vocabularies; three SHACL-SPARQL rules check what open shapes cannot (an undeclared or deprecated HeritageGraph property, a conflicting belief without a rival).
 
 ## Modelling experiments
@@ -66,6 +66,6 @@ All figures on this page are produced by one command from a clean checkout of th
 - The mappings are curated by the authors; independent rater verdicts are being collected (the rating sheet and the agreement script are in `evaluation/rater/`).
 - The competency questions were written by the authors; a protocol for held-out questions from external experts is in `evaluation/expert_cq/`.
 - The demonstrator is a small curated graph; a large populated graph (the DANAM data set) is built in a separate repository.
-- The questions exercise 15 of 67 classes and 37 of 113 properties; most questions retrieve data, and 4 depend on a TBox axiom (the inference questions test the axioms).
+- The questions exercise 15 of 67 classes and 37 of 114 properties; most questions retrieve data, and 4 depend on a TBox axiom (the inference questions test the axioms).
 - Lunar dates are recorded as text; structured lunar dating and recurring-practice modelling are future work.
 

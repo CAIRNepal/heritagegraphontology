@@ -14,11 +14,30 @@
 - Migration: in data, queries, SHACL shapes and JSON-LD contexts, replace the IRI prefix
   `https://cair-nepal.org/heritagegraph/` with `https://w3id.org/heritagegraph/` (a textual rewrite
   of the namespace, e.g. `sed 's#https://cair-nepal.org/heritagegraph/#https://w3id.org/heritagegraph/#g'`).
-  Nothing else changes: with the namespace rewritten, the 2.0.0 ontology is the 1.1.0 ontology
-  apart from its version annotations, and data valid under 1.1.0 is valid under 2.0.0.
+  With the namespace rewritten, the 2.0.0 ontology is the 1.1.0 ontology plus the media terms
+  below, and data valid under 1.1.0 is valid under 2.0.0, except data that already uses
+  `hg:hasDigitalRepresentation` or CRMdig digital objects, which the new media shape checks (next rule).
+- `hg:hasDigitalRepresentation` moves from the LUX module to the core with the same IRI. It no longer
+  has the domain `hg:PhysicalHeritageThing`, its range is `crmdig:D1_Digital_Object` (was
+  `hg:DigitalObject`, now a subclass of it) and it is a subproperty of `crm:P67i_is_referred_to_by`
+  (was `crm:P138i_has_representation`), so a linked file is no longer inferred to be a visual item.
+  Data that types its files `hg:DigitalObject` is validated with the LUX module loaded.
 - The 1.0.0 to 1.1.0 release copies (`releases/<version>/`) keep the IRIs they were published with.
 - Drafts before 1.0.0 used `https://w3id.org/heritagegraph/` without registering it, and some of their
   local names had other meanings (e.g. `hg:Activity`); in 2.0.0 every term means what it means in 1.1.0.
+
+### Added
+- Media files (photos, videos, sound recordings, 3D models, scans) of any heritage entity or event. A
+  file is a `crmdig:D1_Digital_Object` (CRMdig 5.0) and `hg:hasDigitalRepresentation` links to it; no
+  HeritageGraph class is added. A file can have `dcterms:type` (`dcmitype:StillImage`,
+  `dcmitype:MovingImage`, `dcmitype:Sound`, `dcmitype:Text` or `schema:3DModel`), `schema:contentUrl`,
+  `dc:format`, `dcterms:rights` (an IRI), `schema:dateCreated` (a year, a year and month, or a date) and
+  `hg:sourceCreator`, whose definition now covers media files. All are optional; the shapes check their values.
+  A file used as a source is also typed `hg:InformationObject` and cited with `hg:mentionedInSource`.
+- `examples/media-kasthamandap.ttl`, a photo of a monument and a sound recording used as a source.
+- The JSON-LD context has the prefixes `crmdig`, `dc`, `dcmitype` and `schema`.
+- PROV properties that accept CIDOC-CRM information objects also accept the CRMdig classes under them.
+- Import snapshots of CRMdig 5.0 and the Dublin Core element set, for the reused terms' labels and definitions.
 
 ### Changed
 - The IRIs resolve through w3id.org, which redirects with content negotiation to the documentation
@@ -28,7 +47,8 @@
   term's entry (`scripts/gen_term_redirects.py`).
 - The CRM-PROV bridge module is published with the documentation (`crm-prov-bridge.ttl`);
   `deploy/w3id/.htaccess` redirects its IRI, `https://w3id.org/heritagegraph/crm-prov-bridge`, to it.
-- LUX module 2.0.0: the alignment, queries, migrator and named graphs use the new namespace.
+- LUX module 2.0.0: the alignment, queries, migrator and named graphs use the new namespace, and
+  `hg:DigitalObject` is also a subclass of `crmdig:D1_Digital_Object`.
 
 ## [1.1.0] - 2026-11-26
 

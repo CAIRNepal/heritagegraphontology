@@ -337,6 +337,9 @@ prefixes:
   rico: "https://www.ica.org/standards/RiC/ontology#"
   bibo: "http://purl.org/ontology/bibo/"
   vann: "http://purl.org/vocab/vann/"
+  crmdig: "http://www.cidoc-crm.org/extensions/crmdig/"
+  dc: "http://purl.org/dc/elements/1.1/"
+  dcmitype: "http://purl.org/dc/dcmitype/"
 
 default_prefix: heritageGraph
 
@@ -394,6 +397,7 @@ classes:
       - generated_at_time
       - was_influenced_by
       - access_protocol
+      - has_digital_representation
   Activity:
     abstract: true
     mixin: true
@@ -408,6 +412,7 @@ classes:
       - was_informed_by
       - was_influenced_by
       - access_protocol
+      - has_digital_representation
       - started_at_time
       - ended_at_time
   Agent:
@@ -419,6 +424,7 @@ classes:
       - id
       - acted_on_behalf_of
       - was_influenced_by
+      - has_digital_representation
   # ========================================================================
   # CORE TANGIBLE HERITAGE (CIDOC E22 Human-Made Objects)
   # ========================================================================
@@ -1358,6 +1364,19 @@ classes:
       - was_generated_by
       - was_documented_by
       - source_language
+  MediaFile:
+    class_uri: crmdig:D1_Digital_Object
+    description: "One media file, such as a photo, a video, a sound recording, a 3D model or a scan."
+    slots:
+      - id
+      - media_kind
+      - content_url
+      - media_format
+      - media_rights
+      - media_created
+      - datacite_creator
+    annotations:
+      crm_superclass: crm:E73_Information_Object
   Verification:
     is_a: DocumentationActivity
     class_uri: heritageGraph:Verification
@@ -3095,7 +3114,9 @@ slots:
       - dcterms:creator
     range: Actor
     multivalued: true
-    description: "Person or organization primarily responsible for creating the source"
+    description: "Person or organization primarily responsible for creating the source or the media file; for a scan, who made the scan"
+    annotations:
+      no_domain: true
 
   datacite_publisher:
     # URI FIX (alpha.5, revised): same punning issue as datacite_creator;
@@ -3277,6 +3298,53 @@ slots:
     range: TenureEvent
     multivalued: true
     description: "Event that closed the tenure (e.g. a retirement, a death, a transfer of custody)."
+  # ---- Media ----
+  is_referred_to_by:
+    slot_uri: crm:P67i_is_referred_to_by
+    description: "Information object that refers to this entity (parent of the media link)."
+  has_digital_representation:
+    slot_uri: heritageGraph:hasDigitalRepresentation
+    title: "has digital representation"
+    is_a: is_referred_to_by
+    range: MediaFile
+    multivalued: true
+    description: "Media file (photo, video, audio recording, 3D model, scan) of this heritage entity or event."
+    annotations:
+      no_domain: true
+  media_kind:
+    slot_uri: dcterms:type
+    range: string
+    equals_string_in:
+      - dcmitype:StillImage
+      - dcmitype:MovingImage
+      - dcmitype:Sound
+      - schema:3DModel
+      - dcmitype:Text
+    description: "Kind of media."
+    annotations:
+      iri_valued: true
+  content_url:
+    slot_uri: schema:contentUrl
+    range: uri
+    description: "Web address of the file."
+  media_format:
+    slot_uri: dc:format
+    range: string
+    description: "File format, a media type such as image/jpeg."
+    annotations:
+      lexical_form: code
+  media_rights:
+    slot_uri: dcterms:rights
+    range: uriorcurie
+    description: "Licence or rights statement (IRI)."
+    annotations:
+      iri_valued: true
+  media_created:
+    slot_uri: schema:dateCreated
+    range: date
+    description: "When this file was made (for a scan, the scan date): a year, a year and month, or a full date in the Gregorian calendar (CE). Left out when unknown or approximate."
+    annotations:
+      partial_date: true
   # ---- Access protocol (1.1.0, M11) ----
   access_rights:
     slot_uri: dcterms:accessRights

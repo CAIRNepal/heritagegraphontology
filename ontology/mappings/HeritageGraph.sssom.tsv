@@ -23,6 +23,7 @@
 #   semapv: https://w3id.org/semapv/vocab/
 #   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
 #   sci: http://www.ics.forth.gr/isl/CRMsci/
+#   crmdig: http://www.cidoc-crm.org/extensions/crmdig/
 #   dig: http://www.ics.forth.gr/isl/CRMdig/
 #   lclabel: https://localcontexts.org/label/
 subject_id	subject_label	predicate_id	object_id	mapping_justification	author_label	reviewer_label	comment
@@ -83,6 +84,7 @@ hg:Deity	Deity	skos:closeMatch	dbo:Deity	semapv:ManualMappingCuration	HeritageGr
 hg:Deity	Deity	skos:closeMatch	wikidata:Q178885	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: core
 hg:Dharmashala	Dharmashala	rdfs:subClassOf	crm:E22_Human-Made_Object	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
 hg:DhungeDhara	Dhunge Dhara	rdfs:subClassOf	crm:E22_Human-Made_Object	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
+hg:DigitalObject	Digital Object	rdfs:subClassOf	crmdig:D1_Digital_Object	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
 hg:DigitalObject	Digital Object	rdfs:subClassOf	dig:D1_Digital_Object	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
 hg:DigitalService	Digital Service	rdfs:subClassOf	la:DigitalService	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
 hg:Dimension	Dimension	rdfs:subClassOf	crm:E54_Dimension	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
@@ -256,7 +258,7 @@ hg:hadParticipant	Had participant	skos:closeMatch	crm:P11_had_participant	semapv
 hg:hasArchitecturalStyle	Has architectural style	rdfs:subPropertyOf	crm:P2_has_type	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module, core
 hg:hasConditionType	Has condition type	rdfs:subPropertyOf	crm:P2_has_type	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module, core
 hg:hasDataCustodian	has data custodian	skos:closeMatch	crm:P109_has_current_or_former_curator	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
-hg:hasDigitalRepresentation	has digital representation	rdfs:subPropertyOf	crm:P138i_has_representation	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
+hg:hasDigitalRepresentation	has digital representation	rdfs:subPropertyOf	crm:P67i_is_referred_to_by	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: core
 hg:hasDimension	has dimension	rdfs:subPropertyOf	crm:P43_has_dimension	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
 hg:hasLanguage	has language	rdfs:subPropertyOf	crm:P72_has_language	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module
 hg:hasMetadata	has metadata	rdfs:subPropertyOf	crm:P67i_is_referred_to_by	semapv:ManualMappingCuration	HeritageGraph authors (CAIR-Nepal)		stated in: LUX module

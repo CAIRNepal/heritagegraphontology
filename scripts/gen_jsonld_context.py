@@ -37,6 +37,10 @@ PREFIXES = OrderedDict([
     ("skos", "http://www.w3.org/2004/02/skos/core#"),
     ("rdfs", "http://www.w3.org/2000/01/rdf-schema#"),
     ("dcterms", "http://purl.org/dc/terms/"),
+    ("dc", "http://purl.org/dc/elements/1.1/"),
+    ("dcmitype", "http://purl.org/dc/dcmitype/"),
+    ("schema", "http://schema.org/"),
+    ("crmdig", "http://www.cidoc-crm.org/extensions/crmdig/"),
     ("xsd", "http://www.w3.org/2001/XMLSchema#"),
 ])
 

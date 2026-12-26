@@ -54,6 +54,7 @@ CURIE_MAP = {
     "semapv": "https://w3id.org/semapv/vocab/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "sci": "http://www.ics.forth.gr/isl/CRMsci/",
+    "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "dig": "http://www.ics.forth.gr/isl/CRMdig/",
     "lclabel": "https://localcontexts.org/label/",
 }

@@ -23,12 +23,16 @@ EXPECTED = {
     "kathmandu-multilingual.ttl": True,
     "lux-murti-merged.ttl": True,
     "reuse-tenure-beyond-nepal.ttl": True,
+    "media-kasthamandap.ttl": True,
 }
 
 shapes = Graph().parse(ROOT / "ontology/HeritageGraph.shacl.ttl", format="turtle")
 ont = Graph().parse(ROOT / "ontology/HeritageGraph.ttl", format="turtle")
 for s in list(ont.subjects(RDF.type, OWL.NamedIndividual)):
     ont.remove((s, RDF.type, OWL.NamedIndividual))
+lux_ont = Graph() + ont
+lux_ont.parse(ROOT / "heritagegraph-lux-migration/alignment/heritagegraph-lux-alignment.ttl", format="turtle")
+# LUX data uses classes of the LUX module, so it is validated with the module loaded.
 ok = True
 for f in sorted((ROOT / "examples").glob("*.ttl")):
     if f.name not in EXPECTED:
@@ -36,7 +40,7 @@ for f in sorted((ROOT / "examples").glob("*.ttl")):
         ok = False
         continue
     conforms, _, text = validate(Graph().parse(f, format="turtle"), shacl_graph=shapes,
-                                 ont_graph=ont, inference="none", allow_warnings=True)  # as the README recipe
+                                 ont_graph=lux_ont if f.name.startswith("lux-") else ont, inference="none", allow_warnings=True)  # as the README recipe
     good = conforms == EXPECTED[f.name]
     ok &= good
     print(f"  [{'PASS' if good else 'FAIL'}] {f.name}: conforms={conforms} (expected {EXPECTED[f.name]})")

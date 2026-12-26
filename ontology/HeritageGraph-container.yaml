@@ -42,6 +42,9 @@ prefixes:
   rico: "https://www.ica.org/standards/RiC/ontology#"
   bibo: "http://purl.org/ontology/bibo/"
   vann: "http://purl.org/vocab/vann/"
+  crmdig: "http://www.cidoc-crm.org/extensions/crmdig/"
+  dc: "http://purl.org/dc/elements/1.1/"
+  dcmitype: "http://purl.org/dc/dcmitype/"
 
 default_prefix: heritageGraph
 default_range: string
@@ -372,6 +375,15 @@ classes:
         # added after the OWL release stopped carrying container terms: no OWL IRI
         annotations:
           since: "1.1.0"
+
+      media_files:
+        description: "Collection of media files"
+        range: MediaFile
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        annotations:
+          since: "2.0.0"
 
       metadata:
         title: "has metadata"
