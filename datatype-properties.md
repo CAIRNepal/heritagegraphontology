@@ -15,6 +15,12 @@ Degree of belief, between 0 and 1, that the asserted value is correct: 1 = certa
 | Domain | [Belief](classes.md#i2_belief) |
 | Range | [xsd:decimal](http://www.w3.org/2001/XMLSchema#decimal)[*>=* `0.0`, *<=* `1.0`] |
 
+### contentUrl
+
+**IRI:** `http://schema.org/contentUrl` · `schema1:contentUrl`
+
+Actual bytes of the media object, for example the image file or video file.
+
 ### Custodian type
 
 **IRI:** `https://w3id.org/heritagegraph/custodianType` · `hg:custodianType`
@@ -111,6 +117,12 @@ Areas of expertise (e.g., Licchavi inscriptions, Sanskrit epigraphy, Newari arch
 |---|---|
 | Domain | [Person](classes.md#e21_person) |
 | Range | [rdf:PlainLiteral](http://www.w3.org/1999/02/22-rdf-syntax-ns#PlainLiteral) |
+
+### Format
+
+**IRI:** `http://purl.org/dc/elements/1.1/format` · `dc:format`
+
+The file format, physical medium, or dimensions of the resource.
 
 ### generatedAtTime
 

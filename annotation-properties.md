@@ -28,6 +28,12 @@
 
 **IRI:** `http://purl.org/dc/terms/date` · `dcterms:date`
 
+### dateCreated
+
+**IRI:** `http://schema.org/dateCreated` · `schema1:dateCreated`
+
+The date on which the CreativeWork was created or the item was added to a DataFeed.
+
 ### definition
 
 **IRI:** `http://www.w3.org/2004/02/skos/core#definition` · `skos:definition`

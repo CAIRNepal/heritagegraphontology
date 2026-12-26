@@ -223,10 +223,10 @@ KumariRole conferred by this selection or enthronement event.
 
 | | |
 |---|---|
-| Domain | [Kumari Selection Event](classes.md#kumariselectionevent); [Kumari Enthronement Event](classes.md#kumarienthronementevent) |
+| Domain | [Kumari Enthronement Event](classes.md#kumarienthronementevent); [Kumari Selection Event](classes.md#kumariselectionevent) |
 | Range | [Kumari Role](classes.md#kumarirole) |
 | Used in | used in axioms of [Kumari Enthronement Event](classes.md#kumarienthronementevent); used in axioms of [Kumari Selection Event](classes.md#kumariselectionevent) |
-| domainIncludes | hg:KumariSelectionEvent; hg:KumariEnthronementEvent |
+| domainIncludes | hg:KumariEnthronementEvent; hg:KumariSelectionEvent |
 
 ### Confidence method
 
@@ -496,10 +496,10 @@ Source(s) that mention/document this entity: the normative way to cite a source 
 
 | | |
 |---|---|
-| Domain | [Syncretic Relationship](classes.md#syncreticrelationship); [Architectural Structure](classes.md#architecturalstructure) |
+| Domain | [Architectural Structure](classes.md#architecturalstructure); [Syncretic Relationship](classes.md#syncreticrelationship) |
 | Range | [Data Source](classes.md#datasource) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Syncretic Relationship](classes.md#syncreticrelationship) |
-| domainIncludes | hg:SyncreticRelationship; hg:ArchitecturalStructure |
+| domainIncludes | hg:ArchitecturalStructure; hg:SyncreticRelationship |
 
 ### Duty for
 
@@ -824,7 +824,7 @@ Architectural style classification.
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Architectural Structure](classes.md#architecturalstructure) |
-| Range | [Architectural Style](classes.md#architecturalstyle) |
+| Range | [Architectural Style](classes.md#architecturalstyle-2) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Temple](classes.md#temple) |
 | domainIncludes | hg:ArchitecturalStructure |
 
@@ -937,7 +937,7 @@ The level of precision for a recorded date.
 | | |
 |---|---|
 | Domain | [Time-Span](classes.md#e52_time-span) |
-| Range | [Date Precision](classes.md#dateprecision-2) |
+| Range | [Date Precision](classes.md#dateprecision) |
 
 ### has destruction event
 
@@ -953,6 +953,19 @@ Event that destroyed this structure (if known).
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure) |
 | domainIncludes | hg:ArchitecturalStructure |
 
+### has digital representation
+
+**IRI:** `https://w3id.org/heritagegraph/hasDigitalRepresentation` · `hg:hasDigitalRepresentation`
+
+Media file (photo, video, audio recording, 3D model, scan) of this heritage entity or event.
+
+| | |
+|---|---|
+| Super-properties | [is referred to by](object-properties.md#p67i_is_referred_to_by) |
+| Domain | [Architectural Element](classes.md#architecturalelement); [Time-Span](classes.md#e52_time-span); [Data Source](classes.md#datasource); [Place](classes.md#e53_place); [Historical Event](classes.md#historicalevent); [Tenure](classes.md#tenure); [Condition Assessment](classes.md#e14_condition_assessment); [Belief](classes.md#i2_belief); [Proposition](classes.md#proposition); [Material](classes.md#e57_material); [Design or Procedure](classes.md#e29_design_or_procedure); [Documentation Activity](classes.md#documentationactivity); [Transfer of Custody](classes.md#e10_transfer_of_custody); [Production](classes.md#e12_production); [Calendar System](classes.md#calendarsystem); [Endowment](classes.md#endowment); [Syncretic Relationship](classes.md#syncreticrelationship); [Endowment Event](classes.md#endowmentevent); [Religious Tradition](classes.md#religioustradition); [Physical Heritage Thing](classes.md#physicalheritagething); [Condition State](classes.md#e3_condition_state); [Deity](classes.md#deity); [Human-Made Object](classes.md#e22_human-made_object); [Actor](classes.md#e39_actor); [Ritual Event](classes.md#ritualevent); [Structure Type](classes.md#structuretype); [Selection Criterion](classes.md#selectioncriterion); [Office](classes.md#office) |
+| Range | [Digital Object](classes.md#d1_digital_object) |
+| domainIncludes | hg:ArchitecturalElement; crm:E52_Time-Span; hg:DataSource; crm:E53_Place; hg:HistoricalEvent; hg:Tenure; crm:E14_Condition_Assessment; crminf:I2_Belief; hg:Proposition; crm:E57_Material; crm:E29_Design_or_Procedure; hg:DocumentationActivity; crm:E10_Transfer_of_Custody; crm:E12_Production; hg:CalendarSystem; hg:Endowment; hg:SyncreticRelationship; hg:EndowmentEvent; hg:ReligiousTradition; hg:PhysicalHeritageThing; crm:E3_Condition_State; hg:Deity; crm:E22_Human-Made_Object; crm:E39_Actor; hg:RitualEvent; hg:StructureType; hg:SelectionCriterion; hg:Office |
+
 ### has endowment event type
 
 **IRI:** `https://w3id.org/heritagegraph/endowmentEventType` · `hg:endowmentEventType`
@@ -962,7 +975,7 @@ Kind of endowment event (founding, augmentation, nationalisation, alienation).
 | | |
 |---|---|
 | Domain | [Endowment Event](classes.md#endowmentevent) |
-| Range | [Endowment Event Type](classes.md#endowmenteventtype) |
+| Range | [Endowment Event Type](classes.md#endowmenteventtype-2) |
 | Used in | used in axioms of [Endowment Event](classes.md#endowmentevent) |
 | domainIncludes | hg:EndowmentEvent |
 
@@ -989,7 +1002,7 @@ Type of Guthi (Si, Jatra, Temple).
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Guthi](classes.md#guthi) |
-| Range | [Guthi Type](classes.md#guthitype-2) |
+| Range | [Guthi Type](classes.md#guthitype) |
 | Used in | used in axioms of [Guthi](classes.md#guthi) |
 | domainIncludes | hg:Guthi |
 
@@ -1044,10 +1057,10 @@ Religious tradition(s) within which this deity is venerated, or which use this s
 | | |
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
-| Domain | [Deity](classes.md#deity); [Architectural Structure](classes.md#architecturalstructure) |
+| Domain | [Architectural Structure](classes.md#architecturalstructure); [Deity](classes.md#deity) |
 | Range | [Religious Tradition](classes.md#religioustradition) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Deity](classes.md#deity) |
-| domainIncludes | hg:Deity; hg:ArchitecturalStructure |
+| domainIncludes | hg:ArchitecturalStructure; hg:Deity |
 
 ### has ritual type
 
@@ -1059,7 +1072,7 @@ Classification of ritual (puja, jatra, consecration).
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Ritual Event](classes.md#ritualevent) |
-| Range | [Ritual Type](classes.md#ritualtype) |
+| Range | [Ritual Type](classes.md#ritualtype-2) |
 | Used in | used in axioms of [Ritual Event](classes.md#ritualevent) |
 | domainIncludes | hg:RitualEvent |
 
@@ -1087,7 +1100,7 @@ The kind of identification that a syncretic relationship records: Equivalence, A
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Syncretic Relationship](classes.md#syncreticrelationship) |
-| Range | [Syncretic Type](classes.md#syncretictype) |
+| Range | [Syncretic Type](classes.md#syncretictype-2) |
 | Used in | used in axioms of [Syncretic Relationship](classes.md#syncreticrelationship) |
 | domainIncludes | hg:SyncreticRelationship |
 
@@ -1370,6 +1383,27 @@ Religious tradition(s) that use this calendar system for their rites. Calendars 
 | Range | [Religious Tradition](classes.md#religioustradition) |
 | Used in | used in axioms of [Calendar System](classes.md#calendarsystem) |
 | domainIncludes | hg:CalendarSystem |
+
+### is referred to by
+
+**IRI:** `http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by` · `crm:P67i_is_referred_to_by`
+
+Quantification of the inverse property: many to many (0,n:0,n)
+
+Scope note of the inverse property:
+This property documents that an instance of E89 Propositional Object makes a statement about an instance of E1 CRM Entity. P67 refers to (is referred to by) has the P67.1 has type link to an instance of E55 Type. This is intended to allow a more detailed description of the type of reference. This differs from P129 is about (is subject of), which describes the primary subject or subjects of the instance of E89 Propositional Object.
+
+Examples of the inverse property:
+- The eBay auction listing of 4(th) July 2002 (E73) refers to silver cup 232 (E22) has type item for sale (E55). (fictitious)
+
+In First Order Logic of the inverse property:
+- P67(x,y) ⇒ E89(x)
+- P67(x,y) ⇒ E1(y) 
+- P67(x,y,z) ⇒ [P67(x,y) ∧ E55(z)]
+
+| | |
+|---|---|
+| Sub-properties | [has digital representation](object-properties.md#hasdigitalrepresentation) |
 
 ### Makes deity present
 
@@ -1842,6 +1876,12 @@ In First Order Logic:
 |---|---|
 | Used in | used in axioms of [Endowment](classes.md#endowment) |
 
+### Rights
+
+**IRI:** `http://purl.org/dc/terms/rights` · `dcterms:rights`
+
+Information about rights held in and over the resource.
+
 ### Role deity
 
 **IRI:** `https://w3id.org/heritagegraph/roleDeity` · `hg:roleDeity`
@@ -1913,14 +1953,14 @@ Selection event that preceded this tenure. Not a tenure-opening event: the tenur
 
 **IRI:** `https://w3id.org/heritagegraph/sourceCreator` · `hg:sourceCreator`
 
-Person or organization primarily responsible for creating the source.
+Person or organization primarily responsible for creating the source or the media file; for a scan, who made the scan.
 
 | | |
 |---|---|
-| Domain | [Data Source](classes.md#datasource) |
+| Domain | [Digital Object](classes.md#d1_digital_object); [Data Source](classes.md#datasource) |
 | Range | [Actor](classes.md#e39_actor) |
 | Used in | used in axioms of [Data Source](classes.md#datasource) |
-| domainIncludes | hg:DataSource |
+| domainIncludes | crmdig:D1_Digital_Object; hg:DataSource |
 
 ### Start place
 
@@ -2200,6 +2240,12 @@ New custodian (Guthi).
 | Super-properties | [custody received by](object-properties.md#p29_custody_received_by) |
 | Domain | [Transfer of Custody](classes.md#e10_transfer_of_custody) |
 | Range | [Guthi](classes.md#guthi) |
+
+### Type
+
+**IRI:** `http://purl.org/dc/terms/type` · `dcterms:type`
+
+The nature or genre of the resource.
 
 ### used
 

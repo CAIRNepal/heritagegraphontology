@@ -17,9 +17,11 @@
   "aat": "http://vocab.getty.edu/aat/",
   "bibo": "http://purl.org/ontology/bibo/",
   "crm": "http://www.cidoc-crm.org/cidoc-crm/",
+  "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
   "crminf": "http://www.cidoc-crm.org/extensions/crminf/",
   "crmsci": "http://www.cidoc-crm.org/extensions/crmsci/",
   "dbo": "http://dbpedia.org/ontology/",
+  "dc": "http://purl.org/dc/elements/1.1/",
   "dcterms": "http://purl.org/dc/terms/",
   "geo": "http://www.opengis.net/ont/geosparql#",
   "hg": "https://w3id.org/heritagegraph/",
@@ -37,13 +39,13 @@
   "xsd": "http://www.w3.org/2001/XMLSchema#"
  },
  "counts": {
-  "class": 108,
-  "object_property": 179,
-  "datatype_property": 45,
-  "annotation_property": 39,
+  "class": 109,
+  "object_property": 183,
+  "datatype_property": 47,
+  "annotation_property": 40,
   "concept_scheme": 10,
   "concept": 62,
-  "triples": 4267
+  "triples": 4333
  },
  "terms": [
   {
@@ -153,21 +155,21 @@
     "hg:WaterStructure"
    ],
    "restrictions": [
-    "hg:destructionEvent max 1",
-    "hg:lastKnownExistenceDate only xsd:dateTime",
-    "hg:hypothesizedLocation only crm:E53_Place",
-    "hg:mentionedInSource only hg:DataSource",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:hasReligiousTradition only hg:ReligiousTradition",
     "hg:managedByGuthi only hg:Guthi",
-    "hg:existenceStatus only hg:ExistenceStatus",
-    "hg:destructionEvent only crm:E6_Destruction",
-    "hg:hasArchitecturalStyle max 1",
     "hg:lastKnownExistenceDate max 1",
-    "crm:P108i_was_produced_by max 1",
+    "hg:existenceStatus only hg:ExistenceStatus",
     "hg:structureType only hg:StructureType",
+    "hg:lastKnownExistenceDate only xsd:dateTime",
+    "hg:hasReligiousTradition only hg:ReligiousTradition",
+    "hg:hasArchitecturalStyle only hg:ArchitecturalStyle",
+    "crm:P108i_was_produced_by max 1",
+    "hg:hasArchitecturalStyle max 1",
+    "hg:hasAssertion only crminf:I2_Belief",
     "hg:existenceStatus max 1",
-    "hg:hasArchitecturalStyle only hg:ArchitecturalStyle"
+    "hg:destructionEvent max 1",
+    "hg:mentionedInSource only hg:DataSource",
+    "hg:hypothesizedLocation only crm:E53_Place",
+    "hg:destructionEvent only crm:E6_Destruction"
    ]
   },
   {
@@ -224,11 +226,11 @@
     "prov:Entity"
    ],
    "restrictions": [
+    "hg:epochDateGregorian max 1",
+    "hg:yearOffsetFromGregorian only xsd:integer",
     "hg:isPrimaryForTradition only hg:ReligiousTradition",
     "hg:yearOffsetFromGregorian max 1",
-    "hg:epochDateGregorian max 1",
-    "hg:epochDateGregorian only xsd:string",
-    "hg:yearOffsetFromGregorian only xsd:integer"
+    "hg:epochDateGregorian only xsd:string"
    ],
    "disjoint_with": [
     "hg:Deity",
@@ -335,19 +337,19 @@
     "hg:Tenure"
    ],
    "restrictions": [
-    "crm:P4_has_time-span max 1",
     "hg:custodyObject min 1",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:custodyHolder min 1",
-    "hg:custodyHolder only crm:E39_Actor",
-    "hg:custodyClosedBy only crm:E10_Transfer_of_Custody",
+    "hg:custodyOpenedBy only crm:E10_Transfer_of_Custody",
+    "crm:P4_has_time-span max 1",
+    "crm:P4_has_time-span min 1",
     "hg:custodyOpenedBy max 1",
     "hg:custodyObject max 1",
-    "hg:custodyObject only ((hg:PhysicalHeritageThing or crm:E22_Human-Made_Object) and hg:AssertionSubject)",
+    "hg:custodyHolder min 1",
     "hg:custodyHolder max 1",
-    "hg:custodyOpenedBy only crm:E10_Transfer_of_Custody",
-    "hg:custodyClosedBy max 1",
-    "crm:P4_has_time-span min 1"
+    "hg:custodyHolder only crm:E39_Actor",
+    "hg:custodyClosedBy only crm:E10_Transfer_of_Custody",
+    "hg:custodyObject only ((hg:PhysicalHeritageThing or crm:E22_Human-Made_Object) and hg:AssertionSubject)",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:custodyClosedBy max 1"
    ]
   },
   {
@@ -380,20 +382,20 @@
     "hg:OralHistoryRecording"
    ],
    "restrictions": [
-    "hg:persistentIdentifier only xsd:string",
-    "hg:resourceType max 1",
-    "hg:sourceCreator only crm:E39_Actor",
-    "hg:resourceType only xsd:string",
-    "hg:publicationTimespan only crm:E52_Time-Span",
-    "hg:sourceUrl only xsd:string",
-    "hg:sourceUrl max 1",
     "hg:identifierScheme only xsd:string",
-    "hg:sourcePublisher only crm:E39_Actor",
-    "hg:identifierScheme max 1",
+    "hg:resourceType max 1",
+    "hg:publicationTimespan only crm:E52_Time-Span",
+    "hg:sourceCitation only rdf:PlainLiteral",
+    "hg:resourceType only xsd:string",
+    "hg:sourceUrl only xsd:string",
+    "hg:sourceCreator only crm:E39_Actor",
     "hg:persistentIdentifier max 1",
-    "hg:publicationTimespan max 1",
+    "hg:identifierScheme max 1",
     "hg:sourcePublisher max 1",
-    "hg:sourceCitation only rdf:PlainLiteral"
+    "hg:publicationTimespan max 1",
+    "hg:persistentIdentifier only xsd:string",
+    "hg:sourceUrl max 1",
+    "hg:sourcePublisher only crm:E39_Actor"
    ],
    "disjoint_with": [
     "hg:Tenure"
@@ -426,9 +428,9 @@
     "prov:Entity"
    ],
    "restrictions": [
-    "hg:isEnshrinedThroughEvent only hg:Enshrinement",
+    "hg:isInvokedInRitual only hg:RitualEvent",
     "hg:hasReligiousTradition only hg:ReligiousTradition",
-    "hg:isInvokedInRitual only hg:RitualEvent"
+    "hg:isEnshrinedThroughEvent only hg:Enshrinement"
    ],
    "disjoint_with": [
     "hg:CalendarSystem",
@@ -477,14 +479,24 @@
    ]
   },
   {
+   "iri": "http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object",
+   "curie": "crmdig:D1_Digital_Object",
+   "kind": "class",
+   "label": "Digital Object",
+   "definition": "Scope note:\nThis class comprises identifiable immaterial items that can be represented as sets of bit sequences, such as data sets, e-texts, images, audio or video items, software, etc., and are documented as single units. Any change in the bit sequence results in a new instance of D1 Digital Object.\nAny aggregation of instances of D1 Digital Object into a whole treated as a single unit is also regarded as an instance of D1 Digital Object.\nThis means that for instance, the content of a DVD, an XML file on it, and an element of this file, are regarded as distinct instances of D1 Digital Object, mutually related by the P106 is composed of (forms part of) property. In the case of embedded metadata, the documentalist must take care to distinguish the identity of the object including the metadata from the identity of the included content described by the metadata.\nA D1 Digital Object does not depend on a specific physical carrier, and it can exist on one or more carriers simultaneously.\n\nIn First Order Logic:\n- D1(x) ⇒ E73(x)",
+   "superclasses": [
+    "crm:E73_Information_Object"
+   ]
+  },
+  {
    "iri": "https://w3id.org/heritagegraph/DocumentationActivity",
    "curie": "hg:DocumentationActivity",
    "kind": "class",
    "label": "Documentation Activity",
    "definition": "Activity that records information about a heritage entity or event and may generate information objects or assertions. It aligns CIDOC CRM documentation practices with prov:Activity.",
    "superclasses": [
-    "crm:E7_Activity",
-    "prov:Activity"
+    "prov:Activity",
+    "crm:E7_Activity"
    ],
    "subclasses": [
     "hg:FieldSurveyActivity",
@@ -492,10 +504,10 @@
     "hg:Verification"
    ],
    "restrictions": [
-    "crm:P4_has_time-span max 1",
     "hg:documents only hg:AssertionSubject",
-    "hg:usedEquipment only rdf:PlainLiteral",
-    "hg:usedMethod only rdf:PlainLiteral"
+    "crm:P4_has_time-span max 1",
+    "hg:usedMethod only rdf:PlainLiteral",
+    "hg:usedEquipment only rdf:PlainLiteral"
    ]
   },
   {
@@ -509,11 +521,11 @@
     "crm:E72_Legal_Object"
    ],
    "restrictions": [
+    "hg:endowedLand only crm:E53_Place",
+    "hg:hasAssertion only crminf:I2_Belief",
     "hg:sustains only ((hg:ArchitecturalStructure or hg:RitualEvent or hg:Office) and hg:AssertionSubject)",
     "hg:sustains min 1",
-    "crm:P105_right_held_by min 1",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:endowedLand only crm:E53_Place"
+    "crm:P105_right_held_by min 1"
    ]
   },
   {
@@ -527,17 +539,17 @@
     "prov:Activity"
    ],
    "restrictions": [
-    "hg:endowmentEventType min 1",
     "hg:endowmentRecipient only crm:E39_Actor",
-    "hg:concernsEndowment only hg:Endowment",
+    "hg:concernsEndowment min 1",
+    "crm:P4_has_time-span min 1",
+    "hg:endowmentEventType min 1",
     "hg:endowmentRecipient max 1",
     "hg:endowmentEventType max 1",
-    "crm:P4_has_time-span min 1",
-    "hg:concernsEndowment max 1",
+    "hg:concernsEndowment only hg:Endowment",
+    "hg:endowmentDonor only crm:E39_Actor",
     "hg:endowmentEventType only hg:EndowmentEventType",
     "hg:hasAssertion only crminf:I2_Belief",
-    "hg:concernsEndowment min 1",
-    "hg:endowmentDonor only crm:E39_Actor",
+    "hg:concernsEndowment max 1",
     "crm:P4_has_time-span max 1"
    ]
   },
@@ -563,8 +575,8 @@
     "hg:RitualEvent"
    ],
    "restrictions": [
-    "hg:enshrinedInStructure only hg:Temple",
     "hg:enshrinedDeity max 1",
+    "hg:enshrinedInStructure only hg:Temple",
     "hg:enshrinedInStructure max 1",
     "crm:P4_has_time-span max 1",
     "hg:enshrinedDeity only hg:Deity"
@@ -682,9 +694,9 @@
     "crm:E74_Group"
    ],
    "restrictions": [
-    "hg:guthiType max 1",
+    "hg:performsRitual only hg:RitualEvent",
     "hg:guthiType only hg:GuthiType",
-    "hg:performsRitual only hg:RitualEvent"
+    "hg:guthiType max 1"
    ]
   },
   {
@@ -710,23 +722,23 @@
     "hg:Tenure"
    ],
    "restrictions": [
+    "hg:roleHolder min 1",
+    "hg:tenureOpenedBy only hg:TenureEvent",
+    "hg:mandatedBy max 1",
+    "hg:roleHolder only ((crm:E21_Person or hg:CasteGroup) and crm:E39_Actor)",
+    "hg:succeeds max 1",
     "crm:P4_has_time-span max 1",
     "hg:succeeds only hg:HereditaryRoleTenure",
-    "hg:roleHolder max 1",
     "hg:roleDuty min 1",
-    "hg:roleHolder min 1",
-    "hg:successionRule only rdf:PlainLiteral",
     "hg:tenureOffice max 1",
-    "hg:tenureOpenedBy only hg:TenureEvent",
-    "hg:succeeds max 1",
-    "hg:roleHolder only ((crm:E21_Person or hg:CasteGroup) and crm:E39_Actor)",
+    "hg:roleHolder max 1",
     "hg:roleDuty only rdf:PlainLiteral",
-    "hg:tenureClosedBy only hg:TenureEvent",
+    "hg:tenureOffice only hg:RitualOffice",
     "hg:dutyFor only hg:RitualEvent",
+    "hg:successionRule only rdf:PlainLiteral",
     "hg:hasAssertion only crminf:I2_Belief",
-    "hg:mandatedBy max 1",
-    "hg:mandatedBy only crm:E74_Group",
-    "hg:tenureOffice only hg:RitualOffice"
+    "hg:tenureClosedBy only hg:TenureEvent",
+    "hg:mandatedBy only crm:E74_Group"
    ]
   },
   {
@@ -753,8 +765,8 @@
     "crm:E5_Event"
    ],
    "restrictions": [
-    "crm:P4_has_time-span max 1",
-    "hg:architecturalStructures only hg:ArchitecturalStructure"
+    "hg:architecturalStructures only hg:ArchitecturalStructure",
+    "crm:P4_has_time-span max 1"
    ]
   },
   {
@@ -792,8 +804,8 @@
     "hg:Paubha"
    ],
    "restrictions": [
-    "hg:usedBy only crm:E39_Actor",
     "crm:P108i_was_produced_by max 1",
+    "hg:usedBy only crm:E39_Actor",
     "hg:participatesInRitual only hg:RitualEvent"
    ]
   },
@@ -804,7 +816,8 @@
    "label": "Information Object",
    "definition": "Scope note:\nThis class comprises identifiable immaterial items, such as poems, jokes, data sets, images, texts, multimedia objects, procedural prescriptions, computer program code, algorithm or mathematical formulae, that have an objectively recognizable structure and are documented as single units. The encoding structure known as a “named graph” also falls under this class, so that each “named graph” is an instance of E73 Information Object.\nAn instance of E73 Information Object does not depend on a specific physical carrier, which can include human memory, and it can exist on one or more carriers simultaneously.\nInstances of E73 Information Object of a linguistic nature should be declared as instances of the E33 Linguistic Object subclass. Instances of E73 Information Object of a documentary nature should be declared as instances of the E31 Document subclass. Conceptual items such as types and classes are not instances of E73 Information Object, nor are ideas without a reproducible expression.\n\nExamples:\n- image BM000038850.JPG from the Clayton Herbarium in London (E31) (Natural History Museum, 2021)\n- E. A. Poe's “The Raven” (Poe, 1869)\n- the movie “The Seven Samurai” by Akira Kurosawa (Mellen, 2002)\n- the text of Huray describing the Maxwell Equations (Huray, 2010)\n- the Getty AAT as published as Linked Open Data, accessed 1/10/2014\n\nIn First Order Logic:\n- E73(x) ⇒ E89(x)\n- E73(x) ⇒ E90(x)",
    "subclasses": [
-    "hg:DataSource"
+    "hg:DataSource",
+    "crmdig:D1_Digital_Object"
    ]
   },
   {
@@ -817,18 +830,18 @@
     "hg:KumariLifecycleEvent"
    ],
    "restrictions": [
-    "hg:boundsTenure only hg:KumariTenure",
-    "crm:P4_has_time-span max 1",
-    "hg:boundsTenure max 1",
-    "hg:confersRole min 1",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:confersRole only hg:KumariRole",
-    "hg:boundsTenure min 1",
-    "hg:enthronedPerson min 1",
     "hg:enthronedPerson max 1",
+    "hg:confersRole max 1",
+    "hg:confersRole min 1",
+    "hg:boundsTenure only hg:KumariTenure",
     "hg:enthronedPerson only crm:E21_Person",
+    "hg:enthronedPerson min 1",
+    "crm:P4_has_time-span max 1",
+    "hg:boundsTenure min 1",
+    "hg:boundsTenure max 1",
+    "hg:confersRole only hg:KumariRole",
     "hg:documentedBy only hg:DocumentationActivity",
-    "hg:confersRole max 1"
+    "hg:hasAssertion only crminf:I2_Belief"
    ]
   },
   {
@@ -859,8 +872,8 @@
     "hg:KumariSelectionEvent"
    ],
    "restrictions": [
-    "hg:boundsTenure max 1",
-    "hg:boundsTenure only hg:KumariTenure"
+    "hg:boundsTenure only hg:KumariTenure",
+    "hg:boundsTenure max 1"
    ]
   },
   {
@@ -873,14 +886,14 @@
     "hg:KumariLifecycleEvent"
    ],
    "restrictions": [
+    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:documentedBy only hg:DocumentationActivity",
+    "crm:P4_has_time-span min 1",
     "hg:endedTenureOf only hg:KumariTenure",
     "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
     "hg:endedTenureOf max 1",
     "hg:endedTenureOf min 1",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:documentedBy only hg:DocumentationActivity",
-    "crm:P4_has_time-span max 1",
-    "crm:P4_has_time-span min 1"
+    "crm:P4_has_time-span max 1"
    ]
   },
   {
@@ -911,21 +924,21 @@
     "hg:KumariLifecycleEvent"
    ],
    "restrictions": [
-    "hg:initiatedTenure max 1",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:confersRole max 1",
-    "hg:initiatedTenure min 1",
     "hg:initiatedTenure only hg:KumariTenure",
+    "hg:documentedBy only hg:DocumentationActivity",
+    "hg:hasCriterion only hg:SelectionCriterion",
     "hg:selectedPerson max 1",
     "hg:isCriticalForFestival only xsd:boolean",
-    "hg:selectedPerson min 1",
-    "hg:documentedBy only hg:DocumentationActivity",
-    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
-    "hg:hasCriterion only hg:SelectionCriterion",
-    "hg:isCriticalForFestival max 1",
     "hg:confersRole only hg:KumariRole",
-    "crm:P4_has_time-span max 1",
-    "hg:selectedPerson only crm:E21_Person"
+    "hg:initiatedTenure min 1",
+    "hg:selectedPerson min 1",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
+    "hg:confersRole max 1",
+    "hg:selectedPerson only crm:E21_Person",
+    "hg:initiatedTenure max 1",
+    "hg:isCriticalForFestival max 1",
+    "crm:P4_has_time-span max 1"
    ]
   },
   {
@@ -941,27 +954,27 @@
     "hg:Tenure"
    ],
    "restrictions": [
-    "hg:residenceStructure max 1",
-    "hg:supportedByInstitution only crm:E74_Group",
-    "hg:embodiedDeity min 1",
-    "hg:selectedThrough max 1",
-    "hg:embodiedDeity only hg:Deity",
-    "hg:tenureHolder min 1",
-    "hg:documentedBy only hg:DocumentationActivity",
     "hg:tenureHolder only crm:E21_Person",
-    "hg:enthronedThrough max 1",
-    "hg:embodiedDeity max 1",
-    "hg:residenceStructure min 1",
-    "hg:retiredThrough only hg:KumariRetirementEvent",
     "hg:enthronedThrough only hg:KumariEnthronementEvent",
-    "crm:P4_has_time-span max 1",
-    "hg:assumesRole max 1",
-    "hg:residenceStructure only hg:ArchitecturalStructure",
+    "hg:selectedThrough max 1",
     "hg:retiredThrough max 1",
-    "hg:hadParticipant only crm:E39_Actor",
-    "crm:P4_has_time-span min 1",
-    "hg:tenureHolder max 1",
+    "hg:residenceStructure max 1",
+    "hg:retiredThrough only hg:KumariRetirementEvent",
+    "hg:residenceStructure min 1",
+    "hg:embodiedDeity max 1",
+    "crm:P4_has_time-span max 1",
+    "hg:tenureHolder min 1",
+    "hg:assumesRole max 1",
+    "hg:embodiedDeity min 1",
+    "hg:embodiedDeity only hg:Deity",
     "hg:assumesRole only hg:KumariRole",
+    "hg:enthronedThrough max 1",
+    "hg:tenureHolder max 1",
+    "crm:P4_has_time-span min 1",
+    "hg:documentedBy only hg:DocumentationActivity",
+    "hg:residenceStructure only hg:ArchitecturalStructure",
+    "hg:supportedByInstitution only crm:E74_Group",
+    "hg:hadParticipant only crm:E39_Actor",
     "hg:selectedThrough only hg:KumariSelectionEvent"
    ]
   },
@@ -1012,10 +1025,10 @@
     "hg:IconographicObject"
    ],
    "restrictions": [
-    "hg:consecratedByEvent only hg:Consecration",
     "hg:consecratedByEvent max 1",
     "hg:isAboutDeity only hg:Deity",
-    "hg:isAboutDeity max 1"
+    "hg:isAboutDeity max 1",
+    "hg:consecratedByEvent only hg:Consecration"
    ]
   },
   {
@@ -1187,16 +1200,16 @@
     "crminf:I4_Proposition_Set"
    ],
    "restrictions": [
-    "hg:propositionPredicate only xsd:anyURI",
-    "hg:propositionObjectEntity max 1",
-    "hg:propositionLiteralValue only rdfs:Literal",
-    "hg:propositionLiteralValue max 1",
-    "hg:propositionSubject min 1",
-    "hg:propositionPredicate max 1",
-    "hg:propositionObjectEntity only hg:AssertionSubject",
     "hg:propositionSubject max 1",
+    "hg:propositionSubject min 1",
+    "hg:propositionPredicate only xsd:anyURI",
+    "hg:propositionPredicate max 1",
+    "hg:propositionLiteralValue only rdfs:Literal",
+    "hg:propositionObjectEntity only hg:AssertionSubject",
     "hg:propositionSubject only hg:AssertionSubject",
-    "hg:propositionPredicate min 1"
+    "hg:propositionLiteralValue max 1",
+    "hg:propositionPredicate min 1",
+    "hg:propositionObjectEntity max 1"
    ],
    "disjoint_with": [
     "hg:CalendarSystem",
@@ -1280,13 +1293,13 @@
     "hg:FearlessnessAssessment"
    ],
    "restrictions": [
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:documentedBy only hg:DocumentationActivity",
-    "hg:partOfSelection max 1",
-    "hg:partOfSelection only hg:KumariSelectionEvent",
-    "crm:P4_has_time-span max 1",
     "hg:assessesCandidate only crm:E21_Person",
-    "hg:assessesCandidate max 1"
+    "hg:documentedBy only hg:DocumentationActivity",
+    "hg:partOfSelection only hg:KumariSelectionEvent",
+    "hg:assessesCandidate max 1",
+    "hg:partOfSelection max 1",
+    "crm:P4_has_time-span max 1",
+    "hg:hasAssertion only crminf:I2_Belief"
    ]
   },
   {
@@ -1296,8 +1309,8 @@
    "label": "Ritual Event",
    "definition": "Intentional ritual activity that activates sacred space, invokes deities, and binds social groups. An instance is one dated occurrence (one CIDOC-CRM E7 with at most one time-span), e.g. the Indra Jatra of 2025; the recurring practice it belongs to (annual, by lunar date) is described by hg:recurrencePattern and hg:lunarDateTithi, not by the instance's time-span.",
    "superclasses": [
-    "crm:E7_Activity",
-    "prov:Activity"
+    "prov:Activity",
+    "crm:E7_Activity"
    ],
    "subclasses": [
     "hg:Consecration",
@@ -1308,23 +1321,23 @@
     "hg:RitualAssessment"
    ],
    "restrictions": [
-    "hg:hadParticipant only crm:E39_Actor",
-    "hg:documentedBy only hg:DocumentationActivity",
-    "hg:managedByGuthi only hg:Guthi",
-    "hg:routePlaces only crm:E53_Place",
-    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
-    "hg:endPlace only crm:E53_Place",
-    "hg:ritualType only hg:RitualType",
-    "hg:startPlace max 1",
-    "hg:endPlace max 1",
     "hg:startPlace only crm:E53_Place",
-    "hg:invokesDeity only hg:Deity",
-    "crm:P4_has_time-span max 1",
+    "hg:endPlace only crm:E53_Place",
     "hg:recurrencePattern only rdf:PlainLiteral",
+    "hg:routePlaces only crm:E53_Place",
+    "hg:ritualType max 1",
     "hg:routeDescription only rdf:PlainLiteral",
+    "hg:managedByGuthi only hg:Guthi",
     "hg:hasAssertion only crminf:I2_Belief",
     "hg:lunarDateTithi only rdf:PlainLiteral",
-    "hg:ritualType max 1"
+    "hg:endPlace max 1",
+    "hg:documentedBy only hg:DocumentationActivity",
+    "crm:P4_has_time-span max 1",
+    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
+    "hg:invokesDeity only hg:Deity",
+    "hg:ritualType only hg:RitualType",
+    "hg:startPlace max 1",
+    "hg:hadParticipant only crm:E39_Actor"
    ]
   },
   {
@@ -1436,12 +1449,12 @@
     "crm:E13_Attribute_Assignment"
    ],
    "restrictions": [
-    "hg:mentionedInSource only hg:DataSource",
-    "hg:syncreticType only hg:SyncreticType",
-    "hg:syncreticType max 1",
-    "hg:documentedBy only hg:DocumentationActivity",
     "crm:P141_assigned min 1",
-    "crm:P140_assigned_attribute_to min 1"
+    "hg:syncreticType only hg:SyncreticType",
+    "crm:P140_assigned_attribute_to min 1",
+    "hg:mentionedInSource only hg:DataSource",
+    "hg:documentedBy only hg:DocumentationActivity",
+    "hg:syncreticType max 1"
    ]
   },
   {
@@ -1467,9 +1480,9 @@
     "hg:ReligiousStructure"
    ],
    "restrictions": [
-    "hg:hasArchitecturalStyle max 1",
     "hg:enshrinesDeityThroughEvent only hg:Enshrinement",
-    "hg:hasArchitecturalStyle only hg:ArchitecturalStyle"
+    "hg:hasArchitecturalStyle only hg:ArchitecturalStyle",
+    "hg:hasArchitecturalStyle max 1"
    ]
   },
   {
@@ -1488,14 +1501,14 @@
     "hg:KumariTenure"
    ],
    "restrictions": [
-    "hg:tenureOffice only hg:Office",
-    "crm:P4_has_time-span max 1",
     "hg:tenureOffice max 1",
-    "hg:tenureHolder max 1",
-    "hg:tenureHolder only crm:E39_Actor",
     "hg:tenureOpenedBy only hg:TenureEvent",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:tenureClosedBy only hg:TenureEvent"
+    "hg:tenureOffice only hg:Office",
+    "hg:tenureHolder only crm:E39_Actor",
+    "crm:P4_has_time-span max 1",
+    "hg:tenureClosedBy only hg:TenureEvent",
+    "hg:tenureHolder max 1",
+    "hg:hasAssertion only crminf:I2_Belief"
    ],
    "disjoint_with": [
     "hg:DataSource"
@@ -1567,9 +1580,9 @@
     "hg:DocumentationActivity"
    ],
    "restrictions": [
+    "hg:verifiedAssertion only crminf:I2_Belief",
     "hg:verificationMethod only rdf:PlainLiteral",
-    "hg:verifiedByExpert only crm:E21_Person",
-    "hg:verifiedAssertion only crminf:I2_Belief"
+    "hg:verifiedByExpert only crm:E21_Person"
    ]
   },
   {
@@ -1765,8 +1778,8 @@
    "label": "Confers role",
    "definition": "KumariRole conferred by this selection or enthronement event.",
    "domain": [
-    "hg:KumariSelectionEvent",
-    "hg:KumariEnthronementEvent"
+    "hg:KumariEnthronementEvent",
+    "hg:KumariSelectionEvent"
    ],
    "range": [
     "hg:KumariRole"
@@ -1959,8 +1972,8 @@
    "label": "Documented in source",
    "definition": "Source(s) that mention/document this entity: the normative way to cite a source for a description of a heritage thing, event, actor or relationship. Distinct from prov:wasDerivedFrom, which is used only on assertions (I2 Belief) with prov:wasAttributedTo for the claimant. A source's own bibliographic data uses hg:sourceCitation, hg:sourceCreator, hg:sourceUrl and hg:persistentIdentifier. Entity-mention is not logical derivation.",
    "domain": [
-    "hg:SyncreticRelationship",
-    "hg:ArchitecturalStructure"
+    "hg:ArchitecturalStructure",
+    "hg:SyncreticRelationship"
    ],
    "range": [
     "hg:DataSource"
@@ -2349,6 +2362,49 @@
    ]
   },
   {
+   "iri": "https://w3id.org/heritagegraph/hasDigitalRepresentation",
+   "curie": "hg:hasDigitalRepresentation",
+   "kind": "object_property",
+   "label": "has digital representation",
+   "definition": "Media file (photo, video, audio recording, 3D model, scan) of this heritage entity or event.",
+   "super_properties": [
+    "crm:P67i_is_referred_to_by"
+   ],
+   "domain": [
+    "hg:ArchitecturalElement",
+    "crm:E52_Time-Span",
+    "hg:DataSource",
+    "crm:E53_Place",
+    "hg:HistoricalEvent",
+    "hg:Tenure",
+    "crm:E14_Condition_Assessment",
+    "crminf:I2_Belief",
+    "hg:Proposition",
+    "crm:E57_Material",
+    "crm:E29_Design_or_Procedure",
+    "hg:DocumentationActivity",
+    "crm:E10_Transfer_of_Custody",
+    "crm:E12_Production",
+    "hg:CalendarSystem",
+    "hg:Endowment",
+    "hg:SyncreticRelationship",
+    "hg:EndowmentEvent",
+    "hg:ReligiousTradition",
+    "hg:PhysicalHeritageThing",
+    "crm:E3_Condition_State",
+    "hg:Deity",
+    "crm:E22_Human-Made_Object",
+    "crm:E39_Actor",
+    "hg:RitualEvent",
+    "hg:StructureType",
+    "hg:SelectionCriterion",
+    "hg:Office"
+   ],
+   "range": [
+    "crmdig:D1_Digital_Object"
+   ]
+  },
+  {
    "iri": "https://w3id.org/heritagegraph/endowmentEventType",
    "curie": "hg:endowmentEventType",
    "kind": "object_property",
@@ -2417,8 +2473,8 @@
     "crm:P2_has_type"
    ],
    "domain": [
-    "hg:Deity",
-    "hg:ArchitecturalStructure"
+    "hg:ArchitecturalStructure",
+    "hg:Deity"
    ],
    "range": [
     "hg:ReligiousTradition"
@@ -2659,6 +2715,16 @@
    ],
    "range": [
     "hg:ReligiousTradition"
+   ]
+  },
+  {
+   "iri": "http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by",
+   "curie": "crm:P67i_is_referred_to_by",
+   "kind": "object_property",
+   "label": "is referred to by",
+   "definition": "Quantification of the inverse property: many to many (0,n:0,n)\n\nScope note of the inverse property:\nThis property documents that an instance of E89 Propositional Object makes a statement about an instance of E1 CRM Entity. P67 refers to (is referred to by) has the P67.1 has type link to an instance of E55 Type. This is intended to allow a more detailed description of the type of reference. This differs from P129 is about (is subject of), which describes the primary subject or subjects of the instance of E89 Propositional Object.\n\nExamples of the inverse property:\n- The eBay auction listing of 4(th) July 2002 (E73) refers to silver cup 232 (E22) has type item for sale (E55). (fictitious)\n\nIn First Order Logic of the inverse property:\n- P67(x,y) ⇒ E89(x)\n- P67(x,y) ⇒ E1(y) \n- P67(x,y,z) ⇒ [P67(x,y) ∧ E55(z)]",
+   "sub_properties": [
+    "hg:hasDigitalRepresentation"
    ]
   },
   {
@@ -3189,6 +3255,13 @@
    "definition": "Quantification: many to many (0,n:0,n)\n\nScope note:\nThis property identifies the instance of E39 Actor who holds the instances of E30 Right to an instance of E72 Legal Object.\nIt is a superproperty of P52 has current owner (is current owner of) because ownership is a right that is held on the owned object.\nThis property is a shortcut of the fully developed path from E72 Legal Object, P104 is subject to, E30 Right, P75i is possessed by to E39 Actor.\n\nExamples:\n- The Beatles back catalogue (E73) right held by Michael Jackson (E21). (Raga, 2016)\n\nIn First Order Logic:\n- P105(x,y) ⇒ E72(x)\n- P105(x,y) ⇒ E39(y)\n- P105(x,y) ⇐ (∃z) [E30(z) ˄ P104(x,z) ˄ P75i(z,y)]"
   },
   {
+   "iri": "http://purl.org/dc/terms/rights",
+   "curie": "dcterms:rights",
+   "kind": "object_property",
+   "label": "Rights",
+   "definition": "Information about rights held in and over the resource."
+  },
+  {
    "iri": "https://w3id.org/heritagegraph/roleDeity",
    "curie": "hg:roleDeity",
    "kind": "object_property",
@@ -3264,8 +3337,9 @@
    "curie": "hg:sourceCreator",
    "kind": "object_property",
    "label": "source creator",
-   "definition": "Person or organization primarily responsible for creating the source.",
+   "definition": "Person or organization primarily responsible for creating the source or the media file; for a scan, who made the scan.",
    "domain": [
+    "crmdig:D1_Digital_Object",
     "hg:DataSource"
    ],
    "range": [
@@ -3474,6 +3548,13 @@
    "range": [
     "hg:Guthi"
    ]
+  },
+  {
+   "iri": "http://purl.org/dc/terms/type",
+   "curie": "dcterms:type",
+   "kind": "object_property",
+   "label": "Type",
+   "definition": "The nature or genre of the resource."
   },
   {
    "iri": "http://www.w3.org/ns/prov#used",
@@ -3686,6 +3767,13 @@
    ]
   },
   {
+   "iri": "http://schema.org/contentUrl",
+   "curie": "schema1:contentUrl",
+   "kind": "datatype_property",
+   "label": "contentUrl",
+   "definition": "Actual bytes of the media object, for example the image file or video file."
+  },
+  {
    "iri": "https://w3id.org/heritagegraph/custodianType",
    "curie": "hg:custodianType",
    "kind": "datatype_property",
@@ -3788,6 +3876,13 @@
    "range": [
     "rdf:PlainLiteral"
    ]
+  },
+  {
+   "iri": "http://purl.org/dc/elements/1.1/format",
+   "curie": "dc:format",
+   "kind": "datatype_property",
+   "label": "Format",
+   "definition": "The file format, physical medium, or dimensions of the resource."
   },
   {
    "iri": "http://www.w3.org/ns/prov#generatedAtTime",
@@ -4204,6 +4299,13 @@
    "curie": "dcterms:date",
    "kind": "annotation_property",
    "label": "date"
+  },
+  {
+   "iri": "http://schema.org/dateCreated",
+   "curie": "schema1:dateCreated",
+   "kind": "annotation_property",
+   "label": "dateCreated",
+   "definition": "The date on which the CreativeWork was created or the item was added to a DataFeed."
   },
   {
    "iri": "http://www.w3.org/2004/02/skos/core#definition",

@@ -1,13 +1,13 @@
 {
   "summary": {
     "error": 1,
-    "warning": 5,
-    "info": 291
+    "warning": 7,
+    "info": 298
   },
   "totals": {
-    "error": 3,
-    "warning": 165,
-    "info": 1226
+    "error": 5,
+    "warning": 173,
+    "info": 1254
   },
   "external": [
     {
@@ -20,6 +20,8 @@
           "severity": "error",
           "description": "",
           "affected": [
+            "dc:type",
+            "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
             "http://www.cidoc-crm.org/cidoc-crm/P46i_forms_part_of",
             "http://www.cidoc-crm.org/cidoc-crm/P9i_forms_part_of"
           ],
@@ -31,8 +33,11 @@
           "severity": "info",
           "description": "",
           "affected": [
+            "dc11:format",
             "dc:accessRights",
             "dc:identifier",
+            "dc:rights",
+            "dc:type",
             "http://www.cidoc-crm.org/cidoc-crm/E10_Transfer_of_Custody",
             "http://www.cidoc-crm.org/cidoc-crm/E12_Production",
             "http://www.cidoc-crm.org/cidoc-crm/E13_Attribute_Assignment",
@@ -96,6 +101,7 @@
             "http://www.cidoc-crm.org/cidoc-crm/P55_has_current_location",
             "http://www.cidoc-crm.org/cidoc-crm/P62_depicts",
             "http://www.cidoc-crm.org/cidoc-crm/P62i_is_depicted_by",
+            "http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by",
             "http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at",
             "http://www.cidoc-crm.org/cidoc-crm/P82a_begin_of_the_begin",
             "http://www.cidoc-crm.org/cidoc-crm/P82b_end_of_the_end",
@@ -104,6 +110,7 @@
             "http://www.cidoc-crm.org/cidoc-crm/P98i_was_born",
             "http://www.cidoc-crm.org/cidoc-crm/P9_consists_of",
             "http://www.cidoc-crm.org/cidoc-crm/P9i_forms_part_of",
+            "http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object",
             "http://www.cidoc-crm.org/extensions/crminf/I2_Belief",
             "http://www.cidoc-crm.org/extensions/crminf/I4_Proposition_Set",
             "http://www.cidoc-crm.org/extensions/crminf/J4_that",
@@ -235,6 +242,7 @@
             "https://w3id.org/heritagegraph/hasAssertion",
             "https://w3id.org/heritagegraph/hasConditionType",
             "https://w3id.org/heritagegraph/hasCriterion",
+            "https://w3id.org/heritagegraph/hasDigitalRepresentation",
             "https://w3id.org/heritagegraph/hasReligiousTradition",
             "https://w3id.org/heritagegraph/hypothesizedLocation",
             "https://w3id.org/heritagegraph/identifierScheme",
@@ -318,6 +326,8 @@
             "prov:wasInfluencedBy",
             "prov:wasInformedBy",
             "prov:wasRevisionOf",
+            "schema:contentUrl",
+            "schema:dateCreated",
             "schema:inLanguage"
           ],
           "note": ""
@@ -366,9 +376,9 @@
       "metrics": [],
       "provenance": {},
       "summary": {
-        "error": 2,
+        "error": 4,
         "warning": 0,
-        "info": 316
+        "info": 324
       }
     },
     {
@@ -418,12 +428,14 @@
           "severity": "info",
           "description": "OntoCheck duplicateLabels (case-insensitive rdfs:label).",
           "affected": [
+            "http://purl.org/dc/terms/type",
+            "http://www.cidoc-crm.org/cidoc-crm/E55_Type",
             "http://www.cidoc-crm.org/cidoc-crm/E7_Activity",
             "http://www.cidoc-crm.org/cidoc-crm/P46i_forms_part_of",
             "http://www.cidoc-crm.org/cidoc-crm/P9i_forms_part_of",
             "http://www.w3.org/ns/prov#Activity"
           ],
-          "note": "“forms part of”: 2 entities; “activity”: 2 entities"
+          "note": "“type”: 2 entities; “forms part of”: 2 entities; “activity”: 2 entities"
         },
         {
           "code": "isolatedElements",
@@ -431,7 +443,11 @@
           "severity": "info",
           "description": "OntoCheck isolatedElements: not related to any other class or property.",
           "affected": [
+            "http://purl.org/dc/elements/1.1/format",
             "http://purl.org/dc/terms/identifier",
+            "http://purl.org/dc/terms/rights",
+            "http://purl.org/dc/terms/type",
+            "http://schema.org/contentUrl",
             "http://schema.org/inLanguage",
             "http://www.cidoc-crm.org/cidoc-crm/E13_Attribute_Assignment",
             "http://www.cidoc-crm.org/cidoc-crm/E14_Condition_Assessment",
@@ -441,7 +457,6 @@
             "http://www.cidoc-crm.org/cidoc-crm/E5_Event",
             "http://www.cidoc-crm.org/cidoc-crm/E69_Death",
             "http://www.cidoc-crm.org/cidoc-crm/E72_Legal_Object",
-            "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object",
             "http://www.cidoc-crm.org/cidoc-crm/E7_Activity",
             "http://www.cidoc-crm.org/cidoc-crm/E8_Acquisition",
             "http://www.cidoc-crm.org/cidoc-crm/P100i_died_in",
@@ -615,10 +630,14 @@
           "code": "missingDomainRange",
           "name": "Properties without domain or range",
           "severity": "info",
-          "description": "203 without rdfs:domain, 110 without rdfs:range.",
+          "description": "209 without rdfs:domain, 115 without rdfs:range.",
           "affected": [
+            "http://purl.org/dc/elements/1.1/format",
             "http://purl.org/dc/terms/accessRights",
             "http://purl.org/dc/terms/identifier",
+            "http://purl.org/dc/terms/rights",
+            "http://purl.org/dc/terms/type",
+            "http://schema.org/contentUrl",
             "http://schema.org/inLanguage",
             "http://www.cidoc-crm.org/cidoc-crm/P100i_died_in",
             "http://www.cidoc-crm.org/cidoc-crm/P105_right_held_by",
@@ -660,6 +679,7 @@
             "http://www.cidoc-crm.org/cidoc-crm/P55_has_current_location",
             "http://www.cidoc-crm.org/cidoc-crm/P62_depicts",
             "http://www.cidoc-crm.org/cidoc-crm/P62i_is_depicted_by",
+            "http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by",
             "http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at",
             "http://www.cidoc-crm.org/cidoc-crm/P82a_begin_of_the_begin",
             "http://www.cidoc-crm.org/cidoc-crm/P82b_end_of_the_end",
@@ -735,6 +755,7 @@
             "https://w3id.org/heritagegraph/hadParticipant",
             "https://w3id.org/heritagegraph/hasArchitecturalStyle",
             "https://w3id.org/heritagegraph/hasCriterion",
+            "https://w3id.org/heritagegraph/hasDigitalRepresentation",
             "https://w3id.org/heritagegraph/hasReligiousTradition",
             "https://w3id.org/heritagegraph/historical_events",
             "https://w3id.org/heritagegraph/human_made_objects",
@@ -829,6 +850,7 @@
           "severity": "info",
           "description": "OntoCheck spellCheck (English dictionary) in rdfs:label, skos:definition and rdfs:comment. Domain terms and abbreviations are often flagged; review before changing.",
           "affected": [
+            "http://schema.org/contentUrl",
             "http://schema.org/inLanguage",
             "http://www.cidoc-crm.org/cidoc-crm/E10_Transfer_of_Custody",
             "http://www.cidoc-crm.org/cidoc-crm/E12_Production",
@@ -888,6 +910,7 @@
             "http://www.cidoc-crm.org/cidoc-crm/P98i_was_born",
             "http://www.cidoc-crm.org/cidoc-crm/P9_consists_of",
             "http://www.cidoc-crm.org/cidoc-crm/P9i_forms_part_of",
+            "http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object",
             "http://www.cidoc-crm.org/extensions/crminf/I4_Proposition_Set",
             "http://www.w3.org/ns/prov#wasDerivedFrom",
             "http://www.w3.org/ns/prov#wasInfluencedBy",
@@ -1054,7 +1077,7 @@
           "metric": "checkLabel",
           "title": "Labels",
           "about": "Named classes with an rdfs:label",
-          "value": "106 of 108 classes (98%)",
+          "value": "107 of 109 classes (98%)",
           "status": "warn"
         },
         {
@@ -1062,7 +1085,7 @@
           "metric": "altLabelCheck",
           "title": "Alternative labels",
           "about": "Named classes with a skos:altLabel",
-          "value": "9 of 108 classes (8%)",
+          "value": "9 of 109 classes (8%)",
           "status": "info"
         },
         {
@@ -1070,7 +1093,7 @@
           "metric": "definitionCheck",
           "title": "Definitions",
           "about": "Named classes with a skos:definition",
-          "value": "106 of 108 classes (98%)",
+          "value": "107 of 109 classes (98%)",
           "status": "warn"
         },
         {
@@ -1078,7 +1101,7 @@
           "metric": "isolatedElements",
           "title": "Isolated elements",
           "about": "Classes and properties not connected to anything else",
-          "value": "26 classes, 151 properties",
+          "value": "25 classes, 155 properties",
           "status": "warn"
         },
         {
@@ -1094,7 +1117,7 @@
           "metric": "missingDomainRange",
           "title": "Domain and range",
           "about": "Object and datatype properties without rdfs:domain / rdfs:range",
-          "value": "203 without domain, 110 without range",
+          "value": "209 without domain, 115 without range",
           "status": "warn"
         },
         {
@@ -1102,7 +1125,7 @@
           "metric": "leafNodeCheck",
           "title": "Leaf classes",
           "about": "Classes with no subclasses",
-          "value": "85 of 108 classes",
+          "value": "86 of 109 classes",
           "status": "info"
         },
         {
@@ -1142,7 +1165,7 @@
           "metric": "externalLinks",
           "title": "External links",
           "about": "Entities linked to external resources (owl:sameAs, rdfs:seeAlso, SKOS mappings, …)",
-          "value": "13.1% of entities",
+          "value": "12.8% of entities",
           "status": "info"
         },
         {
@@ -1150,7 +1173,7 @@
           "metric": "classCapitalCheck",
           "title": "Capitalised class names",
           "about": "Class names that start with a capital letter",
-          "value": "108 of 108 classes (100%)",
+          "value": "109 of 109 classes (100%)",
           "status": "ok"
         },
         {
@@ -1166,7 +1189,7 @@
           "metric": "spellCheck",
           "title": "Spelling",
           "about": "Words in English (or untagged) labels, definitions and comments not found in an English dictionary",
-          "value": "595 possible misspellings in 17008 words (3.5%)",
+          "value": "601 possible misspellings in 17377 words (3.5%)",
           "status": "info"
         },
         {
@@ -1174,7 +1197,7 @@
           "metric": "duplicateLabels",
           "title": "Duplicate labels",
           "about": "Classes and properties sharing an rdfs:label (case-insensitive)",
-          "value": "2 labels shared",
+          "value": "3 labels shared",
           "status": "warn"
         },
         {
@@ -1190,7 +1213,7 @@
       "summary": {
         "error": 0,
         "warning": 0,
-        "info": 600
+        "info": 613
       }
     },
     {
@@ -1203,8 +1226,12 @@
           "severity": "warning",
           "description": "Object and/or datatype properties without domain or range (or none of them) are included in the ontology.",
           "affected": [
+            "http://purl.org/dc/elements/1.1/format",
             "http://purl.org/dc/terms/accessRights",
             "http://purl.org/dc/terms/identifier",
+            "http://purl.org/dc/terms/rights",
+            "http://purl.org/dc/terms/type",
+            "http://schema.org/contentUrl",
             "http://schema.org/inLanguage",
             "http://www.cidoc-crm.org/cidoc-crm/P100i_died_in",
             "http://www.cidoc-crm.org/cidoc-crm/P105_right_held_by",
@@ -1246,6 +1273,7 @@
             "http://www.cidoc-crm.org/cidoc-crm/P55_has_current_location",
             "http://www.cidoc-crm.org/cidoc-crm/P62_depicts",
             "http://www.cidoc-crm.org/cidoc-crm/P62i_is_depicted_by",
+            "http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by",
             "http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at",
             "http://www.cidoc-crm.org/cidoc-crm/P82a_begin_of_the_begin",
             "http://www.cidoc-crm.org/cidoc-crm/P82b_end_of_the_end",
@@ -1301,6 +1329,7 @@
             "https://w3id.org/heritagegraph/hadParticipant",
             "https://w3id.org/heritagegraph/hasArchitecturalStyle",
             "https://w3id.org/heritagegraph/hasCriterion",
+            "https://w3id.org/heritagegraph/hasDigitalRepresentation",
             "https://w3id.org/heritagegraph/hasReligiousTradition",
             "https://w3id.org/heritagegraph/hypothesizedLocation",
             "https://w3id.org/heritagegraph/identifierScheme",
@@ -1441,7 +1470,7 @@
       "provenance": {},
       "summary": {
         "error": 0,
-        "warning": 160,
+        "warning": 166,
         "info": 19
       }
     }
@@ -1478,6 +1507,15 @@
       "rule": "OB028",
       "title": "Multiple domains or ranges",
       "severity": "warning",
+      "message": "“has digital representation” has 28 domains (intersection semantics).",
+      "subject": "https://w3id.org/heritagegraph/hasDigitalRepresentation",
+      "subject_label": "has digital representation",
+      "anchor": "hasDigitalRepresentation"
+    },
+    {
+      "rule": "OB028",
+      "title": "Multiple domains or ranges",
+      "severity": "warning",
       "message": "“Has religious tradition” has 2 domains (intersection semantics).",
       "subject": "https://w3id.org/heritagegraph/hasReligiousTradition",
       "subject_label": "Has religious tradition",
@@ -1500,6 +1538,15 @@
       "subject": "https://w3id.org/heritagegraph/mentionedInSource",
       "subject_label": "Documented in source",
       "anchor": "mentionedInSource"
+    },
+    {
+      "rule": "OB028",
+      "title": "Multiple domains or ranges",
+      "severity": "warning",
+      "message": "“source creator” has 2 domains (intersection semantics).",
+      "subject": "https://w3id.org/heritagegraph/sourceCreator",
+      "subject_label": "source creator",
+      "anchor": "sourceCreator"
     },
     {
       "rule": "OB012",
@@ -2999,6 +3046,15 @@
       "rule": "OB027",
       "title": "Term outside the ontology namespace",
       "severity": "info",
+      "message": "`dc:format` is declared here but is outside the namespace.",
+      "subject": "http://purl.org/dc/elements/1.1/format",
+      "subject_label": "Format",
+      "anchor": "format"
+    },
+    {
+      "rule": "OB027",
+      "title": "Term outside the ontology namespace",
+      "severity": "info",
       "message": "`dcterms:accessRights` is declared here but is outside the namespace.",
       "subject": "http://purl.org/dc/terms/accessRights",
       "subject_label": "Access Rights",
@@ -3107,6 +3163,15 @@
       "rule": "OB027",
       "title": "Term outside the ontology namespace",
       "severity": "info",
+      "message": "`dcterms:rights` is declared here but is outside the namespace.",
+      "subject": "http://purl.org/dc/terms/rights",
+      "subject_label": "Rights",
+      "anchor": "rights"
+    },
+    {
+      "rule": "OB027",
+      "title": "Term outside the ontology namespace",
+      "severity": "info",
       "message": "`dcterms:source` is declared here but is outside the namespace.",
       "subject": "http://purl.org/dc/terms/source",
       "subject_label": "source",
@@ -3120,6 +3185,15 @@
       "subject": "http://purl.org/dc/terms/title",
       "subject_label": "title",
       "anchor": "title"
+    },
+    {
+      "rule": "OB027",
+      "title": "Term outside the ontology namespace",
+      "severity": "info",
+      "message": "`dcterms:type` is declared here but is outside the namespace.",
+      "subject": "http://purl.org/dc/terms/type",
+      "subject_label": "Type",
+      "anchor": "type"
     },
     {
       "rule": "OB027",
@@ -3165,6 +3239,24 @@
       "subject": "http://purl.org/vocab/vann/preferredNamespaceUri",
       "subject_label": "preferredNamespaceUri",
       "anchor": "preferredNamespaceUri"
+    },
+    {
+      "rule": "OB027",
+      "title": "Term outside the ontology namespace",
+      "severity": "info",
+      "message": "`schema1:contentUrl` is declared here but is outside the namespace.",
+      "subject": "http://schema.org/contentUrl",
+      "subject_label": "contentUrl",
+      "anchor": "contentUrl"
+    },
+    {
+      "rule": "OB027",
+      "title": "Term outside the ontology namespace",
+      "severity": "info",
+      "message": "`schema1:dateCreated` is declared here but is outside the namespace.",
+      "subject": "http://schema.org/dateCreated",
+      "subject_label": "dateCreated",
+      "anchor": "dateCreated"
     },
     {
       "rule": "OB027",
@@ -3755,6 +3847,15 @@
       "rule": "OB027",
       "title": "Term outside the ontology namespace",
       "severity": "info",
+      "message": "`crm:P67i_is_referred_to_by` is declared here but is outside the namespace.",
+      "subject": "http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by",
+      "subject_label": "is referred to by",
+      "anchor": "P67i_is_referred_to_by"
+    },
+    {
+      "rule": "OB027",
+      "title": "Term outside the ontology namespace",
+      "severity": "info",
       "message": "`crm:P7_took_place_at` is declared here but is outside the namespace.",
       "subject": "http://www.cidoc-crm.org/cidoc-crm/P7_took_place_at",
       "subject_label": "took place at",
@@ -3822,6 +3923,15 @@
       "subject": "http://www.cidoc-crm.org/cidoc-crm/P9i_forms_part_of",
       "subject_label": "forms part of",
       "anchor": "P9i_forms_part_of"
+    },
+    {
+      "rule": "OB027",
+      "title": "Term outside the ontology namespace",
+      "severity": "info",
+      "message": "`crmdig:D1_Digital_Object` is declared here but is outside the namespace.",
+      "subject": "http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object",
+      "subject_label": "Digital Object",
+      "anchor": "D1_Digital_Object"
     },
     {
       "rule": "OB027",

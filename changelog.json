@@ -1,9 +1,106 @@
 {
   "old_version": "1.1.0",
   "new_version": "2.0.0",
-  "added": [],
+  "added": [
+    {
+      "iri": "http://schema.org/contentUrl",
+      "label": "contentUrl",
+      "kind": "datatype_property",
+      "curie": "schema1:contentUrl",
+      "anchor": "contentUrl",
+      "added": [],
+      "removed": []
+    },
+    {
+      "iri": "http://schema.org/dateCreated",
+      "label": "dateCreated",
+      "kind": "annotation_property",
+      "curie": "schema1:dateCreated",
+      "anchor": "dateCreated",
+      "added": [],
+      "removed": []
+    },
+    {
+      "iri": "http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object",
+      "label": "Digital Object",
+      "kind": "class",
+      "curie": "crmdig:D1_Digital_Object",
+      "anchor": "D1_Digital_Object",
+      "added": [],
+      "removed": []
+    },
+    {
+      "iri": "http://purl.org/dc/elements/1.1/format",
+      "label": "Format",
+      "kind": "datatype_property",
+      "curie": "dc:format",
+      "anchor": "format",
+      "added": [],
+      "removed": []
+    },
+    {
+      "iri": "https://w3id.org/heritagegraph/hasDigitalRepresentation",
+      "label": "has digital representation",
+      "kind": "object_property",
+      "curie": "hg:hasDigitalRepresentation",
+      "anchor": "hasDigitalRepresentation",
+      "added": [],
+      "removed": []
+    },
+    {
+      "iri": "http://www.cidoc-crm.org/cidoc-crm/P67i_is_referred_to_by",
+      "label": "is referred to by",
+      "kind": "object_property",
+      "curie": "crm:P67i_is_referred_to_by",
+      "anchor": "P67i_is_referred_to_by",
+      "added": [],
+      "removed": []
+    },
+    {
+      "iri": "http://purl.org/dc/terms/rights",
+      "label": "Rights",
+      "kind": "object_property",
+      "curie": "dcterms:rights",
+      "anchor": "rights",
+      "added": [],
+      "removed": []
+    },
+    {
+      "iri": "http://purl.org/dc/terms/type",
+      "label": "Type",
+      "kind": "object_property",
+      "curie": "dcterms:type",
+      "anchor": "type",
+      "added": [],
+      "removed": []
+    }
+  ],
   "removed": [],
-  "modified": [],
+  "modified": [
+    {
+      "iri": "https://w3id.org/heritagegraph/sourceCreator",
+      "label": "source creator",
+      "kind": "object_property",
+      "curie": "hg:sourceCreator",
+      "anchor": "sourceCreator",
+      "added": [
+        [
+          "schema1:domainIncludes",
+          "crmdig:D1_Digital_Object"
+        ],
+        [
+          "skos:definition",
+          "\"Person or organization primarily responsible for creating the source or the media file; for a scan, who made the scan.\"@en"
+        ]
+      ],
+      "removed": [
+        [
+          "skos:definition",
+          "\"Person or organization primarily responsible for creating the source.\"@en"
+        ]
+      ]
+    }
+  ],
   "metadata_changes": [
     {
       "iri": "https://w3id.org/heritagegraph/ontology",
@@ -18,7 +115,7 @@
         ],
         [
           "dcterms:modified",
-          "\"2026-12-20\"^^xsd:date"
+          "\"2026-12-24\"^^xsd:date"
         ],
         [
           "owl:priorVersion",
@@ -66,8 +163,8 @@
     }
   ],
   "summary": {
-    "added": 0,
+    "added": 8,
     "removed": 0,
-    "modified": 0
+    "modified": 1
   }
 }
