@@ -343,7 +343,7 @@ The date as written in the source, in the calendar given by hg:calendarSystem (e
 
 **IRI:** `https://w3id.org/heritagegraph/recurrencePattern` · `hg:recurrencePattern`
 
-How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.
+How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.
 
 | | |
 |---|---|
