@@ -158,7 +158,7 @@ def main() -> int:
     w(f"- The questions exercise {by_kind.get('class', [0, 0])[1]} of {by_kind.get('class', [0])[0]} classes "
       f"and {by_kind.get('property', [0, 0])[1]} of {by_kind.get('property', [0])[0]} properties; most questions "
       f"retrieve data, and {need_tbox} depend on a TBox axiom (the inference questions test the axioms).")
-    w("- Lunar dates are recorded as text; structured lunar dating and recurring-practice modelling are "
+    w("- Lunar dates are recorded as text; structured lunar dating and a separate class for recurring practices are "
       "future work.")
     w("")
     OUT.write_text("\n".join(out) + "\n", encoding="utf-8")

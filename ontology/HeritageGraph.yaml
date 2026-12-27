@@ -865,9 +865,10 @@ classes:
     broad_mappings:
       - crm:E7_Activity
     description: "Intentional ritual activity that activates sacred space, invokes deities, and binds social groups.
-      An instance is one dated occurrence (one CIDOC-CRM E7 with at most one time-span), e.g. the Indra Jatra
-      of 2025; the recurring practice it belongs to (annual, by lunar date) is described by recurrence_pattern
-      and lunar_date_tithi, not by the instance's time-span."
+      An instance is either one dated occurrence, e.g. the Indra Jatra of 2025, or the recurring practice as a
+      whole, e.g. Indra Jatra; the occurrences of a Festival are its parts (crm:P9_consists_of). Each is one
+      CIDOC-CRM E7 with at most one time-span: that of the occurrence, or the period over which the practice has
+      been held. recurrence_pattern and lunar_date_tithi say how the practice recurs (annual, by lunar date)."
     # MAPPING AUDIT (alpha.5): aat:300055603 = 'ownership' (verified) --
     # wrong concept -> removed.
     slots:
@@ -1535,7 +1536,7 @@ classes:
     is_a: Office
     class_uri: heritageGraph:RitualOffice
     description: "A ritual office or specialist role (e.g. Vajracharya or Rajopadhyaya priest, Karmacharya, chariot
-      builder, festival musician, the Kumari), held by a person or a caste group, often hereditarily."
+      builder, festival musician, the Kumari), held by a person or a group (e.g. a caste group), often hereditarily."
   StateHeritageAuthority:
     # 1.1.0 (M12): a state body, so that the Guthi Sansthan, a public
     # corporation, need not be typed as a Guthi. A CIDOC-CRM E74 Group (via
@@ -1558,9 +1559,9 @@ classes:
     # Period; grounded here as a broad mapping (KumariTenure is narrower).
     broad_mappings:
       - crm:E4_Period
-    description: "Time-bounded role where a person embodies a deity as Living Goddess (Kumari), residing at a specific
-      god-house and supported by religious institutions. This class captures the unique Nepali tradition of living
-      deity embodiment in young girls selected from Buddhist Shakya/Vajracharya families."
+    description: "Time-bounded role where a person embodies a deity as Living Goddess (Kumari), residing at a
+      god-house or at home and supported by religious institutions. This class captures the unique Nepali tradition of
+      living deity embodiment in young girls selected from Buddhist Shakya/Vajracharya families."
     slots:
       - name
       - tenure_holder
@@ -1586,14 +1587,14 @@ classes:
       had_participant:
         description: "Other actors taking part in the tenure without holding it (1.0.x data gave the holder here;
           use tenure_holder)"
+      # 2.0.0: optional, still at most one each. Kumaris outside Kathmandu's royal
+      # office often live at home, and sources do not always name the deity.
       embodied_deity:
-        required: true
         range: Deity
-        description: "Deity believed to be present in this person (e.g., Taleju, Kumari Devi)"
+        description: "Deity believed to be present in this person (e.g., Taleju, Kumari Devi), where the source names it"
       residence_structure:
-        required: true
         range: ArchitecturalStructure
-        description: "God-house where Living Goddess resides (e.g., Kumari Ghar)"
+        description: "God-house where Living Goddess resides (e.g., Kumari Ghar), if there is one"
       has_timespan:
         required: true
         range: TimeSpan
@@ -1762,7 +1763,7 @@ classes:
     aliases:
       - "Hereditary ritual office"
     class_uri: heritageGraph:HereditaryRoleTenure
-    description: "Time-bounded holding of a hereditary ritual duty by a person or caste group, under the mandate of
+    description: "Time-bounded holding of a hereditary ritual duty by a person or group, under the mandate of
       a Guthi, with the rule by which the duty passes on. The same period pattern as KumariTenure, applied to
       hereditary offices (priests, chariot builders, musicians)."
     broad_mappings:
@@ -2228,8 +2229,9 @@ slots:
   recurrence_pattern:
     slot_uri: heritageGraph:recurrencePattern
     range: string
-    description: "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It
-      describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span."
+    description: "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or
+      on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its
+      own time-span."
 
   birth_timespan:
     # 1.1.0: no longer rdfs:subPropertyOf crm:P4_has_time-span. P4 belongs to
@@ -3371,8 +3373,10 @@ slots:
     range: Actor
     any_of:
       - range: Person
-      - range: CasteGroup
-    description: "Person or caste group holding the hereditary duty during this tenure."
+      # 2.0.0: any group (was: a caste group); families and guthis hold such duties too
+      - range: Group
+    description: "Person or group (e.g. a caste group, a family or a guthi) holding the hereditary duty during this
+      tenure."
   role_duty:
     slot_uri: heritageGraph:roleDuty
     range: string
