@@ -1166,6 +1166,9 @@ classes:
       # custody periods can be the subject of provenance-bearing assertions.
       - Endowment
       - EndowmentEvent
+      # 2.0.0: the general Tenure too, so a dated holding of any office can be
+      # asserted about; its subclasses stay listed for validation without the ontology.
+      - Tenure
       - HereditaryRoleTenure
       - CustodyPeriod
     # DL FIX (alpha.7): dropped the Entity mixin. It asserted

@@ -10,7 +10,7 @@ All figures on this page are produced by one command from a clean checkout of th
 | Object / datatype properties | 86 / 28 |
 | Classes stated subclasses of a CIDOC-CRM class | 21 |
 | Deprecated terms (kept, never deleted) | 55 |
-| SHACL shapes | 83 node shapes, 46,115 triples |
+| SHACL shapes | 83 node shapes, 46,139 triples |
 | Mappings to other vocabularies (SSSOM) | 278 |
 | CIDOC-CRM terms reused / HeritageGraph terms linked to CIDOC-CRM | 23 classes, 49 properties / 47 classes, 29 properties |
 

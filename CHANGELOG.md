@@ -15,7 +15,7 @@
   `https://cair-nepal.org/heritagegraph/` with `https://w3id.org/heritagegraph/` (a textual rewrite
   of the namespace, e.g. `sed 's#https://cair-nepal.org/heritagegraph/#https://w3id.org/heritagegraph/#g'`).
   With the namespace rewritten, the 2.0.0 ontology is the 1.1.0 ontology plus the media terms
-  below, and data valid under 1.1.0 is valid under 2.0.0, except data that already uses
+  and the wider `hg:AssertionSubject` below, and data valid under 1.1.0 is valid under 2.0.0, except data that already uses
   `hg:hasDigitalRepresentation` or CRMdig digital objects, which the new media shape checks (next rule).
 - `hg:hasDigitalRepresentation` moves from the LUX module to the core with the same IRI. It no longer
   has the domain `hg:PhysicalHeritageThing`, its range is `crmdig:D1_Digital_Object` (was
@@ -38,6 +38,8 @@
 - The JSON-LD context has the prefixes `crmdig`, `dc`, `dcmitype` and `schema`.
 - PROV properties that accept CIDOC-CRM information objects also accept the CRMdig classes under them.
 - Import snapshots of CRMdig 5.0 and the Dublin Core element set, for the reused terms' labels and definitions.
+- `hg:Tenure` is a member of `hg:AssertionSubject`, so an assertion can be about the holding of any office,
+  not only about a `hg:KumariTenure`, `hg:HereditaryRoleTenure` or `hg:CustodyPeriod`.
 
 ### Changed
 - The IRIs resolve through w3id.org, which redirects with content negotiation to the documentation
