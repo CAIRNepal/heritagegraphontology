@@ -14,9 +14,10 @@
 - Migration: in data, queries, SHACL shapes and JSON-LD contexts, replace the IRI prefix
   `https://cair-nepal.org/heritagegraph/` with `https://w3id.org/heritagegraph/` (a textual rewrite
   of the namespace, e.g. `sed 's#https://cair-nepal.org/heritagegraph/#https://w3id.org/heritagegraph/#g'`).
-  With the namespace rewritten, the 2.0.0 ontology is the 1.1.0 ontology plus the media terms
-  below, and data valid under 1.1.0 is valid under 2.0.0, except data that already uses
-  `hg:hasDigitalRepresentation` or CRMdig digital objects, which the new media shape checks (next rule).
+  With the namespace rewritten, the 2.0.0 ontology is the 1.1.0 ontology plus the media terms,
+  the three wider rules and the wider definition listed first under Changed, and data valid under 1.1.0
+  is valid under 2.0.0, except data that already uses `hg:hasDigitalRepresentation` or CRMdig digital
+  objects, which the new media shape checks (next rule).
 - `hg:hasDigitalRepresentation` moves from the LUX module to the core with the same IRI. It no longer
   has the domain `hg:PhysicalHeritageThing`, its range is `crmdig:D1_Digital_Object` (was
   `hg:DigitalObject`, now a subclass of it) and it is a subproperty of `crm:P67i_is_referred_to_by`
@@ -40,6 +41,15 @@
 - Import snapshots of CRMdig 5.0 and the Dublin Core element set, for the reused terms' labels and definitions.
 
 ### Changed
+- `hg:Tenure` is a member of `hg:AssertionSubject`, so an assertion can be about the holding of any office,
+  not only about a `hg:KumariTenure`, `hg:HereditaryRoleTenure` or `hg:CustodyPeriod`.
+- `hg:KumariTenure` no longer requires `hg:embodiedDeity` and `hg:residenceStructure`; each still has at most
+  one value. Many Kumaris live at home, and sources do not always name the deity.
+- `hg:roleHolder` accepts any person or `crm:E74_Group` (was: a person or a `hg:CasteGroup`), so a family or a
+  guthi can hold a hereditary duty.
+- The definition of `hg:RitualEvent` (and so of `hg:Festival`) covers the recurring practice as a whole as well as
+  one dated occurrence; the occurrences of a festival are its parts (`crm:P9_consists_of`). The definition of
+  `hg:recurrencePattern` follows it.
 - The IRIs resolve through w3id.org, which redirects with content negotiation to the documentation
   on GitHub Pages (rules in `deploy/w3id/`, registered in perma-id/w3id.org). The nginx configuration
   for cair-nepal.org (`deploy/nginx/`) is removed; `make conneg` checks the w3id.org redirects.

@@ -4,13 +4,13 @@ All figures on this page are produced by one command from a clean checkout of th
 
 | | |
 |---|---|
-| OWL triples | 4,333 |
+| OWL triples | 4,325 |
 | Classes (excluding enumerations) | 67 |
 | Enumerations | 9 |
 | Object / datatype properties | 86 / 28 |
 | Classes stated subclasses of a CIDOC-CRM class | 21 |
 | Deprecated terms (kept, never deleted) | 55 |
-| SHACL shapes | 83 node shapes, 46,115 triples |
+| SHACL shapes | 83 node shapes, 46,137 triples |
 | Mappings to other vocabularies (SSSOM) | 278 |
 | CIDOC-CRM terms reused / HeritageGraph terms linked to CIDOC-CRM | 23 classes, 49 properties / 47 classes, 29 properties |
 
@@ -67,5 +67,5 @@ All figures on this page are produced by one command from a clean checkout of th
 - The competency questions were written by the authors; a protocol for held-out questions from external experts is in `evaluation/expert_cq/`.
 - The demonstrator is a small curated graph; a large populated graph (the DANAM data set) is built in a separate repository.
 - The questions exercise 15 of 67 classes and 37 of 114 properties; most questions retrieve data, and 4 depend on a TBox axiom (the inference questions test the axioms).
-- Lunar dates are recorded as text; structured lunar dating and recurring-practice modelling are future work.
+- Lunar dates are recorded as text; structured lunar dating and a separate class for recurring practices are future work.
 

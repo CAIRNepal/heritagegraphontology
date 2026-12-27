@@ -1590,7 +1590,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -2188,7 +2188,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -5085,7 +5085,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -5429,7 +5429,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -5755,7 +5755,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -6337,7 +6337,7 @@
         },
         "HereditaryRoleTenure": {
             "additionalProperties": false,
-            "description": "Time-bounded holding of a hereditary ritual duty by a person or caste group, under the mandate of a Guthi, with the rule by which the duty passes on. The same period pattern as KumariTenure, applied to hereditary offices (priests, chariot builders, musicians).",
+            "description": "Time-bounded holding of a hereditary ritual duty by a person or group, under the mandate of a Guthi, with the rule by which the duty passes on. The same period pattern as KumariTenure, applied to hereditary offices (priests, chariot builders, musicians).",
             "properties": {
                 "access_protocol": {
                     "description": "Cultural access protocol for the thing or its record (e.g. restricted to initiates, secret or sacred, seasonal), set with the community concerned; a subproperty of dcterms:accessRights. Data under a restriction should not be published.",
@@ -6439,7 +6439,7 @@
                             "type": "string"
                         }
                     ],
-                    "description": "Person or caste group holding the hereditary duty during this tenure.",
+                    "description": "Person or group (e.g. a caste group, a family or a guthi) holding the hereditary duty during this tenure.",
                     "type": "string"
                 },
                 "succeeds": {
@@ -7504,7 +7504,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -8110,7 +8110,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -8577,7 +8577,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -8714,7 +8714,7 @@
         },
         "KumariTenure": {
             "additionalProperties": false,
-            "description": "Time-bounded role where a person embodies a deity as Living Goddess (Kumari), residing at a specific god-house and supported by religious institutions. This class captures the unique Nepali tradition of living deity embodiment in young girls selected from Buddhist Shakya/Vajracharya families.",
+            "description": "Time-bounded role where a person embodies a deity as Living Goddess (Kumari), residing at a god-house or at home and supported by religious institutions. This class captures the unique Nepali tradition of living deity embodiment in young girls selected from Buddhist Shakya/Vajracharya families.",
             "properties": {
                 "access_protocol": {
                     "description": "Cultural access protocol for the thing or its record (e.g. restricted to initiates, secret or sacred, seasonal), set with the community concerned; a subproperty of dcterms:accessRights. Data under a restriction should not be published.",
@@ -8734,8 +8734,11 @@
                     ]
                 },
                 "embodied_deity": {
-                    "description": "Deity believed to be present in this person (e.g., Taleju, Kumari Devi)",
-                    "type": "string"
+                    "description": "Deity believed to be present in this person (e.g., Taleju, Kumari Devi), where the source names it",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "enthroned_through": {
                     "description": "Enthronement event that activated this tenure.",
@@ -8815,8 +8818,11 @@
                     ]
                 },
                 "residence_structure": {
-                    "description": "God-house where Living Goddess resides (e.g., Kumari Ghar)",
-                    "type": "string"
+                    "description": "God-house where Living Goddess resides (e.g., Kumari Ghar), if there is one",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "retired_through": {
                     "description": "Retirement/desanctification event that ended this tenure.",
@@ -8932,8 +8938,6 @@
             "required": [
                 "name",
                 "tenure_holder",
-                "embodied_deity",
-                "residence_structure",
                 "has_timespan",
                 "id"
             ],
@@ -9213,7 +9217,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -12420,7 +12424,7 @@
         },
         "RitualEvent": {
             "additionalProperties": false,
-            "description": "Intentional ritual activity that activates sacred space, invokes deities, and binds social groups. An instance is one dated occurrence (one CIDOC-CRM E7 with at most one time-span), e.g. the Indra Jatra of 2025; the recurring practice it belongs to (annual, by lunar date) is described by recurrence_pattern and lunar_date_tithi, not by the instance's time-span.",
+            "description": "Intentional ritual activity that activates sacred space, invokes deities, and binds social groups. An instance is either one dated occurrence, e.g. the Indra Jatra of 2025, or the recurring practice as a whole, e.g. Indra Jatra; the occurrences of a Festival are its parts (crm:P9_consists_of). Each is one CIDOC-CRM E7 with at most one time-span: that of the occurrence, or the period over which the practice has been held. recurrence_pattern and lunar_date_tithi say how the practice recurs (annual, by lunar date).",
             "properties": {
                 "access_protocol": {
                     "description": "Cultural access protocol for the thing or its record (e.g. restricted to initiates, secret or sacred, seasonal), set with the community concerned; a subproperty of dcterms:accessRights. Data under a restriction should not be published.",
@@ -12606,7 +12610,7 @@
                     ]
                 },
                 "recurrence_pattern": {
-                    "description": "How the practice this occurrence belongs to recurs (e.g. annual, monthly), in free text. It describes the practice, not the occurrence: each occurrence is its own RitualEvent with its own time-span.",
+                    "description": "How the practice recurs (e.g. annual, monthly), in free text. Given on the practice as a whole, or on an occurrence to describe the practice it belongs to; each dated occurrence is its own RitualEvent with its own time-span.",
                     "type": [
                         "string",
                         "null"
@@ -12736,7 +12740,7 @@
         },
         "RitualOffice": {
             "additionalProperties": false,
-            "description": "A ritual office or specialist role (e.g. Vajracharya or Rajopadhyaya priest, Karmacharya, chariot builder, festival musician, the Kumari), held by a person or a caste group, often hereditarily.",
+            "description": "A ritual office or specialist role (e.g. Vajracharya or Rajopadhyaya priest, Karmacharya, chariot builder, festival musician, the Kumari), held by a person or a group (e.g. a caste group), often hereditarily.",
             "properties": {
                 "access_protocol": {
                     "description": "Cultural access protocol for the thing or its record (e.g. restricted to initiates, secret or sacred, seasonal), set with the community concerned; a subproperty of dcterms:accessRights. Data under a restriction should not be published.",
