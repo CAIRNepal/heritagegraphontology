@@ -4,13 +4,13 @@ All figures on this page are produced by one command from a clean checkout of th
 
 | | |
 |---|---|
-| OWL triples | 4,325 |
+| OWL triples | 4,327 |
 | Classes (excluding enumerations) | 67 |
 | Enumerations | 9 |
 | Object / datatype properties | 86 / 28 |
 | Classes stated subclasses of a CIDOC-CRM class | 21 |
 | Deprecated terms (kept, never deleted) | 55 |
-| SHACL shapes | 83 node shapes, 46,137 triples |
+| SHACL shapes | 83 node shapes, 46,153 triples |
 | Mappings to other vocabularies (SSSOM) | 278 |
 | CIDOC-CRM terms reused / HeritageGraph terms linked to CIDOC-CRM | 23 classes, 49 properties / 47 classes, 29 properties |
 

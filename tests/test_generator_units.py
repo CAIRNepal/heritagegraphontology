@@ -284,6 +284,18 @@ def test_access_protocol_on_mixins(shapes, core):
     assert (HG.accessProtocol, RDFS.subPropertyOf, URIRef("http://purl.org/dc/terms/accessRights")) in core
 
 
+def test_access_protocol_on_media_files(shapes, core):
+    # a photo of a restricted image can carry the restriction without being typed as a source
+    d1 = URIRef("http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object")
+    domain = core.value(HG.accessProtocol, RDFS.domain)
+    assert d1 in set(Collection(core, core.value(domain, OWL.unionOf)))
+    node = next(shapes.subjects(SH.targetClass, d1))
+    prop = [p for p in shapes.objects(node, SH.property) if shapes.value(p, SH.path) == HG.accessProtocol]
+    assert len(prop) == 1
+    allowed = set(Collection(shapes, shapes.value(prop[0], SH["in"])))
+    assert URIRef(str(HG) + "AccessProtocol#InitiatesOnly") in allowed and len(allowed) == 5
+
+
 def test_structure_types_are_terms_not_classes(core):
     for gone in ("Vihara", "Dyochhen", "AgamChhen", "Pitha"):
         assert (HG[gone], RDF.type, OWL.Class) not in core

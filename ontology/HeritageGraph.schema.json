@@ -9458,6 +9458,16 @@
             "additionalProperties": false,
             "description": "One media file, such as a photo, a video, a sound recording, a 3D model or a scan.",
             "properties": {
+                "access_protocol": {
+                    "description": "Cultural access protocol for the thing or its record (e.g. restricted to initiates, secret or sacred, seasonal), set with the community concerned; a subproperty of dcterms:accessRights. Data under a restriction should not be published.",
+                    "items": {
+                        "$ref": "#/$defs/AccessProtocol"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "content_url": {
                     "description": "Web address of the file.",
                     "type": [
