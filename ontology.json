@@ -45,7 +45,7 @@
   "annotation_property": 40,
   "concept_scheme": 10,
   "concept": 62,
-  "triples": 4325
+  "triples": 4327
  },
  "terms": [
   {
@@ -155,21 +155,21 @@
     "hg:WaterStructure"
    ],
    "restrictions": [
-    "hg:hypothesizedLocation only crm:E53_Place",
     "hg:hasArchitecturalStyle only hg:ArchitecturalStyle",
-    "hg:hasReligiousTradition only hg:ReligiousTradition",
+    "hg:structureType only hg:StructureType",
     "hg:managedByGuthi only hg:Guthi",
-    "hg:lastKnownExistenceDate only xsd:dateTime",
+    "hg:existenceStatus max 1",
+    "hg:hasReligiousTradition only hg:ReligiousTradition",
     "hg:hasAssertion only crminf:I2_Belief",
     "hg:hasArchitecturalStyle max 1",
     "hg:destructionEvent only crm:E6_Destruction",
-    "hg:lastKnownExistenceDate max 1",
-    "hg:mentionedInSource only hg:DataSource",
-    "hg:existenceStatus only hg:ExistenceStatus",
     "crm:P108i_was_produced_by max 1",
-    "hg:structureType only hg:StructureType",
+    "hg:mentionedInSource only hg:DataSource",
+    "hg:hypothesizedLocation only crm:E53_Place",
+    "hg:lastKnownExistenceDate only xsd:dateTime",
+    "hg:existenceStatus only hg:ExistenceStatus",
     "hg:destructionEvent max 1",
-    "hg:existenceStatus max 1"
+    "hg:lastKnownExistenceDate max 1"
    ]
   },
   {
@@ -226,11 +226,11 @@
     "prov:Entity"
    ],
    "restrictions": [
-    "hg:epochDateGregorian only xsd:string",
-    "hg:epochDateGregorian max 1",
     "hg:yearOffsetFromGregorian only xsd:integer",
-    "hg:isPrimaryForTradition only hg:ReligiousTradition",
-    "hg:yearOffsetFromGregorian max 1"
+    "hg:yearOffsetFromGregorian max 1",
+    "hg:epochDateGregorian max 1",
+    "hg:epochDateGregorian only xsd:string",
+    "hg:isPrimaryForTradition only hg:ReligiousTradition"
    ],
    "disjoint_with": [
     "hg:Deity",
@@ -323,8 +323,8 @@
    ],
    "restrictions": [
     "hg:makesDeityPresent max 1",
-    "crm:P4_has_time-span max 1",
-    "hg:makesDeityPresent only hg:Deity"
+    "hg:makesDeityPresent only hg:Deity",
+    "crm:P4_has_time-span max 1"
    ]
   },
   {
@@ -337,19 +337,19 @@
     "hg:Tenure"
    ],
    "restrictions": [
-    "hg:custodyHolder min 1",
-    "hg:custodyOpenedBy only crm:E10_Transfer_of_Custody",
-    "hg:custodyObject max 1",
-    "hg:custodyOpenedBy max 1",
-    "crm:P4_has_time-span max 1",
     "hg:custodyObject only ((hg:PhysicalHeritageThing or crm:E22_Human-Made_Object) and hg:AssertionSubject)",
     "hg:custodyHolder max 1",
-    "crm:P4_has_time-span min 1",
-    "hg:custodyObject min 1",
+    "hg:custodyHolder min 1",
+    "hg:custodyOpenedBy only crm:E10_Transfer_of_Custody",
     "hg:hasAssertion only crminf:I2_Belief",
-    "hg:custodyHolder only crm:E39_Actor",
+    "hg:custodyOpenedBy max 1",
+    "crm:P4_has_time-span min 1",
+    "hg:custodyClosedBy only crm:E10_Transfer_of_Custody",
     "hg:custodyClosedBy max 1",
-    "hg:custodyClosedBy only crm:E10_Transfer_of_Custody"
+    "hg:custodyObject max 1",
+    "crm:P4_has_time-span max 1",
+    "hg:custodyHolder only crm:E39_Actor",
+    "hg:custodyObject min 1"
    ]
   },
   {
@@ -382,20 +382,20 @@
     "hg:OralHistoryRecording"
    ],
    "restrictions": [
-    "hg:sourcePublisher only crm:E39_Actor",
-    "hg:sourcePublisher max 1",
-    "hg:sourceUrl max 1",
-    "hg:publicationTimespan max 1",
-    "hg:sourceCitation only rdf:PlainLiteral",
     "hg:sourceCreator only crm:E39_Actor",
+    "hg:identifierScheme max 1",
+    "hg:sourceUrl max 1",
     "hg:identifierScheme only xsd:string",
     "hg:resourceType max 1",
-    "hg:persistentIdentifier max 1",
-    "hg:identifierScheme max 1",
+    "hg:sourcePublisher only crm:E39_Actor",
     "hg:persistentIdentifier only xsd:string",
+    "hg:sourcePublisher max 1",
+    "hg:sourceCitation only rdf:PlainLiteral",
+    "hg:publicationTimespan max 1",
     "hg:publicationTimespan only crm:E52_Time-Span",
-    "hg:resourceType only xsd:string",
-    "hg:sourceUrl only xsd:string"
+    "hg:persistentIdentifier max 1",
+    "hg:sourceUrl only xsd:string",
+    "hg:resourceType only xsd:string"
    ],
    "disjoint_with": [
     "hg:Tenure"
@@ -428,9 +428,9 @@
     "prov:Entity"
    ],
    "restrictions": [
-    "hg:isEnshrinedThroughEvent only hg:Enshrinement",
     "hg:isInvokedInRitual only hg:RitualEvent",
-    "hg:hasReligiousTradition only hg:ReligiousTradition"
+    "hg:hasReligiousTradition only hg:ReligiousTradition",
+    "hg:isEnshrinedThroughEvent only hg:Enshrinement"
    ],
    "disjoint_with": [
     "hg:CalendarSystem",
@@ -504,10 +504,10 @@
     "hg:Verification"
    ],
    "restrictions": [
+    "hg:documents only hg:AssertionSubject",
     "hg:usedEquipment only rdf:PlainLiteral",
     "hg:usedMethod only rdf:PlainLiteral",
-    "crm:P4_has_time-span max 1",
-    "hg:documents only hg:AssertionSubject"
+    "crm:P4_has_time-span max 1"
    ]
   },
   {
@@ -521,11 +521,11 @@
     "crm:E72_Legal_Object"
    ],
    "restrictions": [
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:sustains min 1",
-    "hg:endowedLand only crm:E53_Place",
     "hg:sustains only ((hg:ArchitecturalStructure or hg:RitualEvent or hg:Office) and hg:AssertionSubject)",
-    "crm:P105_right_held_by min 1"
+    "crm:P105_right_held_by min 1",
+    "hg:sustains min 1",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:endowedLand only crm:E53_Place"
    ]
   },
   {
@@ -539,18 +539,18 @@
     "prov:Activity"
    ],
    "restrictions": [
-    "hg:endowmentEventType max 1",
-    "hg:endowmentEventType min 1",
-    "hg:concernsEndowment max 1",
     "hg:concernsEndowment min 1",
-    "crm:P4_has_time-span max 1",
-    "hg:endowmentEventType only hg:EndowmentEventType",
-    "hg:endowmentDonor only crm:E39_Actor",
-    "hg:endowmentRecipient only crm:E39_Actor",
+    "hg:endowmentEventType min 1",
     "hg:hasAssertion only crminf:I2_Belief",
+    "hg:endowmentEventType max 1",
+    "hg:endowmentDonor only crm:E39_Actor",
     "hg:endowmentRecipient max 1",
+    "crm:P4_has_time-span min 1",
+    "hg:endowmentRecipient only crm:E39_Actor",
     "hg:concernsEndowment only hg:Endowment",
-    "crm:P4_has_time-span min 1"
+    "hg:concernsEndowment max 1",
+    "hg:endowmentEventType only hg:EndowmentEventType",
+    "crm:P4_has_time-span max 1"
    ]
   },
   {
@@ -577,9 +577,9 @@
    "restrictions": [
     "hg:enshrinedInStructure max 1",
     "hg:enshrinedDeity max 1",
-    "hg:enshrinedDeity only hg:Deity",
     "hg:enshrinedInStructure only hg:Temple",
-    "crm:P4_has_time-span max 1"
+    "crm:P4_has_time-span max 1",
+    "hg:enshrinedDeity only hg:Deity"
    ]
   },
   {
@@ -694,9 +694,9 @@
     "crm:E74_Group"
    ],
    "restrictions": [
+    "hg:guthiType only hg:GuthiType",
     "hg:performsRitual only hg:RitualEvent",
-    "hg:guthiType max 1",
-    "hg:guthiType only hg:GuthiType"
+    "hg:guthiType max 1"
    ]
   },
   {
@@ -723,21 +723,21 @@
    ],
    "restrictions": [
     "hg:roleHolder min 1",
-    "hg:tenureOffice max 1",
-    "hg:roleHolder max 1",
-    "crm:P4_has_time-span max 1",
-    "hg:successionRule only rdf:PlainLiteral",
-    "hg:tenureClosedBy only hg:TenureEvent",
-    "hg:mandatedBy max 1",
-    "hg:roleDuty min 1",
-    "hg:tenureOpenedBy only hg:TenureEvent",
-    "hg:roleDuty only rdf:PlainLiteral",
-    "hg:dutyFor only hg:RitualEvent",
     "hg:succeeds max 1",
-    "hg:tenureOffice only hg:RitualOffice",
-    "hg:succeeds only hg:HereditaryRoleTenure",
-    "hg:mandatedBy only crm:E74_Group",
+    "hg:successionRule only rdf:PlainLiteral",
+    "hg:roleDuty only rdf:PlainLiteral",
+    "hg:tenureOpenedBy only hg:TenureEvent",
     "hg:hasAssertion only crminf:I2_Belief",
+    "hg:mandatedBy only crm:E74_Group",
+    "hg:roleHolder max 1",
+    "hg:tenureOffice only hg:RitualOffice",
+    "hg:mandatedBy max 1",
+    "hg:tenureOffice max 1",
+    "hg:dutyFor only hg:RitualEvent",
+    "hg:roleDuty min 1",
+    "hg:succeeds only hg:HereditaryRoleTenure",
+    "crm:P4_has_time-span max 1",
+    "hg:tenureClosedBy only hg:TenureEvent",
     "hg:roleHolder only ((crm:E21_Person or crm:E74_Group) and crm:E39_Actor)"
    ]
   },
@@ -804,9 +804,9 @@
     "hg:Paubha"
    ],
    "restrictions": [
+    "hg:usedBy only crm:E39_Actor",
     "hg:participatesInRitual only hg:RitualEvent",
-    "crm:P108i_was_produced_by max 1",
-    "hg:usedBy only crm:E39_Actor"
+    "crm:P108i_was_produced_by max 1"
    ]
   },
   {
@@ -830,18 +830,18 @@
     "hg:KumariLifecycleEvent"
    ],
    "restrictions": [
-    "hg:documentedBy only hg:DocumentationActivity",
-    "hg:enthronedPerson only crm:E21_Person",
-    "crm:P4_has_time-span max 1",
-    "hg:confersRole min 1",
-    "hg:confersRole only hg:KumariRole",
-    "hg:enthronedPerson min 1",
-    "hg:confersRole max 1",
-    "hg:boundsTenure max 1",
     "hg:enthronedPerson max 1",
-    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:confersRole only hg:KumariRole",
+    "hg:boundsTenure min 1",
+    "hg:confersRole min 1",
+    "hg:boundsTenure max 1",
+    "hg:documentedBy only hg:DocumentationActivity",
+    "crm:P4_has_time-span max 1",
+    "hg:confersRole max 1",
     "hg:boundsTenure only hg:KumariTenure",
-    "hg:boundsTenure min 1"
+    "hg:enthronedPerson min 1",
+    "hg:enthronedPerson only crm:E21_Person",
+    "hg:hasAssertion only crminf:I2_Belief"
    ]
   },
   {
@@ -886,14 +886,14 @@
     "hg:KumariLifecycleEvent"
    ],
    "restrictions": [
+    "hg:documentedBy only hg:DocumentationActivity",
+    "hg:endedTenureOf max 1",
+    "crm:P4_has_time-span max 1",
     "hg:endedTenureOf only hg:KumariTenure",
+    "hg:endedTenureOf min 1",
     "hg:hasAssertion only crminf:I2_Belief",
     "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
-    "hg:documentedBy only hg:DocumentationActivity",
-    "crm:P4_has_time-span min 1",
-    "hg:endedTenureOf min 1",
-    "hg:endedTenureOf max 1",
-    "crm:P4_has_time-span max 1"
+    "crm:P4_has_time-span min 1"
    ]
   },
   {
@@ -910,8 +910,8 @@
     "hg:RitualOffice"
    ],
    "restrictions": [
-    "hg:roleDeity only hg:Deity",
-    "hg:roleDeity max 1"
+    "hg:roleDeity max 1",
+    "hg:roleDeity only hg:Deity"
    ]
   },
   {
@@ -924,21 +924,21 @@
     "hg:KumariLifecycleEvent"
    ],
    "restrictions": [
-    "hg:documentedBy only hg:DocumentationActivity",
-    "hg:selectedPerson min 1",
     "hg:selectedPerson only crm:E21_Person",
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:isCriticalForFestival max 1",
-    "hg:initiatedTenure max 1",
+    "hg:selectedPerson min 1",
     "hg:confersRole only hg:KumariRole",
-    "hg:initiatedTenure min 1",
     "hg:hasCriterion only hg:SelectionCriterion",
-    "hg:confersRole max 1",
-    "hg:selectedPerson max 1",
-    "hg:isCriticalForFestival only xsd:boolean",
+    "hg:initiatedTenure min 1",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:documentedBy only hg:DocumentationActivity",
     "crm:P4_has_time-span max 1",
-    "hg:initiatedTenure only hg:KumariTenure",
-    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)"
+    "hg:confersRole max 1",
+    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
+    "hg:selectedPerson max 1",
+    "hg:initiatedTenure max 1",
+    "hg:isCriticalForFestival only xsd:boolean",
+    "hg:isCriticalForFestival max 1",
+    "hg:initiatedTenure only hg:KumariTenure"
    ]
   },
   {
@@ -954,26 +954,26 @@
     "hg:Tenure"
    ],
    "restrictions": [
-    "hg:supportedByInstitution only crm:E74_Group",
-    "hg:hadParticipant only crm:E39_Actor",
-    "hg:enthronedThrough max 1",
-    "hg:selectedThrough only hg:KumariSelectionEvent",
-    "hg:retiredThrough only hg:KumariRetirementEvent",
     "hg:residenceStructure only hg:ArchitecturalStructure",
-    "hg:enthronedThrough only hg:KumariEnthronementEvent",
     "hg:embodiedDeity only hg:Deity",
-    "crm:P4_has_time-span max 1",
-    "hg:assumesRole max 1",
-    "hg:tenureHolder max 1",
-    "hg:selectedThrough max 1",
-    "crm:P4_has_time-span min 1",
-    "hg:assumesRole only hg:KumariRole",
     "hg:tenureHolder min 1",
+    "crm:P4_has_time-span min 1",
+    "hg:hadParticipant only crm:E39_Actor",
+    "hg:assumesRole only hg:KumariRole",
+    "hg:selectedThrough only hg:KumariSelectionEvent",
+    "hg:supportedByInstitution only crm:E74_Group",
+    "hg:selectedThrough max 1",
     "hg:residenceStructure max 1",
-    "hg:tenureHolder only crm:E21_Person",
+    "hg:tenureHolder max 1",
+    "hg:embodiedDeity max 1",
+    "crm:P4_has_time-span max 1",
+    "hg:enthronedThrough only hg:KumariEnthronementEvent",
     "hg:retiredThrough max 1",
     "hg:documentedBy only hg:DocumentationActivity",
-    "hg:embodiedDeity max 1"
+    "hg:assumesRole max 1",
+    "hg:tenureHolder only crm:E21_Person",
+    "hg:retiredThrough only hg:KumariRetirementEvent",
+    "hg:enthronedThrough max 1"
    ]
   },
   {
@@ -1023,10 +1023,10 @@
     "hg:IconographicObject"
    ],
    "restrictions": [
-    "hg:consecratedByEvent only hg:Consecration",
     "hg:isAboutDeity max 1",
-    "hg:consecratedByEvent max 1",
-    "hg:isAboutDeity only hg:Deity"
+    "hg:isAboutDeity only hg:Deity",
+    "hg:consecratedByEvent only hg:Consecration",
+    "hg:consecratedByEvent max 1"
    ]
   },
   {
@@ -1198,16 +1198,16 @@
     "crminf:I4_Proposition_Set"
    ],
    "restrictions": [
-    "hg:propositionSubject min 1",
     "hg:propositionSubject only hg:AssertionSubject",
     "hg:propositionPredicate min 1",
-    "hg:propositionObjectEntity only hg:AssertionSubject",
-    "hg:propositionPredicate max 1",
-    "hg:propositionLiteralValue only rdfs:Literal",
-    "hg:propositionSubject max 1",
-    "hg:propositionPredicate only xsd:anyURI",
     "hg:propositionObjectEntity max 1",
-    "hg:propositionLiteralValue max 1"
+    "hg:propositionPredicate max 1",
+    "hg:propositionPredicate only xsd:anyURI",
+    "hg:propositionObjectEntity only hg:AssertionSubject",
+    "hg:propositionLiteralValue max 1",
+    "hg:propositionSubject min 1",
+    "hg:propositionSubject max 1",
+    "hg:propositionLiteralValue only rdfs:Literal"
    ],
    "disjoint_with": [
     "hg:CalendarSystem",
@@ -1291,13 +1291,13 @@
     "hg:FearlessnessAssessment"
    ],
    "restrictions": [
-    "hg:hasAssertion only crminf:I2_Belief",
-    "hg:partOfSelection only hg:KumariSelectionEvent",
     "hg:partOfSelection max 1",
     "crm:P4_has_time-span max 1",
-    "hg:assessesCandidate max 1",
+    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:partOfSelection only hg:KumariSelectionEvent",
     "hg:documentedBy only hg:DocumentationActivity",
-    "hg:assessesCandidate only crm:E21_Person"
+    "hg:assessesCandidate only crm:E21_Person",
+    "hg:assessesCandidate max 1"
    ]
   },
   {
@@ -1321,21 +1321,21 @@
    "restrictions": [
     "hg:routePlaces only crm:E53_Place",
     "hg:invokesDeity only hg:Deity",
-    "hg:ritualType only hg:RitualType",
-    "hg:recurrencePattern only rdf:PlainLiteral",
-    "hg:hasAssertion only crminf:I2_Belief",
+    "hg:documentedBy only hg:DocumentationActivity",
     "hg:startPlace only crm:E53_Place",
     "hg:startPlace max 1",
+    "hg:recurrencePattern only rdf:PlainLiteral",
+    "hg:endPlace max 1",
+    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
+    "hg:endPlace only crm:E53_Place",
+    "crm:P4_has_time-span max 1",
+    "hg:ritualType max 1",
+    "hg:hasAssertion only crminf:I2_Belief",
     "hg:managedByGuthi only hg:Guthi",
     "hg:lunarDateTithi only rdf:PlainLiteral",
-    "hg:performedByGroup only ((hg:Guthi or hg:CasteGroup) and crm:E39_Actor)",
-    "hg:endPlace max 1",
-    "crm:P4_has_time-span max 1",
-    "hg:documentedBy only hg:DocumentationActivity",
-    "hg:ritualType max 1",
-    "hg:hadParticipant only crm:E39_Actor",
+    "hg:ritualType only hg:RitualType",
     "hg:routeDescription only rdf:PlainLiteral",
-    "hg:endPlace only crm:E53_Place"
+    "hg:hadParticipant only crm:E39_Actor"
    ]
   },
   {
@@ -1447,12 +1447,12 @@
     "crm:E13_Attribute_Assignment"
    ],
    "restrictions": [
-    "hg:syncreticType only hg:SyncreticType",
+    "hg:syncreticType max 1",
     "crm:P140_assigned_attribute_to min 1",
-    "hg:mentionedInSource only hg:DataSource",
     "crm:P141_assigned min 1",
+    "hg:syncreticType only hg:SyncreticType",
     "hg:documentedBy only hg:DocumentationActivity",
-    "hg:syncreticType max 1"
+    "hg:mentionedInSource only hg:DataSource"
    ]
   },
   {
@@ -1478,9 +1478,9 @@
     "hg:ReligiousStructure"
    ],
    "restrictions": [
-    "hg:hasArchitecturalStyle only hg:ArchitecturalStyle",
+    "hg:enshrinesDeityThroughEvent only hg:Enshrinement",
     "hg:hasArchitecturalStyle max 1",
-    "hg:enshrinesDeityThroughEvent only hg:Enshrinement"
+    "hg:hasArchitecturalStyle only hg:ArchitecturalStyle"
    ]
   },
   {
@@ -1499,14 +1499,14 @@
     "hg:KumariTenure"
    ],
    "restrictions": [
-    "crm:P4_has_time-span max 1",
-    "hg:tenureOffice max 1",
     "hg:tenureClosedBy only hg:TenureEvent",
-    "hg:tenureOffice only hg:Office",
+    "hg:tenureOffice max 1",
     "hg:hasAssertion only crminf:I2_Belief",
-    "hg:tenureHolder max 1",
+    "hg:tenureOffice only hg:Office",
+    "hg:tenureHolder only crm:E39_Actor",
     "hg:tenureOpenedBy only hg:TenureEvent",
-    "hg:tenureHolder only crm:E39_Actor"
+    "crm:P4_has_time-span max 1",
+    "hg:tenureHolder max 1"
    ],
    "disjoint_with": [
     "hg:DataSource"
@@ -1579,8 +1579,8 @@
    ],
    "restrictions": [
     "hg:verificationMethod only rdf:PlainLiteral",
-    "hg:verifiedAssertion only crminf:I2_Belief",
-    "hg:verifiedByExpert only crm:E21_Person"
+    "hg:verifiedByExpert only crm:E21_Person",
+    "hg:verifiedAssertion only crminf:I2_Belief"
    ]
   },
   {
@@ -1776,8 +1776,8 @@
    "label": "Confers role",
    "definition": "KumariRole conferred by this selection or enthronement event.",
    "domain": [
-    "hg:KumariEnthronementEvent",
-    "hg:KumariSelectionEvent"
+    "hg:KumariSelectionEvent",
+    "hg:KumariEnthronementEvent"
    ],
    "range": [
     "hg:KumariRole"
@@ -1970,8 +1970,8 @@
    "label": "Documented in source",
    "definition": "Source(s) that mention/document this entity: the normative way to cite a source for a description of a heritage thing, event, actor or relationship. Distinct from prov:wasDerivedFrom, which is used only on assertions (I2 Belief) with prov:wasAttributedTo for the claimant. A source's own bibliographic data uses hg:sourceCitation, hg:sourceCreator, hg:sourceUrl and hg:persistentIdentifier. Entity-mention is not logical derivation.",
    "domain": [
-    "hg:SyncreticRelationship",
-    "hg:ArchitecturalStructure"
+    "hg:ArchitecturalStructure",
+    "hg:SyncreticRelationship"
    ],
    "range": [
     "hg:DataSource"
@@ -2233,7 +2233,7 @@
     "dcterms:accessRights"
    ],
    "domain": [
-    "crm:E10_Transfer_of_Custody or crm:E12_Production or crm:E14_Condition_Assessment or crm:E22_Human-Made_Object or crm:E29_Design_or_Procedure or crm:E3_Condition_State or crm:E52_Time-Span or crm:E53_Place or crm:E57_Material or crm:E6_Destruction or crminf:I2_Belief or hg:ArchitecturalElement or hg:CalendarSystem or hg:DataSource or hg:Deity or hg:DocumentationActivity or hg:Endowment or hg:EndowmentEvent or hg:HistoricalEvent or hg:Office or hg:PhysicalHeritageThing or hg:Proposition or hg:ReligiousTradition or hg:RitualEvent or hg:SelectionCriterion or hg:StructureType or hg:SyncreticRelationship or hg:Tenure"
+    "crm:E10_Transfer_of_Custody or crm:E12_Production or crm:E14_Condition_Assessment or crm:E22_Human-Made_Object or crm:E29_Design_or_Procedure or crm:E3_Condition_State or crm:E52_Time-Span or crm:E53_Place or crm:E57_Material or crm:E6_Destruction or crmdig:D1_Digital_Object or crminf:I2_Belief or hg:ArchitecturalElement or hg:CalendarSystem or hg:DataSource or hg:Deity or hg:DocumentationActivity or hg:Endowment or hg:EndowmentEvent or hg:HistoricalEvent or hg:Office or hg:PhysicalHeritageThing or hg:Proposition or hg:ReligiousTradition or hg:RitualEvent or hg:SelectionCriterion or hg:StructureType or hg:SyncreticRelationship or hg:Tenure"
    ],
    "range": [
     "hg:AccessProtocol"
@@ -2369,34 +2369,34 @@
     "crm:P67i_is_referred_to_by"
    ],
    "domain": [
-    "crm:E53_Place",
-    "crm:E52_Time-Span",
-    "hg:Office",
-    "hg:EndowmentEvent",
-    "hg:ReligiousTradition",
-    "hg:Proposition",
-    "crm:E10_Transfer_of_Custody",
-    "crm:E39_Actor",
-    "hg:DocumentationActivity",
     "crminf:I2_Belief",
-    "hg:DataSource",
-    "hg:SelectionCriterion",
-    "crm:E29_Design_or_Procedure",
-    "hg:Endowment",
-    "hg:SyncreticRelationship",
+    "hg:EndowmentEvent",
     "hg:StructureType",
-    "hg:PhysicalHeritageThing",
+    "crm:E29_Design_or_Procedure",
+    "hg:Proposition",
     "hg:RitualEvent",
-    "hg:ArchitecturalElement",
-    "crm:E14_Condition_Assessment",
+    "hg:SyncreticRelationship",
     "hg:Tenure",
-    "hg:HistoricalEvent",
+    "hg:ArchitecturalElement",
+    "crm:E52_Time-Span",
+    "crm:E3_Condition_State",
     "crm:E57_Material",
+    "hg:Endowment",
+    "crm:E12_Production",
+    "hg:HistoricalEvent",
     "crm:E22_Human-Made_Object",
     "hg:CalendarSystem",
-    "crm:E3_Condition_State",
-    "crm:E12_Production",
-    "hg:Deity"
+    "hg:PhysicalHeritageThing",
+    "crm:E39_Actor",
+    "hg:Office",
+    "hg:ReligiousTradition",
+    "crm:E14_Condition_Assessment",
+    "hg:Deity",
+    "crm:E10_Transfer_of_Custody",
+    "hg:DocumentationActivity",
+    "hg:DataSource",
+    "hg:SelectionCriterion",
+    "crm:E53_Place"
    ],
    "range": [
     "crmdig:D1_Digital_Object"
@@ -2745,8 +2745,8 @@
    "label": "Managed by guthi",
    "definition": "Guthi organization managing this structure or ritual.",
    "domain": [
-    "hg:RitualEvent",
-    "hg:ArchitecturalStructure"
+    "hg:ArchitecturalStructure",
+    "hg:RitualEvent"
    ],
    "range": [
     "hg:Guthi"
@@ -3337,8 +3337,8 @@
    "label": "source creator",
    "definition": "Person or organization primarily responsible for creating the source or the media file; for a scan, who made the scan.",
    "domain": [
-    "crmdig:D1_Digital_Object",
-    "hg:DataSource"
+    "hg:DataSource",
+    "crmdig:D1_Digital_Object"
    ],
    "range": [
     "crm:E39_Actor"

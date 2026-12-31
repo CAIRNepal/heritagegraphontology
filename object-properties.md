@@ -223,10 +223,10 @@ KumariRole conferred by this selection or enthronement event.
 
 | | |
 |---|---|
-| Domain | [Kumari Enthronement Event](classes.md#kumarienthronementevent); [Kumari Selection Event](classes.md#kumariselectionevent) |
+| Domain | [Kumari Selection Event](classes.md#kumariselectionevent); [Kumari Enthronement Event](classes.md#kumarienthronementevent) |
 | Range | [Kumari Role](classes.md#kumarirole) |
 | Used in | used in axioms of [Kumari Enthronement Event](classes.md#kumarienthronementevent); used in axioms of [Kumari Selection Event](classes.md#kumariselectionevent) |
-| domainIncludes | hg:KumariEnthronementEvent; hg:KumariSelectionEvent |
+| domainIncludes | hg:KumariSelectionEvent; hg:KumariEnthronementEvent |
 
 ### Confidence method
 
@@ -496,10 +496,10 @@ Source(s) that mention/document this entity: the normative way to cite a source 
 
 | | |
 |---|---|
-| Domain | [Syncretic Relationship](classes.md#syncreticrelationship); [Architectural Structure](classes.md#architecturalstructure) |
+| Domain | [Architectural Structure](classes.md#architecturalstructure); [Syncretic Relationship](classes.md#syncreticrelationship) |
 | Range | [Data Source](classes.md#datasource) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Syncretic Relationship](classes.md#syncreticrelationship) |
-| domainIncludes | hg:SyncreticRelationship; hg:ArchitecturalStructure |
+| domainIncludes | hg:ArchitecturalStructure; hg:SyncreticRelationship |
 
 ### Duty for
 
@@ -811,8 +811,8 @@ Cultural access protocol for the thing or its record (e.g. restricted to initiat
 | | |
 |---|---|
 | Super-properties | [Access Rights](object-properties.md#accessrights) |
-| Domain | [Transfer of Custody](classes.md#e10_transfer_of_custody) *or* [Production](classes.md#e12_production) *or* [Condition Assessment](classes.md#e14_condition_assessment) *or* [Human-Made Object](classes.md#e22_human-made_object) *or* [Design or Procedure](classes.md#e29_design_or_procedure) *or* [Condition State](classes.md#e3_condition_state) *or* [Time-Span](classes.md#e52_time-span) *or* [Place](classes.md#e53_place) *or* [Material](classes.md#e57_material) *or* [Destruction](classes.md#e6_destruction) *or* [Belief](classes.md#i2_belief) *or* [Architectural Element](classes.md#architecturalelement) *or* [Calendar System](classes.md#calendarsystem) *or* [Data Source](classes.md#datasource) *or* [Deity](classes.md#deity) *or* [Documentation Activity](classes.md#documentationactivity) *or* [Endowment](classes.md#endowment) *or* [Endowment Event](classes.md#endowmentevent) *or* [Historical Event](classes.md#historicalevent) *or* [Office](classes.md#office) *or* [Physical Heritage Thing](classes.md#physicalheritagething) *or* [Proposition](classes.md#proposition) *or* [Religious Tradition](classes.md#religioustradition) *or* [Ritual Event](classes.md#ritualevent) *or* [Selection Criterion](classes.md#selectioncriterion) *or* [Structure Type](classes.md#structuretype) *or* [Syncretic Relationship](classes.md#syncreticrelationship) *or* [Tenure](classes.md#tenure) |
-| Range | [Access Protocol](classes.md#accessprotocol-2) |
+| Domain | [Transfer of Custody](classes.md#e10_transfer_of_custody) *or* [Production](classes.md#e12_production) *or* [Condition Assessment](classes.md#e14_condition_assessment) *or* [Human-Made Object](classes.md#e22_human-made_object) *or* [Design or Procedure](classes.md#e29_design_or_procedure) *or* [Condition State](classes.md#e3_condition_state) *or* [Time-Span](classes.md#e52_time-span) *or* [Place](classes.md#e53_place) *or* [Material](classes.md#e57_material) *or* [Destruction](classes.md#e6_destruction) *or* [Digital Object](classes.md#d1_digital_object) *or* [Belief](classes.md#i2_belief) *or* [Architectural Element](classes.md#architecturalelement) *or* [Calendar System](classes.md#calendarsystem) *or* [Data Source](classes.md#datasource) *or* [Deity](classes.md#deity) *or* [Documentation Activity](classes.md#documentationactivity) *or* [Endowment](classes.md#endowment) *or* [Endowment Event](classes.md#endowmentevent) *or* [Historical Event](classes.md#historicalevent) *or* [Office](classes.md#office) *or* [Physical Heritage Thing](classes.md#physicalheritagething) *or* [Proposition](classes.md#proposition) *or* [Religious Tradition](classes.md#religioustradition) *or* [Ritual Event](classes.md#ritualevent) *or* [Selection Criterion](classes.md#selectioncriterion) *or* [Structure Type](classes.md#structuretype) *or* [Syncretic Relationship](classes.md#syncreticrelationship) *or* [Tenure](classes.md#tenure) |
+| Range | [Access Protocol](classes.md#accessprotocol) |
 
 ### Has architectural style
 
@@ -862,7 +862,7 @@ Categorization of the condition state.
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Condition State](classes.md#e3_condition_state) |
-| Range | [Condition Type](classes.md#conditiontype-2) |
+| Range | [Condition Type](classes.md#conditiontype) |
 
 ### Has criterion
 
@@ -937,7 +937,7 @@ The level of precision for a recorded date.
 | | |
 |---|---|
 | Domain | [Time-Span](classes.md#e52_time-span) |
-| Range | [Date Precision](classes.md#dateprecision) |
+| Range | [Date Precision](classes.md#dateprecision-2) |
 
 ### has destruction event
 
@@ -962,9 +962,9 @@ Media file (photo, video, audio recording, 3D model, scan) of this heritage enti
 | | |
 |---|---|
 | Super-properties | [is referred to by](object-properties.md#p67i_is_referred_to_by) |
-| Domain | [Place](classes.md#e53_place); [Time-Span](classes.md#e52_time-span); [Office](classes.md#office); [Endowment Event](classes.md#endowmentevent); [Religious Tradition](classes.md#religioustradition); [Proposition](classes.md#proposition); [Transfer of Custody](classes.md#e10_transfer_of_custody); [Actor](classes.md#e39_actor); [Documentation Activity](classes.md#documentationactivity); [Belief](classes.md#i2_belief); [Data Source](classes.md#datasource); [Selection Criterion](classes.md#selectioncriterion); [Design or Procedure](classes.md#e29_design_or_procedure); [Endowment](classes.md#endowment); [Syncretic Relationship](classes.md#syncreticrelationship); [Structure Type](classes.md#structuretype); [Physical Heritage Thing](classes.md#physicalheritagething); [Ritual Event](classes.md#ritualevent); [Architectural Element](classes.md#architecturalelement); [Condition Assessment](classes.md#e14_condition_assessment); [Tenure](classes.md#tenure); [Historical Event](classes.md#historicalevent); [Material](classes.md#e57_material); [Human-Made Object](classes.md#e22_human-made_object); [Calendar System](classes.md#calendarsystem); [Condition State](classes.md#e3_condition_state); [Production](classes.md#e12_production); [Deity](classes.md#deity) |
+| Domain | [Belief](classes.md#i2_belief); [Endowment Event](classes.md#endowmentevent); [Structure Type](classes.md#structuretype); [Design or Procedure](classes.md#e29_design_or_procedure); [Proposition](classes.md#proposition); [Ritual Event](classes.md#ritualevent); [Syncretic Relationship](classes.md#syncreticrelationship); [Tenure](classes.md#tenure); [Architectural Element](classes.md#architecturalelement); [Time-Span](classes.md#e52_time-span); [Condition State](classes.md#e3_condition_state); [Material](classes.md#e57_material); [Endowment](classes.md#endowment); [Production](classes.md#e12_production); [Historical Event](classes.md#historicalevent); [Human-Made Object](classes.md#e22_human-made_object); [Calendar System](classes.md#calendarsystem); [Physical Heritage Thing](classes.md#physicalheritagething); [Actor](classes.md#e39_actor); [Office](classes.md#office); [Religious Tradition](classes.md#religioustradition); [Condition Assessment](classes.md#e14_condition_assessment); [Deity](classes.md#deity); [Transfer of Custody](classes.md#e10_transfer_of_custody); [Documentation Activity](classes.md#documentationactivity); [Data Source](classes.md#datasource); [Selection Criterion](classes.md#selectioncriterion); [Place](classes.md#e53_place) |
 | Range | [Digital Object](classes.md#d1_digital_object) |
-| domainIncludes | crm:E53_Place; crm:E52_Time-Span; hg:Office; hg:EndowmentEvent; hg:ReligiousTradition; hg:Proposition; crm:E10_Transfer_of_Custody; crm:E39_Actor; hg:DocumentationActivity; crminf:I2_Belief; hg:DataSource; hg:SelectionCriterion; crm:E29_Design_or_Procedure; hg:Endowment; hg:SyncreticRelationship; hg:StructureType; hg:PhysicalHeritageThing; hg:RitualEvent; hg:ArchitecturalElement; crm:E14_Condition_Assessment; hg:Tenure; hg:HistoricalEvent; crm:E57_Material; crm:E22_Human-Made_Object; hg:CalendarSystem; crm:E3_Condition_State; crm:E12_Production; hg:Deity |
+| domainIncludes | crminf:I2_Belief; hg:EndowmentEvent; hg:StructureType; crm:E29_Design_or_Procedure; hg:Proposition; hg:RitualEvent; hg:SyncreticRelationship; hg:Tenure; hg:ArchitecturalElement; crm:E52_Time-Span; crm:E3_Condition_State; crm:E57_Material; hg:Endowment; crm:E12_Production; hg:HistoricalEvent; crm:E22_Human-Made_Object; hg:CalendarSystem; hg:PhysicalHeritageThing; crm:E39_Actor; hg:Office; hg:ReligiousTradition; crm:E14_Condition_Assessment; hg:Deity; crm:E10_Transfer_of_Custody; hg:DocumentationActivity; hg:DataSource; hg:SelectionCriterion; crm:E53_Place |
 
 ### has endowment event type
 
@@ -988,7 +988,7 @@ Current physical status of the structure.
 | | |
 |---|---|
 | Domain | [Architectural Structure](classes.md#architecturalstructure) |
-| Range | [Existence Status](classes.md#existencestatus-2) |
+| Range | [Existence Status](classes.md#existencestatus) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure) |
 | domainIncludes | hg:ArchitecturalStructure |
 
@@ -1072,7 +1072,7 @@ Classification of ritual (puja, jatra, consecration).
 |---|---|
 | Super-properties | [has type](object-properties.md#p2_has_type) |
 | Domain | [Ritual Event](classes.md#ritualevent) |
-| Range | [Ritual Type](classes.md#ritualtype-2) |
+| Range | [Ritual Type](classes.md#ritualtype) |
 | Used in | used in axioms of [Ritual Event](classes.md#ritualevent) |
 | domainIncludes | hg:RitualEvent |
 
@@ -1426,10 +1426,10 @@ Guthi organization managing this structure or ritual.
 
 | | |
 |---|---|
-| Domain | [Ritual Event](classes.md#ritualevent); [Architectural Structure](classes.md#architecturalstructure) |
+| Domain | [Architectural Structure](classes.md#architecturalstructure); [Ritual Event](classes.md#ritualevent) |
 | Range | [Guthi](classes.md#guthi) |
 | Used in | used in axioms of [Architectural Structure](classes.md#architecturalstructure); used in axioms of [Ritual Event](classes.md#ritualevent) |
-| domainIncludes | hg:RitualEvent; hg:ArchitecturalStructure |
+| domainIncludes | hg:ArchitecturalStructure; hg:RitualEvent |
 
 ### Mandated by
 
@@ -1957,10 +1957,10 @@ Person or organization primarily responsible for creating the source or the medi
 
 | | |
 |---|---|
-| Domain | [Digital Object](classes.md#d1_digital_object); [Data Source](classes.md#datasource) |
+| Domain | [Data Source](classes.md#datasource); [Digital Object](classes.md#d1_digital_object) |
 | Range | [Actor](classes.md#e39_actor) |
 | Used in | used in axioms of [Data Source](classes.md#datasource) |
-| domainIncludes | crmdig:D1_Digital_Object; hg:DataSource |
+| domainIncludes | hg:DataSource; crmdig:D1_Digital_Object |
 
 ### Start place
 

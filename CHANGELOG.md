@@ -14,11 +14,11 @@
 ## Removed (0)
 
 
-## Modified (8)
+## Modified (9)
 
 - **Ontology metadata** (`https://w3id.org/heritagegraph/ontology`, ontology)
   - ➕ dcterms:bibliographicCitation: "Karki, N., Oli, N., Sapkota, A., Chhetri, T. R., & Yumusak, S. (2026). HeritageGraph Ontology (Version 2.0.0). CAIR-Nepal. https://doi.org/10.5281/zenodo.23435676"
-  - ➕ dcterms:modified: "2026-12-27"^^xsd:date
+  - ➕ dcterms:modified: "2026-12-31"^^xsd:date
   - ➕ owl:priorVersion: https://cair-nepal.org/heritagegraph/ontology/1.1.0
   - ➕ owl:versionIRI: https://w3id.org/heritagegraph/ontology/2.0.0
   - ➕ owl:versionInfo: "2.0.0"
@@ -29,6 +29,9 @@
   - ➖ owl:versionIRI: https://cair-nepal.org/heritagegraph/ontology/1.1.0
   - ➖ owl:versionInfo: "1.1.0"
   - ➖ pav:version: "1.1.0"
+- **has access protocol** (`hg:accessProtocol`, object property)
+  - ➕ rdfs:domain: crm:E10_Transfer_of_Custody or crm:E12_Production or crm:E14_Condition_Assessment or crm:E22_Human-Made_Object or crm:E29_Design_or_Procedure or crm:E3_Condition_State or crm:E52_Time-Span or crm:E53_Place or crm:E57_Material or crm:E6_Destruction or crmdig:D1_Digital_Object or crminf:I2_Belief or hg:ArchitecturalElement or hg:CalendarSystem or hg:DataSource or hg:Deity or hg:DocumentationActivity or hg:Endowment or hg:EndowmentEvent or hg:HistoricalEvent or hg:Office or hg:PhysicalHeritageThing or hg:Proposition or hg:ReligiousTradition or hg:RitualEvent or hg:SelectionCriterion or hg:StructureType or hg:SyncreticRelationship or hg:Tenure
+  - ➖ rdfs:domain: crm:E10_Transfer_of_Custody or crm:E12_Production or crm:E14_Condition_Assessment or crm:E22_Human-Made_Object or crm:E29_Design_or_Procedure or crm:E3_Condition_State or crm:E52_Time-Span or crm:E53_Place or crm:E57_Material or crm:E6_Destruction or crminf:I2_Belief or hg:ArchitecturalElement or hg:CalendarSystem or hg:DataSource or hg:Deity or hg:DocumentationActivity or hg:Endowment or hg:EndowmentEvent or hg:HistoricalEvent or hg:Office or hg:PhysicalHeritageThing or hg:Proposition or hg:ReligiousTradition or hg:RitualEvent or hg:SelectionCriterion or hg:StructureType or hg:SyncreticRelationship or hg:Tenure
 - **Hereditary Role Tenure** (`hg:HereditaryRoleTenure`, class)
   - ➕ rdfs:subClassOf: hg:roleHolder only ((crm:E21_Person or crm:E74_Group) and crm:E39_Actor)
   - ➕ skos:definition: "Time-bounded holding of a hereditary ritual duty by a person or group, under the mandate of a Guthi, with the rule by which the duty passes on. The same period pattern as KumariTenure, applied to hereditary offices (priests, chariot builders, musicians)."@en

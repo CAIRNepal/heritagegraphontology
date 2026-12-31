@@ -78,6 +78,25 @@
   "removed": [],
   "modified": [
     {
+      "iri": "https://w3id.org/heritagegraph/accessProtocol",
+      "label": "has access protocol",
+      "kind": "object_property",
+      "curie": "hg:accessProtocol",
+      "anchor": "accessProtocol",
+      "added": [
+        [
+          "rdfs:domain",
+          "crm:E10_Transfer_of_Custody or crm:E12_Production or crm:E14_Condition_Assessment or crm:E22_Human-Made_Object or crm:E29_Design_or_Procedure or crm:E3_Condition_State or crm:E52_Time-Span or crm:E53_Place or crm:E57_Material or crm:E6_Destruction or crmdig:D1_Digital_Object or crminf:I2_Belief or hg:ArchitecturalElement or hg:CalendarSystem or hg:DataSource or hg:Deity or hg:DocumentationActivity or hg:Endowment or hg:EndowmentEvent or hg:HistoricalEvent or hg:Office or hg:PhysicalHeritageThing or hg:Proposition or hg:ReligiousTradition or hg:RitualEvent or hg:SelectionCriterion or hg:StructureType or hg:SyncreticRelationship or hg:Tenure"
+        ]
+      ],
+      "removed": [
+        [
+          "rdfs:domain",
+          "crm:E10_Transfer_of_Custody or crm:E12_Production or crm:E14_Condition_Assessment or crm:E22_Human-Made_Object or crm:E29_Design_or_Procedure or crm:E3_Condition_State or crm:E52_Time-Span or crm:E53_Place or crm:E57_Material or crm:E6_Destruction or crminf:I2_Belief or hg:ArchitecturalElement or hg:CalendarSystem or hg:DataSource or hg:Deity or hg:DocumentationActivity or hg:Endowment or hg:EndowmentEvent or hg:HistoricalEvent or hg:Office or hg:PhysicalHeritageThing or hg:Proposition or hg:ReligiousTradition or hg:RitualEvent or hg:SelectionCriterion or hg:StructureType or hg:SyncreticRelationship or hg:Tenure"
+        ]
+      ]
+    },
+    {
       "iri": "https://w3id.org/heritagegraph/HereditaryRoleTenure",
       "label": "Hereditary Role Tenure",
       "kind": "class",
@@ -253,7 +272,7 @@
         ],
         [
           "dcterms:modified",
-          "\"2026-12-27\"^^xsd:date"
+          "\"2026-12-31\"^^xsd:date"
         ],
         [
           "owl:priorVersion",
@@ -303,6 +322,6 @@
   "summary": {
     "added": 8,
     "removed": 0,
-    "modified": 7
+    "modified": 8
   }
 }
