@@ -34,6 +34,8 @@
   `dcmitype:MovingImage`, `dcmitype:Sound`, `dcmitype:Text` or `schema:3DModel`), `schema:contentUrl`,
   `dc:format`, `dcterms:rights` (an IRI), `schema:dateCreated` (a year, a year and month, or a date) and
   `hg:sourceCreator`, whose definition now covers media files. All are optional; the shapes check their values.
+  A file can also have an `hg:accessProtocol` (one of the five AccessProtocol values), so a photo of a
+  restricted image can carry the restriction itself.
   A file used as a source is also typed `hg:InformationObject` and cited with `hg:mentionedInSource`.
 - `examples/media-kasthamandap.ttl`, a photo of a monument and a sound recording used as a source.
 - The JSON-LD context has the prefixes `crmdig`, `dc`, `dcmitype` and `schema`.
